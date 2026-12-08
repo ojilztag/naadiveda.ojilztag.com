@@ -765,7 +765,17 @@ nav.main-nav{position:relative!important;top:auto!important;z-index:999!importan
 nav.main-nav.menu-open{display:grid!important}
 nav.main-nav a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:62px!important;padding:13px 12px!important;border:1px solid #dfe5d9!important;border-radius:15px!important;background:#fffefa!important;color:#17422d!important;text-align:center!important;font-weight:850!important}
 @media(max-width:720px){nav.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:14px!important}nav.main-nav a{min-height:56px!important;font-size:13px!important}}
-</style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="product.html">Product</a><a href="booking.html" aria-current="page">Booking</a><a href="contact.html">Contact</a><a href="acupressure.html">Acupressure</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="booking-terms">
+</style><style id="naadiveda-menu-scroll-fix">
+/* Mobile menu remains anchored below the sticky brand header while scrolling */
+@media(max-width:760px){
+ .site-header{position:sticky!important;top:0!important;z-index:1000!important}
+ .main-nav{display:none!important}
+ .main-nav.menu-open{position:fixed!important;top:var(--naadiveda-header-height,82px)!important;left:0!important;right:0!important;z-index:999!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:16px!important;max-height:calc(100dvh - var(--naadiveda-header-height,82px) - 12px)!important;overflow-y:auto!important;background:#f5f7f0!important;box-shadow:0 16px 28px #102c1b24!important;border-bottom:1px solid #dce4d7!important}
+ .main-nav.menu-open a{min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #e1e4da;border-radius:18px;background:#fffefb;font-size:15px!important;padding:12px!important;white-space:normal}
+ .menu-toggle{position:relative;z-index:1001}
+}
+@media(min-width:761px){.main-nav{display:flex!important;position:relative!important}.menu-toggle{display:none!important}}
+</style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="booking-terms">
   <h2><span>🗓️</span> Appointment & Booking / അപ്പോയിന്റ്മെന്റും ബുക്കിംഗും</h2>
   <div class="grid">
     <div class="card"><h3>Booking Steps / ബുക്കിംഗ് ഘട്ടങ്ങൾ</h3><ol><li>Send name, location/PIN, requested service, preferred date and time via WhatsApp.</li><li>Confirm available date/time and appointment.</li><li>Confirm session fee and any charges. Advance payment is required.</li><li>Prepare a clean, calm and private space for home service.</li><li>For cancellations/rescheduling, notify as early as possible, preferably at least 24 hours before.</li></ol><p lang="ml">പേര്, സ്ഥലം/PIN, സേവനം, ഇഷ്ടപ്പെട്ട തീയതി/സമയം WhatsApp-ൽ അയയ്ക്കുക. ലഭ്യതയും അപ്പോയിന്റ്മെന്റും ഉറപ്പാക്കുക. ഫീസും ബാധകമായ ചാർജുകളും സ്ഥിരീകരിച്ച് മുൻകൂർ പെയ്മെന്റ് നടത്തുക. വീട്ടിലെ സേവനത്തിന് ശുചിത്വവും സ്വകാര്യതയും ഉള്ള ഇടം ഒരുക്കുക. മാറ്റം/റദ്ദാക്കൽ സാധ്യമെങ്കിൽ 24 മണിക്കൂർ മുമ്പ് അറിയിക്കുക.</p></div>
@@ -780,16 +790,7 @@ nav.main-nav a{display:flex!important;align-items:center!important;justify-conte
     <div class="card"><h3>04 · Booking & Charges / ബുക്കിംഗ്, നിരക്കുകൾ</h3><p>Prior appointment and advance payment are required. Confirm availability, session fee and final charges through WhatsApp. Travel expenses apply only beyond 60 km from the therapist’s location. Group bookings may qualify for discounts. THEE THYLAM is the centre’s one official retail oil product. Oil used during an agreed therapy session is part of that session; a take-home retail bottle is not included unless explicitly confirmed.</p><p lang="ml">മുൻകൂർ അപ്പോയിന്റ്മെന്റും പെയ്മെന്റും ആവശ്യമാണ്. ലഭ്യതയും നിരക്കും WhatsApp വഴി ഉറപ്പാക്കുക. തെറാപ്പിസ്റ്റിന്റെ സ്ഥലത്തുനിന്ന് 60 km-നു മുകളിലായാൽ മാത്രമേ യാത്രാചെലവ് ബാധകമാകൂ. ഗ്രൂപ്പ് ബുക്കിംഗിന് ഡിസ്കൗണ്ട് ലഭ്യമായേക്കാം. സമ്മതിച്ച തെറാപ്പി സെഷനിൽ ഉപയോഗിക്കുന്ന ഓയിൽ സെഷന്റെ ഭാഗമാണ്; വീട്ടിലേക്ക് കൊണ്ടുപോകാനുള്ള THEE THYLAM ബോട്ടിൽ പ്രത്യേകമായി സ്ഥിരീകരിച്ചിട്ടില്ലെങ്കിൽ ഉൾപ്പെടില്ല.</p></div>
   </div>
   <div class="notice" style="margin-top:18px"><strong>Health Notice / ആരോഗ്യ അറിയിപ്പ്:</strong> Wellness services and massage oil are not medical diagnosis or treatment and do not replace qualified healthcare. Severe or sudden pain, progressive weakness, loss of bladder/bowel control, fever, recent injury, suspected blood clot, open wounds or skin infection require medical advice; emergency symptoms require urgent care. / വെൽനെസ് സേവനങ്ങളും മസാജ് ഓയിലും രോഗനിർണയത്തിനോ ചികിത്സയ്ക്കോ പകരമല്ല. കഠിനമോ പെട്ടെന്നുള്ളതോ ആയ വേദന, വർധിക്കുന്ന ബലക്കുറവ്, മൂത്ര/മല നിയന്ത്രണം നഷ്ടപ്പെടൽ, പനി, പുതിയ പരിക്ക്, രക്തക്കട്ട സംശയം, തുറന്ന മുറിവ്, ചർമ്മ അണുബാധ എന്നിവയ്ക്ക് ആരോഗ്യവിദഗ്ധന്റെ ഉപദേശം തേടുക; അടിയന്തര ലക്ഷണങ്ങളിൽ ഉടൻ ചികിത്സ തേടുക.</div>
-</section><section class="section" id="consent">
-  <h2><span>🛡️</span> Client Comfort, Privacy & Consent / ക്ലയന്റ് സൗകര്യം, സ്വകാര്യത, സമ്മതം</h2>
-  <div class="grid">
-    <div class="card"><h3>Consent at Every Step</h3><p>Explain the technique, area, pressure and draping before proceeding. The client may refuse any area, request more covering, pause or stop at any time. Consent is specific and may be withdrawn.</p><p lang="ml">രീതി, ഭാഗം, സമ്മർദ്ദം, മൂടൽ എന്നിവ മുൻകൂട്ടി വിശദീകരിക്കുക. ഏത് ഭാഗവും നിരസിക്കാനും കൂടുതൽ മൂടൽ ആവശ്യപ്പെടാനും ഇടവേള എടുക്കാനും നിർത്താനും ക്ലയന്റിന് അവകാശമുണ്ട്. സമ്മതം പ്രത്യേകവും പിൻവലിക്കാവുന്നതുമാണ്.</p></div>
-    <div class="card"><h3>Professional Boundaries</h3><p>Breasts, nipples/areola, genitals, groin, buttocks cleft and anal area are excluded and must remain covered. “Full body” does not include intimate-area contact. Non-intimate thigh or upper-chest work requires prior discussion and specific consent, within service scope.</p><p lang="ml">സ്തനങ്ങൾ, മുലക്കണ്ണ്/അരിയോള, ജനനേന്ദ്രിയം, ഗ്രോയിൻ, നിതംബത്തിനിടയിലെ ഭാഗം, മലദ്വാര മേഖല എന്നിവ സേവനത്തിൽ ഉൾപ്പെടില്ല; മൂടിയിരിക്കണം. “Full body” എന്നത് സ്വകാര്യഭാഗങ്ങളിലെ സ്പർശം ഉൾക്കൊള്ളുന്നില്ല. സ്വകാര്യേതര തുട/മുകളിലെ നെഞ്ച് പരിചരണത്തിന് മുൻകൂർ ചർച്ചയും വ്യക്തമായ സമ്മതവും വേണം.</p></div>
-    <div class="card"><h3>Privacy & Confidentiality</h3><p>Handle personal information and session details discreetly. No photography, recording or disclosure without explicit permission, except where legally required.</p><p lang="ml">വ്യക്തിഗത വിവരങ്ങളും സെഷൻ വിവരങ്ങളും രഹസ്യമായി കൈകാര്യം ചെയ്യുക. നിയമപരമായി ആവശ്യമായ സാഹചര്യം ഒഴികെ വ്യക്തമായ അനുമതിയില്ലാതെ ഫോട്ടോ, റെക്കോർഡിംഗ്, വിവരവിതരണം പാടില്ല.</p></div>
-    <div class="card"><h3>Health Information</h3><p>Before a session, disclose relevant allergies, skin conditions, pregnancy, recent surgery, blood pressure concerns, diabetes, heart conditions, medications, injuries or other significant health information.</p><p lang="ml">അലർജി, ചർമ്മപ്രശ്നം, ഗർഭാവസ്ഥ, അടുത്തകാല ശസ്ത്രക്രിയ, രക്തസമ്മർദ്ദം, പ്രമേഹം, ഹൃദ്രോഗം, മരുന്നുകൾ, പരിക്ക് തുടങ്ങിയ പ്രധാന ആരോഗ്യവിവരങ്ങൾ മുൻകൂട്ടി അറിയിക്കുക.</p></div>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>Client Declaration / ക്ലയന്റ് പ്രഖ്യാപനം</h3><p>I confirm that the service scope, techniques, pressure, fees, draping, privacy and limitations have been explained to me. I have disclosed relevant health information and understand that this is wellness care, not clinical treatment. I may decline any area or technique, withdraw consent or stop at any time. I understand the excluded intimate areas remain covered and are not touched.</p><p lang="ml">സേവനപരിധി, രീതികൾ, സമ്മർദ്ദം, ഫീസ്, മൂടൽ, സ്വകാര്യത, പരിമിതികൾ എന്നിവ എനിക്ക് വിശദീകരിച്ചിട്ടുണ്ടെന്ന് ഞാൻ സ്ഥിരീകരിക്കുന്നു. പ്രസക്തമായ ആരോഗ്യവിവരങ്ങൾ അറിയിച്ചിട്ടുണ്ട്. ഇത് വെൽനെസ് പരിചരണമാണെന്നും ക്ലിനിക്കൽ ചികിത്സയല്ലെന്നും മനസ്സിലാക്കുന്നു. ഏത് ഭാഗവും നിരസിക്കാനും സമ്മതം പിൻവലിക്കാനും സെഷൻ നിർത്താനും എനിക്ക് അവകാശമുണ്ട്. ഒഴിവാക്കിയ സ്വകാര്യഭാഗങ്ങൾ മൂടിയിരിക്കുമെന്നും സ്പർശിക്കില്ലെന്നും മനസ്സിലാക്കുന്നു.</p></div>
-</section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
+</section><section class="section" id="consent-link"><h2>🛡️ Client Consent & Body Contact Policy</h2><p class="lead">Before any wellness session, please read the client comfort, privacy, health information and body-contact consent policy.</p><a class="btn btn-green" href="consent.html">Read Consent & Client Boundaries</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
 // Replace this value with your actual Razorpay payment URL before publishing.
 const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
@@ -874,5 +875,25 @@ updateTotal();
   targets.forEach(el=>observer.observe(el));
 })();
 </script><script>
-(function(){var button=document.querySelector('.menu-toggle');var menu=document.querySelector('.main-nav');if(!button||!menu)return;function setMenu(open){menu.classList.toggle('menu-open',open);menu.style.setProperty('display',open?'grid':'none','important');button.setAttribute('aria-expanded',String(open));button.querySelector('.menu-icon').textContent=open?'✕':'☰';}setMenu(false);button.addEventListener('click',function(){setMenu(button.getAttribute('aria-expanded')!=='true');});menu.addEventListener('click',function(event){if(event.target.closest('a'))setMenu(false);});document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenu(false);});})();
+(function(){
+ const button=document.querySelector('.menu-toggle');
+ const menu=document.querySelector('.main-nav');
+ const header=document.querySelector('.site-header');
+ if(!button||!menu||!header)return;
+ function setHeaderHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');}
+ function setMenu(open){
+   setHeaderHeight();
+   menu.classList.toggle('menu-open',open);
+   button.setAttribute('aria-expanded',String(open));
+   const icon=button.querySelector('.menu-icon');
+   if(icon)icon.textContent=open?'✕':'☰';
+   button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+ }
+ setHeaderHeight();
+ window.addEventListener('resize',setHeaderHeight,{passive:true});
+ setMenu(false);
+ button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
+ menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
+})();
 </script></body></html>
