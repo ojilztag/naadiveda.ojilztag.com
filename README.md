@@ -1,17 +1,17 @@
-# NAADIVEDA — Unified Wellness Website
+# NAADIVEDA + THEE THYLAM — Unified Website
 
-Primary website: https://naadiveda.ojilztag.com/
+Primary website: https://theethylam.ojilztag.com/
 
 This single GitHub repository contains the combined NAADIVEDA Traditional Wellness Centre website and THEE THYLAM product presentation/order flow.
 
-## Project structure
+## Website structure
 
-- **NAADIVEDA** is the main brand and wellness-centre identity.
+- **NAADIVEDA** is the wellness-centre identity and presents the traditional wellness and body-care services.
 - **THEE THYLAM** is the one and only retail oil product featured on this website (100 mL).
-- Wellness services, session information, safety guidance, product usage and the THEE THYLAM order form are maintained together in `index.html`.
+- Wellness services, session information, safety guidance, product usage, product gallery and the THEE THYLAM order flow are maintained together in `index.html`.
 - Product price currently displayed: ₹299; shipping: ₹70.
-- The former `theethylam.ojilztag.com` address is treated as a legacy domain and should be configured at the domain provider to redirect to `https://naadiveda.ojilztag.com/`.
+- No redirect to the NAADIVEDA domain is configured in the website code. The NAADIVEDA domain/DNS can be configured separately later.
 
 ## Deployment
 
-The GitHub Pages custom domain is set in `CNAME` to `naadiveda.ojilztag.com`. Point the primary domain's DNS to the existing GitHub Pages deployment using the DNS records required by GitHub Pages. Configure the legacy domain's forwarding separately at the domain/DNS provider; GitHub Pages supports one custom domain per Pages site.
+The GitHub Pages custom domain is set to `theethylam.ojilztag.com` in `CNAME`. The existing THEE THYLAM domain is the single address for checking this combined website.
