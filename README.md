@@ -1,17 +1,19 @@
-# NAADIVEDA + THEE THYLAM — Unified Website
+# NAADIVEDA + THEE THYLAM — One Integrated Website
 
-Primary website: https://theethylam.ojilztag.com/
+This repository maintains one combined website on the existing THEE THYLAM project.
 
-This single GitHub repository contains the combined NAADIVEDA Traditional Wellness Centre website and THEE THYLAM product presentation/order flow.
+- **NAADIVEDA** is the traditional wellness-centre identity and presents the centre overview, wellness services, service rates, session guidance, booking terms, client comfort, privacy and consent information.
+- **THEE THYLAM** is the single retail oil product presented on the website. No other retail oil products are listed.
+- Product details, usage and safety guidance, gallery, order form and WhatsApp order flow are included alongside the wellness-centre information.
+- Product price shown: ₹299 per 100 mL bottle; shipping: ₹70.
+- The website is intended to remain on the existing domain: https://theethylam.ojilztag.com/
+- No redirect, new domain registration or separate deployment is part of this combined-site update.
 
-## Website structure
+## Main files
 
-- **NAADIVEDA** is the wellness-centre identity and presents the traditional wellness and body-care services.
-- **THEE THYLAM** is the one and only retail oil product featured on this website (100 mL).
-- Wellness services, session information, safety guidance, product usage, product gallery and the THEE THYLAM order flow are maintained together in `index.html`.
-- Product price currently displayed: ₹299; shipping: ₹70.
-- No redirect to the NAADIVEDA domain is configured in the website code. The NAADIVEDA domain/DNS can be configured separately later.
+- `index.html` — integrated website content, navigation, responsive layout and order interactions.
+- `CNAME` — existing custom domain configuration; retain it unless the owner later chooses to change domains.
 
-## Deployment
+## Important publishing note
 
-The GitHub Pages custom domain is set to `theethylam.ojilztag.com` in `CNAME`. The existing THEE THYLAM domain is the single address for checking this combined website.
+Changes committed here update the repository. The live website will reflect them only if its current hosting/publishing configuration deploys from this repository and branch.
