@@ -775,7 +775,7 @@ nav.main-nav a{display:flex!important;align-items:center!important;justify-conte
  .menu-toggle{position:relative;z-index:1001}
 }
 @media(min-width:761px){.main-nav{display:flex!important;position:relative!important}.menu-toggle{display:none!important}}
-</style></head><body><div class="site page-contact"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html" aria-current="page">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Contact NAADIVEDA</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="assistant">
+</style></head><body><div class="site page-contact"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="privacy.html">Privacy</a><a href="health-information.html">Health Info</a><a href="contact.html" aria-current="page">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Contact NAADIVEDA</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="assistant">
   <div class="chat-card">
     <h2>💬 NAADIVEDA Information Assistant</h2>
     <p>വില, ഉപയോഗരീതി, ഷിപ്പിംഗ് എന്നിവയെക്കുറിച്ച് ചോദിക്കാം.</p>
@@ -797,7 +797,9 @@ const WHATSAPP_NUMBER="919447342070";
 // Replace this value with your actual Razorpay payment URL before publishing.
 const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
 function updateTotal(){
-  const qty=Number(document.getElementById("b_qty").value)||1;
+  const qtyField=document.getElementById("b_qty");
+  if(!qtyField)return;
+  const qty=Number(qtyField.value)||1;
   const pt=document.getElementById("productTotal");if(pt)pt.textContent=299*qty;
   const td=document.getElementById("totalDisplay");if(td)td.textContent=299*qty+70;
 }
