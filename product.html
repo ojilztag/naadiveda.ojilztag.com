@@ -715,7 +715,37 @@ nav.main-nav.menu-open{display:grid!important}
 nav.main-nav a{min-height:68px;justify-content:center;text-align:center;border:1px solid #e0e5db;border-radius:16px;background:#fffefa;box-shadow:0 5px 16px #183b280b;font-size:15px}
 nav.main-nav a[aria-current=page]{background:#e8f0e6;border-color:#b6cdb5;color:#155032}
 @media(max-width:720px){nav.main-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important;padding:16px!important}nav.main-nav a{min-height:62px;font-size:14px}}
-</style></head><body><div class="site"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>THEE THYLAM Herbal Massage Oil</h1><p>Traditional Wellness Centre · Wayanad</p></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="product.html" aria-current="page">Product</a><a href="booking.html">Booking</a><a href="contact.html">Contact</a></nav><section class="section" id="product">
+</style><style id="naadiveda-layout-refinement">
+/* Menu panel is placed immediately below the brand header */
+.site-header{position:relative!important;top:auto!important}
+.main-nav{position:relative!important;top:auto!important;display:none!important;margin:0!important;padding:18px clamp(14px,3vw,30px)!important;border-top:1px solid #e9e2cf!important;border-bottom:1px solid #e1e5da!important;background:linear-gradient(135deg,#f8f6ee,#eef3eb)!important;box-shadow:0 12px 26px #163b2518!important}
+.main-nav.menu-open{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;animation:menuDrop .22s ease-out}
+.main-nav a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:62px!important;text-align:center!important;padding:13px 12px!important;border:1px solid #dfe5d9!important;border-radius:15px!important;background:#fffefa!important;color:#17422d!important;font-size:14px!important;font-weight:850!important;box-shadow:0 5px 16px #193b280b!important}
+.main-nav a[aria-current=page]{background:#e4efe3!important;border-color:#a9c4a8!important;color:#17422d!important}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.site>.hero,.site>.page-masthead{margin-top:0!important}
+.section{scroll-margin-top:24px}
+@media(max-width:720px){.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:14px!important}.main-nav a{min-height:56px!important;font-size:13px!important}}
+@media(max-width:360px){.main-nav.menu-open{grid-template-columns:1fr 1fr!important}}
+/* page-specific visual identities */
+.site.page-home{--page-accent:#b99755}
+.site.page-about{--page-accent:#7b9a79}
+.site.page-wellness{--page-accent:#6e9b83}
+.site.page-treatments{--page-accent:#9b8662}
+.site.page-product{--page-accent:#bd9850}
+.site.page-booking{--page-accent:#6c8d9a}
+.site.page-contact{--page-accent:#78977c}
+.site .section h2 span{color:var(--page-accent,var(--gold))!important}
+.site .card{border-top:3px solid var(--page-accent,#c8a45f)!important}
+.site .card:hover{border-top-color:var(--forest2)!important}
+.site .page-masthead{background-image:linear-gradient(90deg,#0b2819e9,#123b28b7),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85')!important}
+.site.page-about .page-masthead{background-image:linear-gradient(90deg,#183b2de8,#345a45bd),url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=85')!important}
+.site.page-wellness .page-masthead{background-image:linear-gradient(90deg,#123b28e8,#286443b8),url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1600&q=85')!important}
+.site.page-treatments .page-masthead{background-image:linear-gradient(90deg,#263a2ee8,#766344b8),url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1600&q=85')!important}
+.site.page-product .page-masthead{background-image:linear-gradient(90deg,#243a2ce8,#98763fb8),url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1600&q=85')!important}
+.site.page-booking .page-masthead{background-image:linear-gradient(90deg,#173b3de8,#4c7779b8),url('https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1600&q=85')!important}
+.site.page-contact .page-masthead{background-image:linear-gradient(90deg,#173b2be8,#557c61b8),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=85')!important}
+</style></head><body><div class="site page-product"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="product.html" aria-current="page">Product</a><a href="booking.html">Booking</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>THEE THYLAM Herbal Massage Oil</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="product">
   <div class="product-layout">
     <div class="image-frame">
       <!-- PRODUCT IMAGE: Add your hosted image here, e.g. <img src="https://your-domain.com/thee-thylam.jpg" alt="THEE THYLAM bottle"> -->
