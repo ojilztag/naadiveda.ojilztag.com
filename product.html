@@ -765,7 +765,17 @@ nav.main-nav{position:relative!important;top:auto!important;z-index:999!importan
 nav.main-nav.menu-open{display:grid!important}
 nav.main-nav a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:62px!important;padding:13px 12px!important;border:1px solid #dfe5d9!important;border-radius:15px!important;background:#fffefa!important;color:#17422d!important;text-align:center!important;font-weight:850!important}
 @media(max-width:720px){nav.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:14px!important}nav.main-nav a{min-height:56px!important;font-size:13px!important}}
-</style></head><body><div class="site page-product"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="product.html" aria-current="page">Product</a><a href="booking.html">Booking</a><a href="contact.html">Contact</a><a href="acupressure.html">Acupressure</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>THEE THYLAM Herbal Massage Oil</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="product">
+</style><style id="naadiveda-menu-scroll-fix">
+/* Mobile menu remains anchored below the sticky brand header while scrolling */
+@media(max-width:760px){
+ .site-header{position:sticky!important;top:0!important;z-index:1000!important}
+ .main-nav{display:none!important}
+ .main-nav.menu-open{position:fixed!important;top:var(--naadiveda-header-height,82px)!important;left:0!important;right:0!important;z-index:999!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:16px!important;max-height:calc(100dvh - var(--naadiveda-header-height,82px) - 12px)!important;overflow-y:auto!important;background:#f5f7f0!important;box-shadow:0 16px 28px #102c1b24!important;border-bottom:1px solid #dce4d7!important}
+ .main-nav.menu-open a{min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #e1e4da;border-radius:18px;background:#fffefb;font-size:15px!important;padding:12px!important;white-space:normal}
+ .menu-toggle{position:relative;z-index:1001}
+}
+@media(min-width:761px){.main-nav{display:flex!important;position:relative!important}.menu-toggle{display:none!important}}
+</style></head><body><div class="site page-product"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html" aria-current="page">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>THEE THYLAM Herbal Massage Oil</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="product">
   <div class="product-layout">
     <div class="image-frame">
       <!-- PRODUCT IMAGE: Add your hosted image here, e.g. <img src="https://your-domain.com/thee-thylam.jpg" alt="THEE THYLAM bottle"> -->
@@ -804,31 +814,7 @@ Use a direct image URL. Repeat for all four slots. -->
     <div class="gallery-slot">✨<br>Product photo 3</div>
     <div class="gallery-slot">📦<br>Product photo 4</div>
   </div>
-</section><section class="section" id="order">
-  <h2><span>🛒</span> Order THEE THYLAM</h2>
-  <p class="lead">വിവരങ്ങൾ പൂരിപ്പിച്ച് WhatsApp വഴി ഓർഡർ അയയ്ക്കുക.</p>
-  <div class="card">
-    <div class="form-grid">
-      <div class="field"><label for="b_name">പേര് / Full Name *</label><input id="b_name" autocomplete="name" required></div>
-      <div class="field"><label for="b_mobile">മൊബൈൽ നമ്പർ *</label><input id="b_mobile" type="tel" autocomplete="tel" inputmode="tel" required placeholder="10-digit mobile number"></div>
-      <div class="field"><label for="b_qty">Quantity *</label><select id="b_qty" onchange="updateTotal()"><option value="1">1 Bottle</option><option value="2">2 Bottles</option><option value="3">3 Bottles</option><option value="4">4 Bottles</option><option value="5">5 Bottles</option></select></div>
-      <div class="field"><label for="b_house">വീട്ടുപേര് / House Name *</label><input id="b_house" autocomplete="address-line1" required></div>
-      <div class="field"><label for="b_place">സ്ഥലം / Place *</label><input id="b_place" required></div>
-      <div class="field"><label for="b_po">Post Office (P.O.) *</label><input id="b_po" required></div>
-      <div class="field"><label for="b_district">District *</label><input id="b_district" required></div>
-      <div class="field"><label for="b_pin">PIN Code *</label><input id="b_pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
-      <div class="field"><label for="b_state">State *</label><input id="b_state" value="Kerala" required></div>
-      <div class="field"><label for="b_notes">Additional Notes</label><input id="b_notes" placeholder="Optional"></div>
-    </div>
-    <div class="total-box">
-      <div class="total-row"><span>Product amount</span><strong>₹<span id="productTotal">299</span></strong></div>
-      <div class="total-row"><span>Shipping</span><strong>₹70</strong></div>
-      <div class="total-row total-final"><span>Total payable</span><span>₹<span id="totalDisplay">369</span></span></div>
-    </div>
-    <button class="btn btn-green" type="button" onclick="submitOrder()">📲 WhatsApp വഴി ഓർഡർ അയയ്ക്കുക</button>
-    <p class="notice" style="margin-top:14px">ഓർഡർ വിവരങ്ങൾ WhatsApp-ൽ തുറക്കും. അയയ്ക്കുന്നതിന് മുമ്പ് വിവരങ്ങൾ പരിശോധിക്കുക. പേയ്മെന്റ് ലിങ്ക് ഓർഡർ സന്ദേശത്തിൽ ഉൾപ്പെടുത്താം.</p>
-  </div>
-</section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
+</section><section class="section" id="order-link"><h2>🛒 Order THEE THYLAM</h2><p class="lead">Place your order using our dedicated, secure-looking, easy-to-follow order form.</p><a class="btn btn-green" href="order.html">Continue to Order Form</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
 // Replace this value with your actual Razorpay payment URL before publishing.
 const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
@@ -913,5 +899,25 @@ updateTotal();
   targets.forEach(el=>observer.observe(el));
 })();
 </script><script>
-(function(){var button=document.querySelector('.menu-toggle');var menu=document.querySelector('.main-nav');if(!button||!menu)return;function setMenu(open){menu.classList.toggle('menu-open',open);menu.style.setProperty('display',open?'grid':'none','important');button.setAttribute('aria-expanded',String(open));button.querySelector('.menu-icon').textContent=open?'✕':'☰';}setMenu(false);button.addEventListener('click',function(){setMenu(button.getAttribute('aria-expanded')!=='true');});menu.addEventListener('click',function(event){if(event.target.closest('a'))setMenu(false);});document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenu(false);});})();
+(function(){
+ const button=document.querySelector('.menu-toggle');
+ const menu=document.querySelector('.main-nav');
+ const header=document.querySelector('.site-header');
+ if(!button||!menu||!header)return;
+ function setHeaderHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');}
+ function setMenu(open){
+   setHeaderHeight();
+   menu.classList.toggle('menu-open',open);
+   button.setAttribute('aria-expanded',String(open));
+   const icon=button.querySelector('.menu-icon');
+   if(icon)icon.textContent=open?'✕':'☰';
+   button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+ }
+ setHeaderHeight();
+ window.addEventListener('resize',setHeaderHeight,{passive:true});
+ setMenu(false);
+ button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
+ menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
+})();
 </script></body></html>
