@@ -26,8 +26,7 @@ nav a{text-decoration:none;padding:9px 13px;border-radius:9px;font-size:13px;fon
 .product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .image-frame{min-height:280px;display:flex;align-items:center;justify-content:center;border:1px dashed #c7d4c5;border-radius:18px;background:linear-gradient(145deg,#f8f8f1,#edf4ed);padding:18px;text-align:center;color:#718071}
 .image-frame img{max-width:100%;max-height:440px;object-fit:contain;border-radius:12px}
-/* IMAGE URL PLACEHOLDER: Replace the src below with your hosted image URL.
-   Example: <img src="https://your-domain.com/images/thee-thylam.jpg" alt="THEE THYLAM bottle"> */
+
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .gallery-slot{min-height:165px;border:1px dashed #c7d4c5;border-radius:15px;background:#f0ede4;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#718071}
 .gallery-slot img{width:100%;height:220px;object-fit:cover;border-radius:12px}
@@ -897,90 +896,14 @@ p,h1,h2,h3,li,a,small,label{overflow-wrap:anywhere}
 @media(max-width:720px){.home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-feature-card{min-height:185px;padding:15px}.home-feature-card strong{font-size:18px}.home-feature-card small{font-size:12px}}
 @media(max-width:390px){.home-feature-grid{grid-template-columns:1fr}.home-feature-card{min-height:170px}}
 </style><footer>© <span id="copyrightYear"></span> NAADIVEDA · All Rights Reserved</footer></div><script>
-const WHATSAPP_NUMBER="919447342070";
-// Replace this value with your actual Razorpay payment URL before publishing.
-const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
-function updateTotal(){
-  const qtyField=document.getElementById("b_qty");
-  if(!qtyField)return;
-  const qty=Number(qtyField.value)||1;
-  const pt=document.getElementById("productTotal");if(pt)pt.textContent=299*qty;
-  const td=document.getElementById("totalDisplay");if(td)td.textContent=299*qty+70;
-}
-function submitOrder(){
-  const ids=["b_name","b_mobile","b_house","b_place","b_po","b_district","b_pin","b_state"];
-  for(const id of ids){const el=document.getElementById(id);if(!el.value.trim()){el.focus();alert("ദയവായി എല്ലാ നിർബന്ധമായ ഫീൽഡുകളും പൂരിപ്പിക്കുക.");return;}}
-  const name=document.getElementById("b_name").value.trim();
-  const mobile=document.getElementById("b_mobile").value.trim();
-  const qty=Number(document.getElementById("b_qty").value)||1;
-  const pin=document.getElementById("b_pin").value.trim();
-  if(!/^[0-9]{6}$/.test(pin)){alert("ശരിയായ 6 അക്ക PIN Code നൽകുക.");document.getElementById("b_pin").focus();return;}
-  if(!/^[0-9+\-\s()]{10,16}$/.test(mobile)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("b_mobile").focus();return;}
-  const address=[document.getElementById("b_house").value.trim(),document.getElementById("b_place").value.trim(),document.getElementById("b_po").value.trim()+" P.O.",document.getElementById("b_district").value.trim(),document.getElementById("b_state").value.trim(),pin].join(", ");
-  const total=299*qty+70;
-  const pay=PAYMENT_LINK==="PASTE_RAZORPAY_PAYMENT_LINK_HERE"?"Payment link will be shared by seller":PAYMENT_LINK;
-  const message=`*THEE THYLAM ORDER*
-
-*Customer Name:* ${name}
-*Delivery Address:*
-${document.getElementById("b_house").value.trim()}
-${document.getElementById("b_place").value.trim()}
-${document.getElementById("b_po").value.trim()} P.O.
-${document.getElementById("b_district").value.trim()}, ${document.getElementById("b_state").value.trim()} - ${pin}
-*Customer Phone Number:* ${mobile}
-
-*Order Details:*
-Product: THEE THYLAM Herbal Massage Oil (100 mL)
-Quantity: ${qty}
-Product Amount: ₹${299*qty}
-Shipping: ₹70
-*Total Payable: ₹${total}*
-Payment: ${pay}
-Notes: ${document.getElementById("b_notes").value.trim()||"-"}`;
-  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-  window.open(url,"_blank","noopener");
-}
-function answerQuestion(){
- const raw=document.getElementById("chatInput").value.trim();
- const q=raw.toLowerCase(),box=document.getElementById("chatAnswer");
- if(!raw){box.textContent="ദയവായി ഒരു ചോദ്യം എഴുതുക.";box.style.display="block";return;}
- const has=(...terms)=>terms.some(t=>q.includes(t));
- let answer="";
- if(has("price","cost","rate","വില","എത്ര രൂപ","₹299","₹300")) answer="THEE THYLAM Herbal Massage Oil 100 mL-ന്റെ MRP ₹300 ആണ്. നിലവിലെ website selling price ₹299 per bottle. Parcel/Courier delivery തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രം ₹70 അധികം. ഒരു ബോട്ടിലിന്റെ ആകെ തുക Courier സഹിതം ₹369.";
- else if(has("shipping","delivery","ഡെലിവറി","ഷിപ്പിംഗ്","കൊറിയർ")) answer="₹70 Parcel/Courier charge ബാധകമാകുന്നത് ആ delivery option തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രം. മറ്റ് കൈമാറ്റ ക്രമീകരണങ്ങൾക്ക് ഈ ചാർജ് ബാധകമല്ല. ലഭ്യതയും അന്തിമ delivery arrangement-ഉം ഓർഡർ സ്ഥിരീകരിക്കുമ്പോൾ അറിയിക്കും.";
- else if(has("order","buy","purchase","ഓർഡർ","വാങ്ങ")) answer="Order വിഭാഗത്തിലെ ഫോം പൂരിപ്പിച്ച് പേര്, മൊബൈൽ, വിലാസം, PIN code, quantity എന്നിവ WhatsApp വഴി അയയ്ക്കുക. ഒരു ബോട്ടിലിന്റെ MRP ₹300; website selling price ₹299. Parcel/Courier തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രം ₹70 അധികം. Courier സഹിതം ഒരു ബോട്ടിലിന്റെ ആകെ തുക ₹369.";
- else if(has("quantity","size","volume","100ml","100 ml","അളവ്","എത്ര ml")) answer="ഒരു ബോട്ടിൽ 100 mL ആണ്.";
- else if(has("product","oil","എന്താണ്","ഉൽപ്പന്നം","തൈലം")) answer="NAADIVEDA ഒരു Traditional Wellness Centre ആണ്. ഇവിടെ അവതരിപ്പിക്കുന്ന ഏക എണ്ണ ഉൽപ്പന്നം THEE THYLAM Herbal Massage Oil ആണ്. 100 mL ബോട്ടിൽ, ബാഹ്യ ഉപയോഗത്തിന് മാത്രം.";
- else if(has("use","usage","apply","application","എങ്ങനെ ഉപയോഗ","ഉപയോഗരീതി","പുരട്ട","മസാജ്")) answer="ആവശ്യത്തിന് എണ്ണ എടുത്ത് കഴുത്ത്, തോളുകൾ, പുറം, കാലുകൾ, മുട്ടുകൾ തുടങ്ങിയ ഭാഗങ്ങളിൽ പുറമേ പുരട്ടി മൃദുവായി മസാജ് ചെയ്യാം. ആദ്യം ചെറിയ ഭാഗത്ത് പരീക്ഷിക്കുക. ബാഹ്യ ഉപയോഗത്തിന് മാത്രം; കണ്ണുകളിലും മുറിവുകളിലും പുരട്ടരുത്.";
- else if(has("safety","safe","allergy","side effect","സുരക്ഷ","അലർജി","ദോഷം","മുറിവ്")) answer="ബാഹ്യ ഉപയോഗത്തിന് മാത്രം. ആദ്യം ചെറിയ ഭാഗത്ത് പരീക്ഷിക്കുക. അസ്വസ്ഥത, ചുവപ്പ്, ചൊറിച്ചിൽ എന്നിവ ഉണ്ടായാൽ ഉപയോഗം നിർത്തുക. കണ്ണുകളിലും മുറിവുകളിലും പുരട്ടരുത്. രോഗനിർണയത്തിനോ ചികിത്സയ്ക്കോ പകരമല്ല.";
- else if(has("benefit","benefits","ഗുണം","ഉപകാര")) answer="ഇത് ദൈനംദിന ശരീരപരിചരണത്തിനും മൃദുവായ മസാജിനും ഉദ്ദേശിച്ച പരമ്പരാഗത ഹെർബൽ ഓയിലാണ്. ആശ്വാസവും വിശ്രമവും പിന്തുണയ്ക്കാം; വ്യക്തിഗത അനുഭവങ്ങൾ വ്യത്യാസപ്പെടും, ചികിത്സാ ഫലങ്ങൾ ഉറപ്പില്ല.";
- else if(has("sciatica","sciatic","സയാറ്റിക്ക","lower back","നടുവേദന","tingling","തരിപ്പ്")) answer="Wellness വിഭാഗത്തിൽ നടുവേദന, കാലിലേക്ക് വ്യാപിക്കുന്ന വേദന, തരിപ്പ് എന്നിവയ്ക്കുള്ള comfort-focused wellness approach വിവരിക്കുന്നു. ഇത് സയാറ്റിക്കയെയോ നാഡി അമർച്ചയെയോ രോഗനിർണയം ചെയ്യുകയോ ചികിത്സിക്കുകയോ ചെയ്യുന്നില്ല. തുടർച്ചയായ/തീവ്രമായ ലക്ഷണങ്ങൾക്ക് ആരോഗ്യവിദഗ്ധനെ സമീപിക്കുക.";
- else if(has("nadi","mudra","നാഡി","മുദ്ര")) answer="Nadi Mudra Massage Therapy പരമ്പരാഗത നാഡി-മുദ്ര ആശയങ്ങളും മൃദുവായ മസാജും ചേർന്ന വെൽനെസ് സെഷനാണ്. ആരോഗ്യവിവരങ്ങൾ, സൗകര്യം, സമ്മതം എന്നിവ അനുസരിച്ച് ക്രമീകരിക്കുന്നു.";
- else if(has("facial","head massage","മുഖ മസാജ്","തല മസാജ")) answer="Facial & Head Massage നിരക്ക് ₹1,200 ആണ്. ബുക്കിംഗിനും ലഭ്യതയ്ക്കും Help Desk WhatsApp-ൽ ബന്ധപ്പെടുക.";
- else if(has("shoulder","neck","കഴുത്ത്","തോൾ")) answer="Shoulder & Neck Massage നിരക്ക് ₹1,000 ആണ്. ബുക്കിംഗിനും ലഭ്യതയ്ക്കും Help Desk WhatsApp-ൽ ബന്ധപ്പെടുക.";
- else if(has("price list","service price","session fee","നിരക്ക്","വെൽനെസ്","wellness service","massage service","സേവനങ്ങൾ")) answer="Wellness വിഭാഗത്തിലെ ഓരോ സേവന കാർഡിലും Session Fee നൽകിയിട്ടുണ്ട്. Facial & Head Massage ₹1,200; Shoulder & Neck Massage ₹1,000. മറ്റ് സേവനങ്ങളുടെ നിരക്ക് അവയുടെ കാർഡിൽ പരിശോധിക്കുക. ബുക്കിംഗ് Help Desk വഴി സ്ഥിരീകരിക്കുക.";
- else if(has("booking","book","appointment","ബുക്കിംഗ്","സമയം")) answer="സേവന ബുക്കിംഗ്, ലഭ്യത, സമയം എന്നിവ സ്ഥിരീകരിക്കാൻ Help Desk WhatsApp Chat Bot-ൽ ബന്ധപ്പെടുക.";
- else if(has("gallery","photo","image","ചിത്രം","ഫോട്ടോ")) answer="Product Gallery വിഭാഗത്തിൽ ഉൽപ്പന്ന ചിത്രങ്ങൾക്കുള്ള slots നൽകിയിട്ടുണ്ട്. ചിത്രങ്ങൾ വെബ്സൈറ്റ് പ്രസിദ്ധീകരിക്കുമ്പോൾ ചേർക്കപ്പെടും.";
- else if(has("whatsapp","help desk","contact","support","ബന്ധപ്പെട","ഹെൽപ്പ്")) answer="Help Desk WhatsApp Chat Bot: 9946670571. ഉൽപ്പന്ന ഓർഡറുകൾക്കുള്ള WhatsApp: 9447342070.";
- else if(has("brand","marketed","ojilztag","ആരാണ്","മാർക്കറ്റ്")) answer="THEE THYLAM ഉൽപ്പന്നം OJILZTAG.COM ആണ് മാർക്കറ്റ് ചെയ്യുന്നത്.";
- else if(has("ingredient","ingredients","ചേരുവ","ഘടക")) answer="ചേരുവകളുടെ സ്ഥിരീകരിച്ച പൂർണ്ണ പട്ടിക വെബ്സൈറ്റിൽ നൽകിയിട്ടില്ല. കൃത്യമായ വിവരത്തിന് Help Desk WhatsApp വഴി ചോദിക്കുക.";
- else answer="ഈ ചോദ്യത്തിന് വെബ്സൈറ്റിൽ നൽകിയിരിക്കുന്ന വിവരങ്ങളിൽ നിന്ന് ഉറപ്പുള്ള മറുപടി കണ്ടെത്താനായില്ല. Help Desk WhatsApp Chat Bot (9946670571) വഴി ചോദിക്കാം. ഉൽപ്പന്ന ഓർഡറുകൾ: 9447342070.";
- box.textContent="🌿 "+answer;box.style.display="block";
-}
-const ci=document.getElementById("chatInput");if(ci)ci.addEventListener("keydown",e=>{if(e.key==="Enter")answerQuestion()});
-updateTotal();
-
-
 (function(){
-  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window)) return;
-  document.body.classList.add('reveal-ready');
-  const targets=document.querySelectorAll('.section h2,.card,.hero-order-frame,.helpdesk-panel');
-  targets.forEach((el,i)=>{el.classList.add('reveal');el.style.animationDelay=(Math.min(i%5,4)*70)+'ms';});
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});
-  },{threshold:.12});
-  targets.forEach(el=>observer.observe(el));
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce||!('IntersectionObserver' in window))return;
+ document.body.classList.add('reveal-ready');
+ const targets=document.querySelectorAll('.section h2,.card,.helpdesk-panel');
+ targets.forEach((el,i)=>{el.classList.add('reveal');el.style.animationDelay=(Math.min(i%5,4)*70)+'ms';});
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});
+ targets.forEach(el=>observer.observe(el));
 })();
 </script><script>
 (function(){
