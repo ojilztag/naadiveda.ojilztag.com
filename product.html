@@ -848,7 +848,29 @@ html{scroll-padding-top:calc(var(--naadiveda-header-height,76px) + 18px)}
 }
 
 </style>
-<style id="footer-link-markers">.site-footer a{text-decoration:none!important;display:inline-flex;align-items:flex-start;gap:7px;color:inherit}.site-footer a:before{content:"›";font-weight:900;color:#d8bd78;flex:0 0 auto}.site-footer a:hover{text-decoration:none!important;color:#f2d99d!important}</style></head><body><div class="site page-product"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Health</a><a href="product.html" aria-current="page">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><section class="section" id="product">
+<style id="footer-link-markers">.site-footer a{text-decoration:none!important;display:inline-flex;align-items:flex-start;gap:7px;color:inherit}.site-footer a:before{content:"›";font-weight:900;color:#d8bd78;flex:0 0 auto}.site-footer a:hover{text-decoration:none!important;color:#f2d99d!important}</style><style id="naadiveda-mobile-button-polish">
+/* Consistent, centred calls-to-action across the site */
+a.btn, button.btn, .order-button, .hero-actions a, .brochure-btn {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  box-sizing:border-box!important; text-align:center!important; text-decoration:none!important;
+  margin:12px auto!important; max-width:min(100%,340px)!important; white-space:normal!important;
+  line-height:1.35!important; vertical-align:middle;
+}
+p:has(> a.btn), p:has(> button.btn), .hero-actions, .button-group, .cta-group {
+  display:flex!important; flex-wrap:wrap!important; justify-content:center!important;
+  align-items:center!important; gap:12px!important; text-align:center!important;
+}
+@media(max-width:700px){
+  a.btn, button.btn, .order-button, .hero-actions a, .brochure-btn {
+    width:min(100%,340px)!important; min-height:54px!important; padding:13px 18px!important;
+    border-radius:14px!important; margin:8px auto!important; font-size:15px!important;
+  }
+  p:has(> a.btn), p:has(> button.btn), .hero-actions, .button-group, .cta-group {
+    flex-direction:column!important; gap:10px!important;
+  }
+  .section a.btn, .info-card a.btn { align-self:center!important; }
+}
+</style></head><body><div class="site page-product"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Health</a><a href="product.html" aria-current="page">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><section class="section" id="product">
   <div class="product-layout">
     <div class="image-frame"><img src="/assets/thee-thylam-main.png" alt="THEE THYLAM traditional herbal massage oil" loading="eager" decoding="async"></div>
     <div>
