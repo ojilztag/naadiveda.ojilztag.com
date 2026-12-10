@@ -823,7 +823,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 </div>
 <h3>02 · Service Details / ഏത് സേവനമാണ് വേണ്ടത്?</h3>
 <div class="booking-form-grid">
-<div class="field"><label for="a_category">Service Category *</label><select id="a_category" required><option value="">Select category</option><option>Wellness Care</option><option>Massage Service</option><option>Acupressure</option><option>Not sure – guide me</option></select></div>
+<div class="field"><label for="a_category">Service Category *</label><select id="a_category" required><option value="">Select category</option><option>Wellness Care</option><option>Massage Service</option><option>Not sure – guide me</option></select></div>
 <div class="field"><label for="a_service">Preferred Service *</label><select id="a_service" required><option value="">Select category first</option></select></div>
 <div class="field"><label for="a_area">പരിചരണം ആവശ്യമായ ഭാഗം / Body Area</label><select id="a_area"><option value="">Select if relevant</option><option>Head / Face</option><option>Neck / Shoulder</option><option>Back / Lower Back</option><option>Abdomen</option><option>Arms / Hands</option><option>Legs / Feet</option><option>Multiple areas / Full body</option><option>Not sure</option></select></div>
 <div class="field"><label for="a_people">Number of People</label><select id="a_people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
@@ -856,16 +856,15 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
   <h2><span>🗓️</span> Booking & Charges</h2>
   <div class="grid">
     <div class="card"><h3>Booking Steps</h3><ol><li>Send name, location/PIN, requested service, preferred date and time via WhatsApp.</li><li>Confirm available date/time and appointment.</li><li>Confirm session fee and any charges. Advance payment is required.</li><li>Prepare a clean, calm and private space for home service.</li><li>For cancellations/rescheduling, notify as early as possible, preferably at least 24 hours before.</li></ol><p lang="ml">പേര്, സ്ഥലം/PIN, സേവനം, ഇഷ്ടപ്പെട്ട തീയതി/സമയം WhatsApp-ൽ അയയ്ക്കുക. ലഭ്യതയും അപ്പോയിന്റ്മെന്റും ഉറപ്പാക്കുക. ഫീസും ബാധകമായ ചാർജുകളും സ്ഥിരീകരിച്ച് മുൻകൂർ പെയ്മെന്റ് നടത്തുക. വീട്ടിലെ സേവനത്തിന് ശുചിത്വവും സ്വകാര്യതയും ഉള്ള ഇടം ഒരുക്കുക. മാറ്റം/റദ്ദാക്കൽ സാധ്യമെങ്കിൽ 24 മണിക്കൂർ മുമ്പ് അറിയിക്കുക.</p></div>
-    <div class="card"><h3>Charges</h3><p>Listed rate is the session fee. Travel expenses apply only beyond 60 km from the therapist’s location. Same-location group bookings may qualify for discounts. Session oil application is part of the booked service. THEE THYLAM retail bottles are a separate product purchase. Confirm all charges before booking.</p><p lang="ml">നിരക്ക് സെഷൻ ഫീസ് മാത്രമാണ്. തെറാപ്പിസ്റ്റിന്റെ സ്ഥലത്തുനിന്ന് 60 km-നു മുകളിലായാൽ മാത്രം യാത്രാചെലവ്. ഒരേ സ്ഥലത്തെ ഗ്രൂപ്പ് ബുക്കിംഗിന് ഡിസ്കൗണ്ട് ലഭിച്ചേക്കാം. സെഷനിലെ ഓയിൽ പ്രയോഗം സേവനത്തിന്റെ ഭാഗമാണ്; THEE THYLAM ബോട്ടിൽ പ്രത്യേക ഉൽപ്പന്ന വാങ്ങലാണ്. എല്ലാ ചാർജുകളും മുൻകൂട്ടി ഉറപ്പാക്കുക.</p></div>
+    <div class="card"><h3>Charges</h3><p>Listed rate is the session fee. Any applicable additional charges are explained and confirmed before the appointment. Oil used during the agreed session is part of the service.</p><p lang="ml">നിരക്ക് സെഷൻ ഫീസ് മാത്രമാണ്. ബാധകമായ അധിക ചെലവുകൾ ഉണ്ടെങ്കിൽ അപ്പോയിന്റ്മെന്റിന് മുമ്പ് വ്യക്തമാക്കും. സമ്മതിച്ച സെഷനിലെ എണ്ണപ്രയോഗം സേവനത്തിന്റെ ഭാഗമാണ്.</p></div>
   </div>
 </section><section class="section" id="session-guide"><h2>Session Preparation</h2><p class="lead">For the complete before, during and after-session guide, see the <a href="wellness-services.html#session-guide">Wellness Session Guide</a>.</p></section><section class="section" id="consent-link"><h2>🛡️ Client Consent & Body Contact Policy</h2><p class="lead">Before any wellness session, please read the client comfort, privacy, health information and body-contact consent policy.</p><a class="btn btn-green" href="consent.html">Read Consent & Client Boundaries</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · All Rights Reserved</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
 
 const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
 const appointmentServices={
- "Wellness Care":["Nadi Mudra Massage Therapy","Muscle Tightness & Body Discomfort","Sciatica & Lower-Back Discomfort","Neck & Shoulder Tension","Stress & Relaxation"],
- "Massage Service":["Facial & Head Massage — ₹1,200","Shoulder & Neck Massage — ₹1,000","Back & Belly Massage — ₹1,500","Leg & Foot Massage — ₹1,200","Relaxation Massage — ₹2,000","Joint & Spot Magnetic — ₹2,500","Full Body Therapy (3 sessions) — ₹3,500"],
- "Acupressure":["Acupressure / Localised Comfort Care","Ear Shenmen – Ear Seeds (enquiry only)"],
+ "Wellness Care":["Traditional Nadi Oil Care","Focused Body Care – Neck / Shoulder","Focused Body Care – Back","Focused Body Care – Arms / Legs","Please discuss the suitable session"],
+ "Massage Service":["Traditional Oil-Based Wellness Session","Focused Body Care – Neck / Shoulder","Focused Body Care – Back","Focused Body Care – Arms / Legs"],
  "Not sure – guide me":["Please guide me after reviewing my requirements"]
 };
 const aCategory=document.getElementById("a_category");
