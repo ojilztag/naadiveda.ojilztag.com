@@ -901,7 +901,7 @@ const aPeople=document.getElementById("a_people");
 const aMode=document.getElementById("a_mode");
 const homeRule=document.getElementById("homeServiceRule");
 function updateHomeService(){
- const count=Number(aPeople?.value||1);
+ const rawCount=aPeople?.value||"1";\n const count=rawCount==="10 or more"?10:Number(rawCount);
  const homeOption=aMode?.querySelector('option[value="home"]');
  if(!aMode||!homeOption)return;
  const eligible=count>=6;
@@ -917,7 +917,7 @@ updateHomeService();
 function submitAppointment(event){
  event.preventDefault();
  const form=document.getElementById("appointmentBookingForm");
- if(!form.reportValidity())return;\n if(val("a_mode")==="home" && Number(val("a_people").split(" ")[0])<6){alert("Home Service is available for groups of 6 or more only.");return;}
+ if(!form.reportValidity())return;\n if(val("a_mode")==="home" && (val("a_people")==="10 or more"?10:Number(val("a_people")))<6){alert("Home Service is available for groups of 6 or more only.");return;}
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const phone=val("a_phone");
  if(!/^[0-9+()\-\s]{10,16}$/.test(phone)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("a_phone").focus();return;}
