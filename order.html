@@ -805,7 +805,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <div class="field"><label for="b_pin">PIN Code *</label><input id="b_pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 <div class="field"><label for="b_state">State *</label><input id="b_state" value="Kerala" required></div>
 <div class="field"><label for="b_notes">Additional Notes</label><input id="b_notes" placeholder="Optional"></div></div>
-<div class="order-total"><div class="total-row"><span>Product amount</span><strong>₹<span id="productTotal">299</span></strong></div><div class="total-row"><span>Shipping</span><strong>₹70</strong></div><div class="total-row total-final"><strong>Total payable</strong><strong>₹<span id="totalDisplay">369</span></strong></div></div>
+<div class="field" style="margin-top:14px"><label for="b_courier"><input id="b_courier" type="checkbox" checked onchange="updateTotal()" style="width:auto;min-height:0;margin-right:8px"> Parcel / Courier delivery required (₹70 charge)</label><small style="display:block;color:#637166;margin-top:5px">🚚 ₹70 charge applies only when the order is sent by parcel/courier. If parcel/courier is not required, this charge will not be added.</small></div><div class="order-total"><div class="total-row"><span>Product amount</span><strong>₹<span id="productTotal">299</span></strong></div><div class="total-row"><span>Parcel / Courier charge</span><strong>₹<span id="shippingTotal">70</span></strong></div><div class="total-row total-final"><strong>Total payable</strong><strong>₹<span id="totalDisplay">369</span></strong></div></div>
 <div class="order-actions"><button class="btn btn-green" type="button" onclick="submitOrder()">📲 WhatsApp വഴി ഓർഡർ അയയ്ക്കുക</button></div><p class="notice" style="margin-top:12px">Order details open in WhatsApp for your review. No order is placed until you send the message.</p></div></div></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
 const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
@@ -813,8 +813,42 @@ function updateTotal(){
   const qtyField=document.getElementById("b_qty");
   if(!qtyField)return;
   const qty=Number(qtyField.value)||1;
+  const courier=document.getElementById("b_courier");
+  const shipping=courier&&courier.checked?70:0;
   const pt=document.getElementById("productTotal");if(pt)pt.textContent=299*qty;
-  const td=document.getElementById("totalDisplay");if(td)td.textContent=299*qty+70;
+  const st=document.getElementById("shippingTotal");if(st)st.textContent=shipping;
+  const td=document.getElementById("totalDisplay");if(td)td.textContent=299*qty+shipping;
+}
+function submitOrder(){
+  const ids=["b_name","b_mobile","b_house","b_place","b_po","b_district","b_pin","b_state"];
+  for(const id of ids){const el=document.getElementById(id);if(!el||!el.value.trim()){if(el)el.focus();alert("ദയവായി എല്ലാ നിർബന്ധമായ ഫീൽഡുകളും പൂരിപ്പിക്കുക.");return;}}
+  const name=document.getElementById("b_name").value.trim();
+  const mobile=document.getElementById("b_mobile").value.trim();
+  const qty=Number(document.getElementById("b_qty").value)||1;
+  const pin=document.getElementById("b_pin").value.trim();
+  if(!/^[0-9]{6}$/.test(pin)){alert("ശരിയായ 6 അക്ക PIN Code നൽകുക.");document.getElementById("b_pin").focus();return;}
+  if(!/^[0-9+\\-\\s()]{10,16}$/.test(mobile)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("b_mobile").focus();return;}
+  const courier=document.getElementById("b_courier")?.checked===true;
+  const shipping=courier?70:0;
+  const productAmount=299*qty;
+  const total=productAmount+shipping;
+  const address=[document.getElementById("b_house").value.trim(),document.getElementById("b_place").value.trim(),document.getElementById("b_po").value.trim()+" P.O.",document.getElementById("b_district").value.trim(),document.getElementById("b_state").value.trim(),pin].join(", ");
+  const message=`*THEE THYLAM ORDER*
+
+*Customer Name:* ${name}
+*Delivery Address:*
+${address}
+*Customer Phone Number:* ${mobile}
+
+*Order Details:*
+Product: THEE THYLAM Herbal Massage Oil (100 mL)
+Quantity: ${qty}
+Product Amount: ₹${productAmount}
+Delivery: ${courier?"Parcel / Courier":"Other arrangement (no parcel/courier)"}
+Parcel / Courier Charge: ₹${shipping}
+*Total Payable: ₹${total}*
+Notes: ${document.getElementById("b_notes").value.trim()||"-"}`;
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
 document.getElementById("copyrightYear").textContent=new Date().getFullYear();
 </script><script>(function(){const button=document.querySelector('.menu-toggle'),menu=document.querySelector('.main-nav'),header=document.querySelector('.site-header');if(!button||!menu||!header)return;function size(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}function setMenu(open){size();menu.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));const icon=button.querySelector('.menu-icon');if(icon)icon.textContent=open?'✕':'☰';button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')}size();window.addEventListener('resize',size,{passive:true});setMenu(false);button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)})})();</script></body></html>
