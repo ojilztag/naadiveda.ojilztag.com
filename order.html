@@ -829,7 +829,7 @@ function submitOrder(){
   const qty=Number(document.getElementById("b_qty").value)||1;
   const pin=document.getElementById("b_pin").value.trim();
   if(!/^[0-9]{6}$/.test(pin)){alert("ശരിയായ 6 അക്ക PIN Code നൽകുക.");document.getElementById("b_pin").focus();return;}
-  if(!/^[0-9+\\-\\s()]{10,16}$/.test(mobile)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("b_mobile").focus();return;}
+  if(!/^[0-9+\-\s()]{10,16}$/.test(mobile)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("b_mobile").focus();return;}
   const courier=document.getElementById("b_courier")?.checked===true;
   const shipping=courier?70:0;
   const productAmount=299*qty;
