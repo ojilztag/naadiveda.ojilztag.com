@@ -783,6 +783,22 @@ nav.main-nav.menu-open{position:fixed!important;top:var(--naadiveda-header-heigh
 nav.main-nav.menu-open a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:11px!important;border:1px solid #dfe5d9!important;border-radius:14px!important;background:#fffefa!important;color:#17422d!important;text-align:center!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;white-space:normal!important}
 nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-color:#abc6ad!important}
 @media(max-width:760px){nav.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:12px!important}nav.main-nav.menu-open a{min-height:50px!important;font-size:13px!important}}
+
+/* Appointment form layout */
+.booking-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:14px 0}
+.booking-card h3{margin:24px 0 12px;color:#174b30;font-size:18px}
+.booking-card h3:first-child{margin-top:0}
+.booking-card .field{display:flex;flex-direction:column;gap:6px;margin:10px 0;min-width:0}
+.booking-card .field label{font-weight:750;color:#304638;font-size:14px}
+.booking-card input:not([type=checkbox]),.booking-card select,.booking-card textarea{width:100%;min-width:0;min-height:46px;padding:11px 12px;border:1px solid #d7dfd3;border-radius:12px;background:#fff;color:#203127;font:inherit}
+.booking-card textarea{min-height:86px;resize:vertical}
+.booking-form-note{font-size:13px;line-height:1.65;color:#68766b;margin:8px 0 14px}
+.booking-form-consent{margin:18px 0;padding:14px;border:1px solid #dce5d9;border-radius:13px;background:#f7faf5}
+.booking-form-consent label{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.65}
+.booking-form-consent input{margin-top:5px;flex:0 0 auto}
+.booking-submit{display:flex;width:min(100%,430px);min-height:52px;justify-content:center;align-items:center;margin:18px auto 12px;border:0;cursor:pointer;font:inherit;font-weight:800}
+.booking-form-status{text-align:center;font-weight:700;color:#174b30}
+@media(max-width:650px){.booking-form-grid{grid-template-columns:minmax(0,1fr);gap:8px}.booking-card{padding:16px!important}.booking-card h3{font-size:17px}.booking-submit{width:100%;font-size:15px}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -791,7 +807,49 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <meta property="og:url" content="https://naadiveda.ojilztag.com/booking.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/site.webmanifest">
-</head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent & Policies</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="booking-terms">
+</head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent & Policies</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="appointment-form">
+<h2>🗓️ Book an Appointment / അപ്പോയിന്റ്മെന്റ് ബുക്ക് ചെയ്യുക</h2>
+<p class="lead">ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ വിവരങ്ങൾ പൂരിപ്പിച്ചാൽ Appointment Request WhatsApp-ൽ തയ്യാറാകും. NAADIVEDA ലഭ്യതയും ഫീസും സ്ഥിരീകരിച്ചശേഷം മാത്രമേ ബുക്കിംഗ് ഉറപ്പാകൂ.</p>
+<form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
+<h3>01 · Contact Details / ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ</h3>
+<div class="booking-form-grid">
+<div class="field"><label for="a_name">പേര് / Full Name *</label><input id="a_name" autocomplete="name" required maxlength="100"></div>
+<div class="field"><label for="a_phone">Mobile / WhatsApp Number *</label><input id="a_phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="10-digit number"></div>
+<div class="field"><label for="a_location">സ്ഥലം / Location *</label><input id="a_location" required maxlength="120" placeholder="Place, District"></div>
+<div class="field"><label for="a_pin">PIN Code</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN"></div>
+</div>
+<h3>02 · Service Details / ഏത് സേവനമാണ് വേണ്ടത്?</h3>
+<div class="booking-form-grid">
+<div class="field"><label for="a_category">Service Category *</label><select id="a_category" required><option value="">Select category</option><option>Wellness Care</option><option>Massage Service</option><option>Acupressure</option><option>Not sure – guide me</option></select></div>
+<div class="field"><label for="a_service">Preferred Service *</label><select id="a_service" required><option value="">Select category first</option></select></div>
+<div class="field"><label for="a_area">പരിചരണം ആവശ്യമായ ഭാഗം / Body Area</label><select id="a_area"><option value="">Select if relevant</option><option>Head / Face</option><option>Neck / Shoulder</option><option>Back / Lower Back</option><option>Abdomen</option><option>Arms / Hands</option><option>Legs / Feet</option><option>Multiple areas / Full body</option><option>Not sure</option></select></div>
+<div class="field"><label for="a_people">Number of People</label><select id="a_people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+</div>
+<div class="field"><label for="a_goal">എന്ത് ആവശ്യത്തിനാണ് സെഷൻ വേണ്ടത്? / What would you like support with? *</label><textarea id="a_goal" rows="3" maxlength="1200" required placeholder="Describe your concern, body area and wellness goal briefly."></textarea></div>
+<h3>03 · Appointment Preference / സമയം, സ്ഥലം</h3>
+<div class="booking-form-grid">
+<div class="field"><label for="a_date">Preferred Date *</label><input id="a_date" type="date" required></div>
+<div class="field"><label for="a_time">Preferred Time *</label><select id="a_time" required><option value="">Select time</option><option>Morning (9 AM–12 PM)</option><option>Afternoon (12 PM–3 PM)</option><option>Evening (3 PM–6 PM)</option><option>Flexible – please confirm</option></select></div>
+<div class="field"><label for="a_mode">Appointment Location *</label><select id="a_mode" required><option value="">Select location</option><option>At NAADIVEDA Centre – Wayanad</option><option>Home visit – subject to availability and travel confirmation</option><option>Please discuss available options</option></select></div>
+<div class="field"><label for="a_people_note">Therapist Preference (optional)</label><select id="a_people_note"><option>No preference</option><option>Female therapist preferred</option><option>Male therapist preferred</option></select></div>
+</div>
+<h3>04 · Health & Comfort Information / ആരോഗ്യവിവരങ്ങൾ</h3>
+<p class="booking-form-note">സെഷന്റെ സുരക്ഷ വിലയിരുത്താൻ ആവശ്യമായ വിവരങ്ങൾ മാത്രം നൽകുക. രോഗനിർണയം ആവശ്യമില്ല. സ്വകാര്യ വിവരങ്ങൾ നേരിട്ട് സംസാരിച്ചും അറിയിക്കാം.</p>
+<div class="booking-form-grid">
+<div class="field"><label for="a_duration">പ്രശ്നം എത്ര നാളായി? / Duration</label><select id="a_duration"><option value="">Select if relevant</option><option>A few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option><option>Not applicable</option></select></div>
+<div class="field"><label for="a_injury">Recent injury / surgery?</label><select id="a_injury"><option value="">Select if relevant</option><option>No</option><option>Yes</option><option>Prefer to discuss privately</option></select></div>
+<div class="field"><label for="a_sensation">മരവിപ്പ് / തരിപ്പ് / ബലക്കുറവ് ഉണ്ടോ?</label><select id="a_sensation"><option value="">Select if relevant</option><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+<div class="field"><label for="a_allergy">Oil / Skin Allergy or Sensitivity?</label><select id="a_allergy"><option value="">Select if relevant</option><option>No known sensitivity</option><option>Yes</option><option>Not sure</option></select></div>
+</div>
+<div class="field"><label for="a_health_notes">മരുന്നുകൾ, അലർജി, മറ്റ് പ്രധാന വിവരങ്ങൾ (ഐച്ഛികം)</label><textarea id="a_health_notes" rows="2" maxlength="800" placeholder="Only information relevant to session safety."></textarea></div>
+<div class="field"><label for="a_notes">Additional Notes / മറ്റ് നിർദേശങ്ങൾ</label><textarea id="a_notes" rows="2" maxlength="600" placeholder="Optional"></textarea></div>
+<div class="booking-form-consent"><label><input id="a_consent" type="checkbox" required> ഈ വിവരങ്ങൾ Appointment Request-നായി WhatsApp വഴി NAADIVEDA-യുമായി പങ്കിടാൻ ഞാൻ സമ്മതിക്കുന്നു. ഇത് അപ്പോയിന്റ്മെന്റ് സ്ഥിരീകരണമല്ലെന്ന് മനസ്സിലാക്കുന്നു. *</label></div>
+<button class="btn btn-green booking-submit" type="submit">📲 Appointment Request WhatsApp-ൽ അയയ്ക്കുക</button>
+<p class="booking-form-note">ലഭ്യത, സേവനയോഗ്യത, സെഷൻ ഫീസ്, ബാധകമായ യാത്രാചെലവ് എന്നിവ സ്ഥിരീകരിച്ചശേഷം മാത്രമേ അപ്പോയിന്റ്മെന്റ് ഉറപ്പാകൂ.</p>
+<p id="appointmentFormStatus" class="booking-form-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="section" id="booking-terms">
   <h2><span>🗓️</span> Booking & Charges</h2>
   <div class="grid">
     <div class="card"><h3>Booking Steps</h3><ol><li>Send name, location/PIN, requested service, preferred date and time via WhatsApp.</li><li>Confirm available date/time and appointment.</li><li>Confirm session fee and any charges. Advance payment is required.</li><li>Prepare a clean, calm and private space for home service.</li><li>For cancellations/rescheduling, notify as early as possible, preferably at least 24 hours before.</li></ol><p lang="ml">പേര്, സ്ഥലം/PIN, സേവനം, ഇഷ്ടപ്പെട്ട തീയതി/സമയം WhatsApp-ൽ അയയ്ക്കുക. ലഭ്യതയും അപ്പോയിന്റ്മെന്റും ഉറപ്പാക്കുക. ഫീസും ബാധകമായ ചാർജുകളും സ്ഥിരീകരിച്ച് മുൻകൂർ പെയ്മെന്റ് നടത്തുക. വീട്ടിലെ സേവനത്തിന് ശുചിത്വവും സ്വകാര്യതയും ഉള്ള ഇടം ഒരുക്കുക. മാറ്റം/റദ്ദാക്കൽ സാധ്യമെങ്കിൽ 24 മണിക്കൂർ മുമ്പ് അറിയിക്കുക.</p></div>
@@ -808,6 +866,60 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
   <div class="notice" style="margin-top:18px"><strong>Health Notice / ആരോഗ്യ അറിയിപ്പ്:</strong> Wellness services and massage oil are not medical diagnosis or treatment and do not replace qualified healthcare. Severe or sudden pain, progressive weakness, loss of bladder/bowel control, fever, recent injury, suspected blood clot, open wounds or skin infection require medical advice; emergency symptoms require urgent care. / വെൽനെസ് സേവനങ്ങളും മസാജ് ഓയിലും രോഗനിർണയത്തിനോ ചികിത്സയ്ക്കോ പകരമല്ല. കഠിനമോ പെട്ടെന്നുള്ളതോ ആയ വേദന, വർധിക്കുന്ന ബലക്കുറവ്, മൂത്ര/മല നിയന്ത്രണം നഷ്ടപ്പെടൽ, പനി, പുതിയ പരിക്ക്, രക്തക്കട്ട സംശയം, തുറന്ന മുറിവ്, ചർമ്മ അണുബാധ എന്നിവയ്ക്ക് ആരോഗ്യവിദഗ്ധന്റെ ഉപദേശം തേടുക; അടിയന്തര ലക്ഷണങ്ങളിൽ ഉടൻ ചികിത്സ തേടുക.</div>
 </section><section class="section" id="consent-link"><h2>🛡️ Client Consent & Body Contact Policy</h2><p class="lead">Before any wellness session, please read the client comfort, privacy, health information and body-contact consent policy.</p><a class="btn btn-green" href="consent.html">Read Consent & Client Boundaries</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
+
+const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
+const appointmentServices={
+ "Wellness Care":["Nadi Mudra Massage Therapy","Muscle Tightness & Body Discomfort","Sciatica & Lower-Back Discomfort","Neck & Shoulder Tension","Stress & Relaxation"],
+ "Massage Service":["Facial & Head Massage — ₹1,200","Shoulder & Neck Massage — ₹1,000","Back & Belly Massage — ₹1,500","Leg & Foot Massage — ₹1,200","Relaxation Massage — ₹2,000","Joint & Spot Magnetic — ₹2,500","Full Body Therapy (3 sessions) — ₹3,500"],
+ "Acupressure":["Acupressure / Localised Comfort Care","Ear Shenmen – Ear Seeds (enquiry only)"],
+ "Not sure – guide me":["Please guide me after reviewing my requirements"]
+};
+const aCategory=document.getElementById("a_category");
+const aService=document.getElementById("a_service");
+aCategory.addEventListener("change",()=>{
+ const items=appointmentServices[aCategory.value]||[];
+ aService.innerHTML='<option value="">Select a service</option>'+items.map(x=>'<option>'+x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</option>').join("");
+});
+const aDate=document.getElementById("a_date");
+if(aDate){const now=new Date();aDate.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function submitAppointment(event){
+ event.preventDefault();
+ const form=document.getElementById("appointmentBookingForm");
+ if(!form.reportValidity())return;
+ const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
+ const phone=val("a_phone");
+ if(!/^[0-9+()\-\s]{10,16}$/.test(phone)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("a_phone").focus();return;}
+ const message=`*NAADIVEDA – APPOINTMENT REQUEST*
+*Name:* ${val("a_name")}
+*Mobile / WhatsApp:* ${phone}
+*Location:* ${val("a_location")}
+*PIN Code:* ${val("a_pin")}
+
+*Service Category:* ${val("a_category")}
+*Preferred Service:* ${val("a_service")}
+*Body Area:* ${val("a_area")}
+*Number of People:* ${val("a_people")}
+*Wellness Goal / Concern:* ${val("a_goal")}
+
+*Preferred Date:* ${val("a_date")}
+*Preferred Time:* ${val("a_time")}
+*Appointment Location:* ${val("a_mode")}
+*Therapist Preference:* ${val("a_people_note")}
+
+*Duration:* ${val("a_duration")}
+*Recent Injury / Surgery:* ${val("a_injury")}
+*Numbness / Tingling / Weakness:* ${val("a_sensation")}
+*Oil / Skin Sensitivity:* ${val("a_allergy")}
+*Relevant Health Notes:* ${val("a_health_notes")}
+*Additional Notes:* ${val("a_notes")}
+
+*Consent:* Customer agreed to share these details for an appointment request.
+
+_Note: This is a request only. Availability, suitability and final charges must be confirmed by NAADIVEDA._`;
+ document.getElementById("appointmentFormStatus").textContent="WhatsApp തുറക്കുന്നു…";
+ window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+}
+
 // Replace this value with your actual Razorpay payment URL before publishing.
 const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
 function updateTotal(){
