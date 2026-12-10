@@ -783,6 +783,14 @@ nav.main-nav.menu-open{position:fixed!important;top:var(--naadiveda-header-heigh
 nav.main-nav.menu-open a{display:flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:11px!important;border:1px solid #dfe5d9!important;border-radius:14px!important;background:#fffefa!important;color:#17422d!important;text-align:center!important;font-size:14px!important;font-weight:800!important;line-height:1.35!important;white-space:normal!important}
 nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-color:#abc6ad!important}
 @media(max-width:760px){nav.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:12px!important}nav.main-nav.menu-open a{min-height:50px!important;font-size:13px!important}}
+
+/* THEE THYLAM uploaded product images: preserve complete artwork without cropping */
+.page-product #product .image-frame{padding:10px!important;overflow:hidden!important;aspect-ratio:3/2!important;min-height:0!important;background:#f5f7ef!important}
+.page-product #product .image-frame>img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:12px!important}
+.page-product #gallery .gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.page-product #gallery .gallery-slot{display:block!important;aspect-ratio:3/2!important;min-height:0!important;padding:8px!important;overflow:hidden!important;background:#f5f7ef!important}
+.page-product #gallery .gallery-slot img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:10px!important}
+@media(min-width:900px){.page-product #gallery .gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -794,8 +802,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 </head><body><div class="site page-product"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="acupressure.html">Acupressure</a><a href="product.html" aria-current="page">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent & Policies</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>THEE THYLAM Herbal Massage Oil</h1><p>Traditional Wellness Centre · Wayanad</p></header><section class="section" id="product">
   <div class="product-layout">
     <div class="image-frame">
-      <!-- PRODUCT IMAGE: Add your hosted image here, e.g. <img src="https://your-domain.com/thee-thylam.jpg" alt="THEE THYLAM bottle"> -->
-      <div>🧴<br><strong>THEE THYLAM Product Image</strong><br><small>Product image slot</small></div>
+      <img src="/assets/thee-thylam-main.png" alt="THEE THYLAM traditional herbal massage oil – main product promotional image" loading="eager" decoding="async">
     </div>
     <div>
       <p class="eyebrow" style="color:#8a6a2d">Traditional body care</p>
@@ -819,16 +826,14 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
   </div>
   <p class="notice" style="margin-top:16px">ഈ ഉൽപ്പന്നം പരമ്പരാഗത ശരീര മസാജിനും ബാഹ്യ പരിചരണത്തിനുമുള്ളതാണ്. രോഗനിർണയത്തിനോ ചികിത്സയ്ക്കോ പകരമല്ല; പ്രത്യേക ചികിത്സാ ഫലങ്ങൾ ഉറപ്പുനൽകുന്നില്ല.</p>
 </section><section class="section" id="gallery">
-  <h2><span>🖼️</span> Product Gallery</h2>
-  <p class="lead">നാല് ചിത്രങ്ങൾക്കുള്ള ഇടങ്ങൾ. ഓരോ slot-ലും HTML-ൽ നിങ്ങളുടെ hosted image URL ചേർക്കുക.</p>
+  <h2><span>🖼️</span> THEE THYLAM – Product Gallery</h2>
+  <p class="lead">THEE THYLAM-ന്റെ ഉപയോഗവും ഉൽപ്പന്നവും പരിചയപ്പെടുത്തുന്ന ചിത്രങ്ങൾ.</p>
   <div class="gallery">
-    <!-- Replace each gallery placeholder div with:
-<div class="gallery-slot"><img src="https://your-hosted-image-url.jpg" alt="THEE THYLAM product photo"></div>
-Use a direct image URL. Repeat for all four slots. -->
-    <div class="gallery-slot">🌿<br>Product photo 1</div>
-    <div class="gallery-slot">🧴<br>Product photo 2</div>
-    <div class="gallery-slot">✨<br>Product photo 3</div>
-    <div class="gallery-slot">📦<br>Product photo 4</div>
+    <div class="gallery-slot"><img src="/assets/thee-thylam-relaxation.png" alt="THEE THYLAM – Full body relaxation" loading="lazy" decoding="async"></div>
+    <div class="gallery-slot"><img src="/assets/thee-thylam-body-care.png" alt="THEE THYLAM – Daily body care" loading="lazy" decoding="async"></div>
+    <div class="gallery-slot"><img src="/assets/thee-thylam-neck-shoulder.png" alt="THEE THYLAM – Neck and shoulder care" loading="lazy" decoding="async"></div>
+    <div class="gallery-slot"><img src="/assets/thee-thylam-muscle-care.png" alt="THEE THYLAM – Muscle and body care" loading="lazy" decoding="async"></div>
+    <div class="gallery-slot"><img src="/assets/thee-thylam-back-care.png" alt="THEE THYLAM – Lower back care" loading="lazy" decoding="async"></div>
   </div>
 </section><section class="section" id="order-link"><h2>🛒 Order THEE THYLAM</h2><p class="lead">Place your order using our dedicated, secure-looking, easy-to-follow order form.</p><a class="btn btn-green" href="order.html">Continue to Order Form</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
