@@ -832,8 +832,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <div class="booking-form-grid">
 <div class="field"><label for="a_date">Preferred Date *</label><input id="a_date" type="date" required></div>
 <div class="field"><label for="a_time">Preferred Time *</label><select id="a_time" required><option value="">Select time</option><option>Morning (9 AM–12 PM)</option><option>Afternoon (12 PM–3 PM)</option><option>Evening (3 PM–6 PM)</option><option>Flexible – please confirm</option></select></div>
-<div class="field"><label for="a_mode">Appointment Location *</label><select id="a_mode" required><option value="">Select location</option><option>At NAADIVEDA Centre – Wayanad</option><option>Please discuss available options</option></select></div>
-<div class="field"><label for="a_people_note">Therapist Preference (optional)</label><select id="a_people_note"><option>No preference</option><option>Female therapist preferred</option><option>Male therapist preferred</option></select></div>
+<div class="field"><label for="a_mode">Appointment Location *</label><select id="a_mode" required><option value="">Select location</option><option>At NAADIVEDA Centre – Wayanad</option></select></div>
 </div>
 <h3>04 · Health & Comfort Information / ആരോഗ്യവിവരങ്ങൾ</h3>
 <p class="booking-form-note">സെഷന്റെ സുരക്ഷ വിലയിരുത്താൻ ആവശ്യമായ വിവരങ്ങൾ മാത്രം നൽകുക. രോഗനിർണയം ആവശ്യമില്ല. സ്വകാര്യ വിവരങ്ങൾ നേരിട്ട് സംസാരിച്ചും അറിയിക്കാം.</p>
@@ -854,7 +853,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <section class="section" id="booking-terms">
   <h2><span>🗓️</span> Booking & Charges</h2>
   <div class="grid">
-    <div class="card"><h3>Booking Steps</h3><ol><li>Send name, location/PIN, requested service, preferred date and time via WhatsApp.</li><li>Confirm available date/time and appointment.</li><li>Confirm session fee and any charges. Advance payment is required.</li><li>Prepare a clean, calm and private space for home service.</li><li>For cancellations/rescheduling, notify as early as possible, preferably at least 24 hours before.</li></ol><p lang="ml">പേര്, സ്ഥലം/PIN, സേവനം, ഇഷ്ടപ്പെട്ട തീയതി/സമയം WhatsApp-ൽ അയയ്ക്കുക. ലഭ്യതയും അപ്പോയിന്റ്മെന്റും ഉറപ്പാക്കുക. ഫീസും ബാധകമായ ചാർജുകളും സ്ഥിരീകരിച്ച് മുൻകൂർ പെയ്മെന്റ് നടത്തുക. വീട്ടിലെ സേവനത്തിന് ശുചിത്വവും സ്വകാര്യതയും ഉള്ള ഇടം ഒരുക്കുക. മാറ്റം/റദ്ദാക്കൽ സാധ്യമെങ്കിൽ 24 മണിക്കൂർ മുമ്പ് അറിയിക്കുക.</p></div>
+    <div class="card"><h3>Booking Steps</h3><ol><li>Send name, location/PIN, requested service, preferred date and time via WhatsApp.</li><li>Confirm available date/time and appointment.</li><li>Confirm session fee and any charges. Advance payment is required.</li><li>For cancellations/rescheduling, notify as early as possible, preferably at least 24 hours before.</li></ol><p lang="ml">പേര്, സ്ഥലം/PIN, സേവനം, ഇഷ്ടപ്പെട്ട തീയതി/സമയം WhatsApp-ൽ അയയ്ക്കുക. ലഭ്യതയും അപ്പോയിന്റ്മെന്റും ഉറപ്പാക്കുക. ഫീസും ബാധകമായ ചാർജുകളും സ്ഥിരീകരിച്ച് മുൻകൂർ പെയ്മെന്റ് നടത്തുക. മാറ്റം/റദ്ദാക്കൽ സാധ്യമെങ്കിൽ 24 മണിക്കൂർ മുമ്പ് അറിയിക്കുക.</p></div>
     <div class="card"><h3>Charges</h3><p>Listed rate is the session fee. Any applicable additional charges are explained and confirmed before the appointment. Oil used during the agreed session is part of the service.</p><p lang="ml">നിരക്ക് സെഷൻ ഫീസ് മാത്രമാണ്. ബാധകമായ അധിക ചെലവുകൾ ഉണ്ടെങ്കിൽ അപ്പോയിന്റ്മെന്റിന് മുമ്പ് വ്യക്തമാക്കും. സമ്മതിച്ച സെഷനിലെ എണ്ണപ്രയോഗം സേവനത്തിന്റെ ഭാഗമാണ്.</p></div>
   </div>
 </section><section class="section" id="session-guide"><h2>Session Preparation</h2><p class="lead">For the complete before, during and after-session guide, see the <a href="wellness-services.html#session-guide">Wellness Session Guide</a>.</p></section><section class="section" id="consent-link"><h2>🛡️ Client Consent & Body Contact Policy</h2><p class="lead">Before any wellness session, please read the client comfort, privacy, health information and body-contact consent policy.</p><a class="btn btn-green" href="consent.html">Read Consent & Client Boundaries</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · All Rights Reserved</footer></div><script>
@@ -894,7 +893,6 @@ function submitAppointment(event){
 *Preferred Date:* ${val("a_date")}
 *Preferred Time:* ${val("a_time")}
 *Appointment Location:* ${val("a_mode")}
-*Therapist Preference:* ${val("a_people_note")}
 
 *Duration:* ${val("a_duration")}
 *Recent Injury / Surgery:* ${val("a_injury")}
