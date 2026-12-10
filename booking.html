@@ -825,16 +825,16 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <div class="field"><label for="a_category">Service Category *</label><select id="a_category" required><option value="">Select category</option><option>Traditional Nadi Oil Care</option><option>Not sure – guide me</option></select></div>
 <div class="field"><label for="a_service">Preferred Service *</label><select id="a_service" required><option value="">Select category first</option></select></div>
 <div class="field"><label for="a_area">പരിചരണം ആവശ്യമായ ഭാഗം / Body Area</label><select id="a_area"><option value="">Select if relevant</option><option>Head / Face</option><option>Neck / Shoulder</option><option>Back / Lower Back</option><option>Abdomen</option><option>Arms / Hands</option><option>Legs / Feet</option><option>Multiple areas / Full body</option><option>Not sure</option></select></div>
-<div class="field"><label for="a_people">Number of People</label><select id="a_people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+<div class="field"><label for="a_people">Number of People</label><select id="a_people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10 or more</option></select></div>
 </div>
-<div class="field"><label for="a_goal">എന്ത് ആവശ്യത്തിനാണ് സെഷൻ വേണ്ടത്? / What would you like support with? *</label><textarea id="a_goal" rows="3" maxlength="1200" required placeholder="For example: lower-back discomfort, pain travelling from the back to the leg (sciatica-like symptoms), neck/shoulder tightness, tingling or numbness. Mention any diagnosis or medical advice already received. This is for understanding your request, not for diagnosis."></textarea></div>
+<div class="field"><label for="a_goal">What would you like support with? *</label><select id="a_goal" required><option value="">Choose one</option><option>General relaxation and personal wellness</option><option>Neck or shoulder discomfort</option><option>Back or lower-back discomfort</option><option>Arm or leg discomfort</option><option>Muscle tightness or stiffness</option><option>Traditional Nadi oil-care enquiry</option><option>Other / Prefer to discuss privately</option></select></div>
 <h3>03 · Appointment Preference</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_date">Preferred Date *</label><input id="a_date" type="date" required></div>
 <div class="field"><label for="a_time">Preferred Time *</label><select id="a_time" required><option value="">Select time</option><option>Morning (9 AM–12 PM)</option><option>Afternoon (12 PM–3 PM)</option><option>Evening (3 PM–6 PM)</option><option>Flexible – please confirm</option></select></div>
-<div class="field"><label for="a_mode">Appointment Location *</label><select id="a_mode" required><option value="">Select location</option><option>At NAADIVEDA Centre</option></select></div>
+<div class="field"><label for="a_mode">Service Location *</label><select id="a_mode" required><option value="centre">NAADIVEDA Centre</option><option value="home" disabled>Home Service (available for groups of 6 or more)</option></select></div>
 </div>
-<p class="booking-form-note">സയാറ്റിക്ക, നാഡീവേദന, നടുവേദന തുടങ്ങിയ ലക്ഷണങ്ങളെക്കുറിച്ചുള്ള പൊതുവിവരങ്ങൾ അറിയാൻ <a href="pain-information.html">Pain & Nerve Information</a> കാണുക. NAADIVEDA രോഗനിർണയമോ മെഡിക്കൽ ചികിത്സയോ നൽകുന്നില്ല.</p><h3>04 · Health & Comfort Information</h3>
+<p class="booking-form-note" id="homeServiceRule">Home Service is considered only for groups of 6 or more, subject to availability. Travel charges are calculated separately based on the service location and confirmed before booking.</p>\n<p class="booking-form-note">സയാറ്റിക്ക, നാഡീവേദന, നടുവേദന തുടങ്ങിയ ലക്ഷണങ്ങളെക്കുറിച്ചുള്ള പൊതുവിവരങ്ങൾ അറിയാൻ <a href="pain-information.html">Pain & Nerve Information</a> കാണുക. NAADIVEDA രോഗനിർണയമോ മെഡിക്കൽ ചികിത്സയോ നൽകുന്നില്ല.</p><h3>04 · Health & Comfort Information</h3>
 <p class="booking-form-note">സെഷന്റെ സുരക്ഷ വിലയിരുത്താൻ ആവശ്യമായ വിവരങ്ങൾ മാത്രം നൽകുക. രോഗനിർണയം ആവശ്യമില്ല. സ്വകാര്യ വിവരങ്ങൾ നേരിട്ട് സംസാരിച്ചും അറിയിക്കാം.</p>
 <div class="booking-form-grid">
 <div class="field"><label for="a_duration">പ്രശ്നം എത്ര നാളായി? / Duration</label><select id="a_duration"><option value="">Select if relevant</option><option>A few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option><option>Not applicable</option></select></div>
@@ -854,7 +854,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
   <h2><span>🗓️</span> Booking & Charges</h2>
   <div class="grid">
     <div class="card"><h3>Booking Steps</h3><ol><li>Send name, location/PIN, requested service, preferred date and time via WhatsApp.</li><li>Confirm available date/time and appointment.</li><li>Confirm the session fee and any applicable charges before the appointment.</li><li>For cancellations/rescheduling, notify as early as possible, preferably at least 24 hours before.</li></ol><p lang="ml">പേര്, സ്ഥലം/PIN, സേവനം, ഇഷ്ടപ്പെട്ട തീയതി/സമയം WhatsApp-ൽ അയയ്ക്കുക. ലഭ്യതയും അപ്പോയിന്റ്മെന്റും ഉറപ്പാക്കുക. ഫീസും ബാധകമായ അധിക ചെലവുകളും അപ്പോയിന്റ്മെന്റിന് മുമ്പ് വ്യക്തമായി ഉറപ്പാക്കുക. മാറ്റം/റദ്ദാക്കൽ സാധ്യമെങ്കിൽ 24 മണിക്കൂർ മുമ്പ് അറിയിക്കുക.</p></div>
-    <div class="card"><h3>Charges</h3><p>Listed rate is the session fee. Any applicable additional charges are explained and confirmed before the appointment. Oil used during the agreed session is part of the service.</p><p lang="ml">നിരക്ക് സെഷൻ ഫീസ് മാത്രമാണ്. ബാധകമായ അധിക ചെലവുകൾ ഉണ്ടെങ്കിൽ അപ്പോയിന്റ്മെന്റിന് മുമ്പ് വ്യക്തമാക്കും. സമ്മതിച്ച സെഷനിലെ എണ്ണപ്രയോഗം സേവനത്തിന്റെ ഭാഗമാണ്.</p></div>
+    <div class="card"><h3>Charges</h3><p>Appointment requests must be submitted through this online form; walk-in bookings are not accepted. Home Service is considered only for groups of 6 or more. THEE THYLAM 100 mL is ₹299 when purchased separately. Home-service travel charges are quoted according to the location and confirmed before booking. The ₹70 parcel/courier charge applies only to product delivery, not to home-service travel.</p><p lang="ml">അപ്പോയിന്റ്മെന്റുകൾ ഈ ഓൺലൈൻ ഫോമിലൂടെ മാത്രമാണ് സ്വീകരിക്കുന്നത്; നേരിട്ടുള്ള walk-in booking ഇല്ല. 6 പേരോ അതിലധികമോ ഉള്ള ഗ്രൂപ്പുകൾക്ക് മാത്രമാണ് Home Service പരിഗണിക്കുക. THEE THYLAM 100 mL പ്രത്യേകം വാങ്ങുമ്പോൾ ₹299 ആണ്. യാത്രാചെലവ് സ്ഥലമനുസരിച്ച് കണക്കാക്കി മുൻകൂട്ടി അറിയിക്കും. ₹70 parcel/courier charge ഉൽപ്പന്ന ഡെലിവറിക്ക് മാത്രമാണ്; Home Service യാത്രാചെലവല്ല.</p></div>
   </div>
 </section><section class="section" id="session-guide"><h2>Session Preparation</h2><p class="lead">For the complete before, during and after-session guide, see the <a href="wellness-services.html#session-guide">Wellness Session Guide</a>.</p></section><section class="section" id="consent-link"><h2>🛡️ Client Consent & Body Contact Policy</h2><p class="lead">Before any wellness session, please read the client comfort, privacy, health information and body-contact consent policy.</p><a class="btn btn-green" href="consent.html">Read Consent & Client Boundaries</a></section><footer class="site-footer">
   <div style="max-width:1120px;margin:0 auto;text-align:left">
@@ -897,17 +897,34 @@ aCategory.addEventListener("change",()=>{
 });
 const aDate=document.getElementById("a_date");
 if(aDate){const now=new Date();aDate.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+const aPeople=document.getElementById("a_people");
+const aMode=document.getElementById("a_mode");
+const homeRule=document.getElementById("homeServiceRule");
+function updateHomeService(){
+ const count=Number(aPeople?.value||1);
+ const homeOption=aMode?.querySelector('option[value="home"]');
+ if(!aMode||!homeOption)return;
+ const eligible=count>=6;
+ homeOption.disabled=!eligible;
+ if(!eligible&&aMode.value==="home")aMode.value="centre";
+ homeOption.textContent=eligible?"Home Service (6+ people; subject to confirmation)":"Home Service (available for groups of 6 or more)";
+ if(homeRule)homeRule.textContent=eligible
+ ? "Your group meets the minimum of 6 people for a Home Service request. Availability and location-based travel charges will be confirmed before booking."
+ : "Home Service is considered only for groups of 6 or more, subject to availability. Travel charges are calculated separately based on the service location and confirmed before booking.";
+}
+aPeople?.addEventListener("change",updateHomeService);
+updateHomeService();
 function submitAppointment(event){
  event.preventDefault();
  const form=document.getElementById("appointmentBookingForm");
- if(!form.reportValidity())return;
+ if(!form.reportValidity())return;\n if(val("a_mode")==="home" && Number(val("a_people").split(" ")[0])<6){alert("Home Service is available for groups of 6 or more only.");return;}
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const phone=val("a_phone");
  if(!/^[0-9+()\-\s]{10,16}$/.test(phone)){alert("ശരിയായ മൊബൈൽ നമ്പർ നൽകുക.");document.getElementById("a_phone").focus();return;}
- const message=`*NAADIVEDA – APPOINTMENT REQUEST*
+ const message=`*NAADIVEDA – ONLINE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
 *Mobile / WhatsApp:* ${phone}
-*Location:* ${val("a_location")}
+*Location:* ${val("a_location")}\n*Booking Method:* Online appointment request
 *PIN Code:* ${val("a_pin")}
 
 *Service Category:* ${val("a_category")}
@@ -918,7 +935,7 @@ function submitAppointment(event){
 
 *Preferred Date:* ${val("a_date")}
 *Preferred Time:* ${val("a_time")}
-*Appointment Location:* ${val("a_mode")}
+*Service Location:* ${val("a_mode")==="home"?"Home Service (6+ people)":"NAADIVEDA Centre"}\n*Home Service Travel Charge:* ${val("a_mode")==="home"?"To be quoted by location and confirmed before booking":"Not applicable"}
 
 *Duration:* ${val("a_duration")}
 *Recent Injury / Surgery:* ${val("a_injury")}
