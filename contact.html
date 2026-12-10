@@ -797,6 +797,34 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
   <div class="helpdesk-panel">
     <h2 class="helpdesk-title">Contact & Help Desk</h2><p class="lead">For appointments and information about NAADIVEDA and THEE THYLAM.</p>
     <a class="helpdesk-whatsapp animated-contact" href="https://wa.me/919946670571?text=Hello%2C%20I%20need%20help%20with%20NAADIVEDA" target="_blank" rel="noopener"><span class="helpdesk-icon" aria-hidden="true">☏</span><span class="helpdesk-copy"><strong>QA Assistant</strong><span>Chat with the QA Assistant for appointments and enquiries</span></span></a>
+    <div class="card qa-assistant-card" style="margin-top:18px;text-align:left">
+      <h3>QA Assistant · Quick Questions</h3>
+      <p>Choose a topic and tell us what you would like to know. Your question will be prepared for WhatsApp.</p>
+      <form id="qaAssistantForm">
+        <div class="field" style="margin:12px 0">
+          <label for="qaTopic">1. What can we help you with?</label>
+          <select id="qaTopic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>Appointment / Booking</option>
+            <option>Traditional Nadi Oil Care</option>
+            <option>THEE THYLAM Product</option>
+            <option>Session fees and timings</option>
+            <option>Safety, consent and client information</option>
+            <option>Other enquiry</option>
+          </select>
+        </div>
+        <div class="field" style="margin:12px 0">
+          <label for="qaQuestion">2. What is your question?</label>
+          <textarea id="qaQuestion" name="question" rows="3" required maxlength="800" placeholder="Type your question here..."></textarea>
+        </div>
+        <div class="field" style="margin:12px 0">
+          <label for="qaName">3. Your name (optional)</label>
+          <input id="qaName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name">
+        </div>
+        <button class="btn btn-green" type="submit" style="display:flex;width:min(100%,320px);margin:16px auto 0;justify-content:center">Send Question to QA Assistant</button>
+        <p id="qaAssistantStatus" role="status" aria-live="polite" style="font-size:13px;margin:10px 0 0;text-align:center">Your WhatsApp app will open with your question ready to send.</p>
+      </form>
+    </div>
     <div class="card" style="margin-top:18px;text-align:left"><h3>Centre & Business Details</h3>
       <p><strong>NAADIVEDA · OJILZTAG.COM</strong><br>Wayanad, Kerala</p>
       <p>For appointments, THEE THYLAM product information and general enquiries, please use the NAADIVEDA Assistant above.</p>
@@ -861,5 +889,21 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
  button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
  menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
  document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
+})();
+</script><script>
+(function(){
+ const form=document.getElementById('qaAssistantForm');
+ if(!form)return;
+ form.addEventListener('submit',function(event){
+   event.preventDefault();
+   const topic=document.getElementById('qaTopic').value.trim();
+   const question=document.getElementById('qaQuestion').value.trim();
+   const name=document.getElementById('qaName').value.trim();
+   if(!topic||!question){document.getElementById('qaAssistantStatus').textContent='Please choose a topic and enter your question.';return;}
+   const message=['Hello QA Assistant,','Topic: '+topic,'Question: '+question,name?'Name: '+name:''].filter(Boolean).join('\n');
+   const url='https://wa.me/919946670571?text='+encodeURIComponent(message);
+   window.open(url,'_blank','noopener');
+   document.getElementById('qaAssistantStatus').textContent='WhatsApp opened with your question. Please review and send it.';
+ });
 })();
 </script></body></html>
