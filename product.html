@@ -800,6 +800,11 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 .page-product #gallery .gallery-slot{display:flex!important;align-items:center!important;justify-content:center!important;aspect-ratio:3/2!important;min-height:0!important;height:auto!important;padding:7px!important;overflow:hidden!important;background:#f5f7ef!important}
 .page-product #gallery .gallery-slot img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;opacity:1!important;filter:none!important;box-shadow:none!important}
 @media(max-width:600px){.page-product #product.section{padding:22px 14px!important}.page-product #product .product-layout{padding:12px!important;gap:16px!important}.page-product #product .image-frame{width:100%!important;max-height:none!important}.page-product #gallery.section{padding:24px 14px!important}.page-product #gallery>.lead{font-size:16px!important;line-height:1.65!important}.page-product #gallery .gallery{display:flex!important;flex-direction:column!important;gap:16px!important;width:100%!important}.page-product #gallery .gallery-slot{display:flex!important;width:100%!important;aspect-ratio:3/2!important;padding:6px!important;border-radius:14px!important}.page-product #gallery .gallery-slot img{width:100%!important;height:100%!important;object-fit:contain!important}}
+
+/* Single working order CTA at bottom; centered on mobile and desktop */
+.page-product #order-link .product-order-action{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:18px auto 0!important;text-align:center!important}
+.page-product #order-link .product-order-action .btn{display:inline-flex!important;justify-content:center!important;align-items:center!important;min-width:min(100%,260px)!important;text-align:center!important}
+@media(max-width:600px){.page-product #order-link.section{text-align:center!important;padding-left:18px!important;padding-right:18px!important}.page-product #order-link .lead{text-align:center!important}.page-product #order-link .product-order-action{justify-content:center!important}.page-product #order-link .product-order-action .btn{width:min(100%,320px)!important;margin-inline:auto!important}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -821,7 +826,6 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
       <div class="hero-order-frame">
         <div class="price">₹299 <small>/ 100 mL</small></div>
         <div class="shipping-line">🚚 Parcel/Courier charge: ₹70 (only if sent by parcel/courier)</div>
-        <a class="btn btn-green" href="#order">🛒 ഓർഡർ ചെയ്യൂ</a>
       </div>
     </div>
   </div>
@@ -844,7 +848,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
     <div class="gallery-slot"><img src="/assets/thee-thylam-muscle-care.png" alt="THEE THYLAM – Muscle and body care" loading="lazy" decoding="async"></div>
     <div class="gallery-slot"><img src="/assets/thee-thylam-back-care.png" alt="THEE THYLAM – Lower back care" loading="lazy" decoding="async"></div>
   </div>
-</section><section class="section" id="order-link"><h2>🛒 Order THEE THYLAM</h2><p class="lead">Place your order using our dedicated, secure-looking, easy-to-follow order form.</p><a class="btn btn-green" href="order.html">Continue to Order Form</a></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
+</section><section class="section" id="order-link"><h2>🛒 Order THEE THYLAM</h2><p class="lead">ഓർഡർ ചെയ്യാൻ താഴെയുള്ള ബട്ടൺ അമർത്തുക.</p><div class="product-order-action"><a class="btn btn-green" href="order.html">🛒 ഓർഡർ ചെയ്യൂ</a></div></section><footer>© <span id="copyrightYear"></span> NAADIVEDA · OJILZTAG.COM<br>Traditional Wellness Centre · Featuring THEE THYLAM — One Exclusive Herbal Massage Oil · 100 mL · For External Use Only</footer></div><script>
 const WHATSAPP_NUMBER="919447342070";
 // Replace this value with your actual Razorpay payment URL before publishing.
 const PAYMENT_LINK="PASTE_RAZORPAY_PAYMENT_LINK_HERE";
