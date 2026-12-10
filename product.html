@@ -791,6 +791,15 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 .page-product #gallery .gallery-slot{display:block!important;aspect-ratio:3/2!important;min-height:0!important;padding:8px!important;overflow:hidden!important;background:#f5f7ef!important}
 .page-product #gallery .gallery-slot img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:10px!important}
 @media(min-width:900px){.page-product #gallery .gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* Mobile product-image clarity fix: remove old decorative stock-photo overlay */
+.page-product #product .image-frame:before,.page-product #product .image-frame:after{content:none!important;display:none!important;background:none!important;opacity:0!important}
+.page-product #product .image-frame{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;aspect-ratio:3/2!important;min-height:0!important;height:auto!important;padding:8px!important;overflow:hidden!important;background:#f5f7ef!important}
+.page-product #product .image-frame>img{position:relative!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;box-shadow:none!important}
+.page-product #gallery .gallery{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+.page-product #gallery .gallery-slot{display:flex!important;align-items:center!important;justify-content:center!important;aspect-ratio:3/2!important;min-height:0!important;height:auto!important;padding:7px!important;overflow:hidden!important;background:#f5f7ef!important}
+.page-product #gallery .gallery-slot img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;opacity:1!important;filter:none!important;box-shadow:none!important}
+@media(max-width:600px){.page-product #product.section{padding:22px 14px!important}.page-product #product .product-layout{padding:12px!important;gap:16px!important}.page-product #product .image-frame{width:100%!important;max-height:none!important}.page-product #gallery.section{padding:24px 14px!important}.page-product #gallery>.lead{font-size:16px!important;line-height:1.65!important}.page-product #gallery .gallery{gap:10px!important}.page-product #gallery .gallery-slot{padding:5px!important;border-radius:13px!important}}
 </style>
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
