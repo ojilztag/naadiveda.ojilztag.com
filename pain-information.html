@@ -16,6 +16,17 @@ main{scroll-margin-top:160px;}
  footer{padding:28px 18px calc(36px + env(safe-area-inset-bottom))!important;}
 }
 @media(min-width:701px){.main-nav[style*="display: grid"],.main-nav[style*="display:grid"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+
+/* Sticky menu header + fixed dropdown panel: reliable open/close on mobile and desktop */
+.site{overflow:visible!important}
+.site-header{position:sticky!important;top:0!important;z-index:12000!important;isolation:isolate;background:#fffdf8!important}
+.main-nav{display:none!important;position:fixed!important;top:var(--naadiveda-header-height,78px)!important;left:0!important;right:0!important;z-index:11999!important;max-height:calc(100dvh - var(--naadiveda-header-height,78px) - 8px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#fffdf8!important;padding:14px clamp(12px,3vw,28px) 18px!important;border-bottom:2px solid #c8a45f!important;box-shadow:0 14px 28px rgba(16,59,39,.18)!important;backdrop-filter:none!important}
+.main-nav.menu-open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;align-content:start!important}
+.main-nav a{min-width:0!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:11px 10px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;border:1px solid #e2e5dc!important;border-radius:14px!important;background:#fff!important}
+.main-nav a[aria-current=page]{background:#eaf1e8!important;border-color:#a9c2a9!important;color:#155032!important}
+html{scroll-padding-top:calc(var(--naadiveda-header-height,78px) + 18px)!important}
+[id]{scroll-margin-top:calc(var(--naadiveda-header-height,78px) + 18px)!important}
+@media(max-width:700px){.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.main-nav a{min-height:50px!important;font-size:13px!important}.site-header{min-height:76px!important}}
 </style><style>
 :root{--forest:#123b28;--green:#286443;--gold:#c8a45f;--cream:#f4efe4;--ink:#203127;--muted:#536257;--line:#ddd8cb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9e5d9;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -1147,7 +1158,7 @@ main{scroll-margin-top:160px;}
  footer{padding:28px 18px calc(36px + env(safe-area-inset-bottom))!important;}
 }
 @media(min-width:701px){.main-nav[style*="display: grid"],.main-nav[style*="display:grid"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
-</style></head><body><div class="site page-pain-information"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness</a><a href="treatments.html">Treatments</a><a href="pain-information.html" aria-current="page">Wellness Guide</a><a href="mudra-acupressure.html">Mudra</a><a href="pressure-points.html">Pressure Points</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Pain & Nerve Information</h1><p>Sciatica · Back Pain · Neck & Shoulder · Body Care Awareness</p></header>
+</style></head><body><div class="site page-pain-information"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness</a><a href="treatments.html">Treatments</a><a href="pain-information.html" aria-current="page">Wellness Guide</a><a href="mudra-acupressure.html">Mudra</a><a href="pressure-points.html">Pressure Points</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a><a href="stress-anxiety.html">Stress & Anxiety</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Pain & Nerve Information</h1><p>Sciatica · Back Pain · Neck & Shoulder · Body Care Awareness</p></header>
 <section class="section" id="understanding">
  <span class="info-tag">HEALTH EDUCATION</span>
  <h2>Understanding Pain & Nerve Symptoms</h2>
@@ -1229,36 +1240,4 @@ main{scroll-margin-top:160px;}
       <p style="margin:0">© <span id="copyrightYear"></span> NAADIVEDA · All Rights Reserved</p>
     </div>
   </div>
-</footer></div><script>
-(function(){
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce||!('IntersectionObserver' in window))return;
- document.body.classList.add('reveal-ready');
- const targets=document.querySelectorAll('.section h2,.card,.helpdesk-panel');
- targets.forEach((el,i)=>{el.classList.add('reveal');el.style.animationDelay=(Math.min(i%5,4)*70)+'ms';});
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});
- targets.forEach(el=>observer.observe(el));
-})();
-</script><script>
-(function(){
- const button=document.querySelector('.menu-toggle');
- const menu=document.querySelector('.main-nav');
- const header=document.querySelector('.site-header');
- if(!button||!menu||!header)return;
- function setHeaderHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');}
- function setMenu(open){
-   setHeaderHeight();
-   menu.classList.toggle('menu-open',open);
-   button.setAttribute('aria-expanded',String(open));
-   const icon=button.querySelector('.menu-icon');
-   if(icon)icon.textContent=open?'✕':'☰';
-   button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
- }
- setHeaderHeight();
- window.addEventListener('resize',setHeaderHeight,{passive:true});
- setMenu(false);
- button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
- menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
- document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
-})();
-</script></body></html>
+</footer></div><script>(function(){const button=document.querySelector('.menu-toggle'),menu=document.querySelector('.main-nav'),header=document.querySelector('.site-header');if(!button||!menu||!header)return;function syncHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}function setMenu(open){syncHeight();menu.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');const icon=button.querySelector('.menu-icon');if(icon)icon.textContent=open?'✕':'☰'}syncHeight();window.addEventListener('resize',syncHeight,{passive:true});setMenu(false);button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});})();</script></body></html>
