@@ -935,7 +935,7 @@ function submitAppointment(event){
  if(!form.reportValidity())return;
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const phone=val("a_phone");
- if(!/^[0-9+()\\-\\s]{10,16}$/.test(phone)){alert("Please enter a valid mobile / WhatsApp number.");document.getElementById("a_phone").focus();return;}
+ if(!/^[0-9+()\\s-]{10,16}$/.test(phone)){alert("Please enter a valid mobile / WhatsApp number.");document.getElementById("a_phone").focus();return;}
  const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
  if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
