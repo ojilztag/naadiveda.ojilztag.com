@@ -832,4 +832,18 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
       <p style="margin:0">© <span id="copyrightYear"></span> NAADIVEDA · All Rights Reserved</p>
     </div>
   </div>
-</footer></div><script>(function(){const button=document.querySelector('.menu-toggle'),menu=document.querySelector('.main-nav'),header=document.querySelector('.site-header');if(!button||!menu||!header)return;function syncHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}function setMenu(open){syncHeight();menu.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');const icon=button.querySelector('.menu-icon');if(icon)icon.textContent=open?'✕':'☰'}syncHeight();window.addEventListener('resize',syncHeight,{passive:true});setMenu(false);button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});})();</script></body></html>
+</footer></div><script>
+(function(){const d=document.getElementById("client_consent_date");if(d){const n=new Date();d.value=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10);}})();
+function submitSessionConsent(event){
+ event.preventDefault();
+ const form=document.getElementById("sessionConsentForm");
+ if(!form.reportValidity())return;
+ const clientName=document.getElementById("client_consent_name").value.trim();
+ const date=document.getElementById("client_consent_date").value;
+ const record={completed:true,clientName,date,acknowledgedAt:new Date().toISOString(),items:[0,1,2,3,4].map(i=>document.getElementById("session_"+i).checked)};
+ try{sessionStorage.setItem("naadiveda_booking_consent_v1",JSON.stringify(record));}
+ catch(error){alert("Your browser could not temporarily connect the consent checklist. Please enable site storage and try again.");return;}
+ document.getElementById("consentSubmitStatus").textContent="Consent checklist completed. Returning to your booking form…";
+ window.setTimeout(()=>{window.location.href="booking.html#consent-step";},650);
+}
+</script><script>(function(){const button=document.querySelector('.menu-toggle'),menu=document.querySelector('.main-nav'),header=document.querySelector('.site-header');if(!button||!menu||!header)return;function syncHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}function setMenu(open){syncHeight();menu.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');const icon=button.querySelector('.menu-icon');if(icon)icon.textContent=open?'✕':'☰'}syncHeight();window.addEventListener('resize',syncHeight,{passive:true});setMenu(false);button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});})();</script></body></html>
