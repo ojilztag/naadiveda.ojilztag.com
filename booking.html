@@ -16,6 +16,17 @@ main{scroll-margin-top:160px;}
  footer{padding:28px 18px calc(36px + env(safe-area-inset-bottom))!important;}
 }
 @media(min-width:701px){.main-nav[style*="display: grid"],.main-nav[style*="display:grid"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+
+/* Sticky menu header + fixed dropdown panel: reliable open/close on mobile and desktop */
+.site{overflow:visible!important}
+.site-header{position:sticky!important;top:0!important;z-index:12000!important;isolation:isolate;background:#fffdf8!important}
+.main-nav{display:none!important;position:fixed!important;top:var(--naadiveda-header-height,78px)!important;left:0!important;right:0!important;z-index:11999!important;max-height:calc(100dvh - var(--naadiveda-header-height,78px) - 8px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#fffdf8!important;padding:14px clamp(12px,3vw,28px) 18px!important;border-bottom:2px solid #c8a45f!important;box-shadow:0 14px 28px rgba(16,59,39,.18)!important;backdrop-filter:none!important}
+.main-nav.menu-open{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;align-content:start!important}
+.main-nav a{min-width:0!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:11px 10px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;border:1px solid #e2e5dc!important;border-radius:14px!important;background:#fff!important}
+.main-nav a[aria-current=page]{background:#eaf1e8!important;border-color:#a9c2a9!important;color:#155032!important}
+html{scroll-padding-top:calc(var(--naadiveda-header-height,78px) + 18px)!important}
+[id]{scroll-margin-top:calc(var(--naadiveda-header-height,78px) + 18px)!important}
+@media(max-width:700px){.main-nav.menu-open{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.main-nav a{min-height:50px!important;font-size:13px!important}.site-header{min-height:76px!important}}
 </style><style>
 :root{--forest:#123b28;--green:#286443;--gold:#c8a45f;--cream:#f4efe4;--ink:#203127;--muted:#536257;--line:#ddd8cb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9e5d9;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -1115,7 +1126,7 @@ main{scroll-margin-top:160px;}
  footer{padding:28px 18px calc(36px + env(safe-area-inset-bottom))!important;}
 }
 @media(min-width:701px){.main-nav[style*="display: grid"],.main-nav[style*="display:grid"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
-</style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL NADI OIL CARE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Wellness Guide</a><a href="mudra-acupressure.html">Mudra</a><a href="pressure-points.html">Pressure Points</a><a href="product.html">Product</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
+</style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL NADI OIL CARE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Wellness Guide</a><a href="mudra-acupressure.html">Mudra</a><a href="pressure-points.html">Pressure Points</a><a href="product.html">Product</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a><a href="stress-anxiety.html">Stress & Anxiety</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Complete this form to share your service requirements with NAADIVEDA. All appointment requests are submitted online through WhatsApp. Home Service is available from one person onwards; preferred dates and times help us coordinate the visit.</p>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
@@ -1228,109 +1239,4 @@ main{scroll-margin-top:160px;}
       <p style="margin:0">© <span id="copyrightYear"></span> NAADIVEDA · All Rights Reserved</p>
     </div>
   </div>
-</footer></div><script>
-const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
-const aDate=document.getElementById("a_date");
-if(aDate){const now=new Date();aDate.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
-const peopleSelect=document.getElementById("a_people");
-function updateQuestionWording(){
- const isSingle=peopleSelect && peopleSelect.value==="1 person";
- const setText=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
- setText("concernPrompt",isSingle
-  ?"Select all concerns or experiences that apply to you."
-  :"Select all concerns or experiences relevant to the people attending. If their needs differ, include those details in the individual notes.");
- setText("goalLabel",isSingle?"Please describe your main requirement (optional)":"Please describe the group's requirements (optional)");
- setText("durationLabel",isSingle?"How long have these concerns been present?":"How long have these concerns been present among the attendees?");
- setText("injuryLabel",isSingle?"Have you had a recent injury or surgery?":"Has anyone attending had a recent injury or surgery?");
- setText("sensationLabel",isSingle?"Do you experience tingling, numbness or weakness?":"Does anyone attending experience tingling, numbness or weakness?");
- setText("allergyLabel",isSingle?"Do you have any oil, herbal or skin sensitivity?":"Does anyone attending have an oil, herbal or skin sensitivity?");
- setText("conditionLabel",isSingle?"Do you have any relevant health conditions?":"Do any attendees have relevant health conditions?");
- setText("medicationLabel",isSingle?"Are you currently taking any medication?":"Are any attendees currently taking medication?");
- setText("healthNotesLabel",isSingle?"Additional health information, allergies or individual notes":"Additional health information, allergies or notes for each attendee");
- const groupOptions=document.querySelectorAll('#a_injury option, #a_sensation option, #a_allergy option, #a_medication option');
- groupOptions.forEach(option=>{if(option.textContent.includes("some members of the group"))option.hidden=isSingle;});
-}
-peopleSelect?.addEventListener("change",updateQuestionWording);
-updateQuestionWording();
-function selectedValues(name){return [...new Set(Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value.trim()).filter(Boolean))];}
-const CONSENT_SESSION_KEY="naadiveda_booking_consent_v1";
-function getBookingConsent(){try{return JSON.parse(sessionStorage.getItem(CONSENT_SESSION_KEY)||"null");}catch(e){return null;}}
-function refreshBookingConsent(){
- const consent=getBookingConsent(), name=document.getElementById("a_name")?.value.trim()||"";
- const valid=!!(consent&&consent.completed===true&&consent.clientName&&name&&consent.clientName.toLowerCase()===name.toLowerCase());
- const status=document.getElementById("bookingConsentStatus"), checkbox=document.getElementById("a_consent");
- if(status)status.textContent=valid?"✓ Consent checklist completed by "+consent.clientName+" on "+consent.date+".":"Please review and complete the consent checklist using the button below. The name must match the booking name.";
- if(checkbox)checkbox.checked=valid;
- return valid;
-}
-document.getElementById("a_name")?.addEventListener("input",refreshBookingConsent);
-window.addEventListener("pageshow",refreshBookingConsent);
-refreshBookingConsent();
-function submitAppointment(event){
- event.preventDefault();
- const form=document.getElementById("appointmentBookingForm");
- if(!form.reportValidity())return;
- if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
- const bookingConsent=getBookingConsent();
- const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
- const phone=val("a_phone");
- if(!/^[0-9+()\\s-]{10,16}$/.test(phone)){alert("Please enter a valid mobile / WhatsApp number.");document.getElementById("a_phone").focus();return;}
- const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
- if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
- if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
-*Name:* ${val("a_name")}
-*Mobile / WhatsApp:* ${phone}
-*Home Visit Location:* ${val("a_location")}
-*PIN Code:* ${val("a_pin")}
-*Booking Method:* Online request via website
-
-*Number of People:* ${val("a_people")}
-*Service Interest:* ${val("a_category")}
-*Body Areas:* ${areas.join(", ")}
-*Requirements / Concerns:* ${concerns.join(", ")}
-*Additional Requirement:* ${val("a_goal")}
-
-*Preferred Date:* ${val("a_date")}
-*Preferred Time:* ${val("a_time")}
-*Duration:* ${val("a_duration")}
-*Recent Injury / Surgery:* ${val("a_injury")}
-*Tingling / Numbness / Weakness:* ${val("a_sensation")}
-*Oil / Skin Sensitivity:* ${val("a_allergy")}
-*Relevant Health Condition:* ${val("a_health_condition")}
-*Current Medication:* ${val("a_medication")}
-*Health Notes:* ${val("a_health_notes")}
-*Visit Arrangements:* ${val("a_notes")}
-
-*Client Consent Checklist:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. All required checklist statements were acknowledged on this device. Final consent will be reconfirmed in person.
-*Information Sharing:* Client agreed to share the entered booking details with NAADIVEDA for appointment coordination.
-*Travel Charge:* To be estimated from the visit location and distance and shared before appointment confirmation.
-
-_Please contact me to coordinate the home visit date, time, service arrangements and applicable charges._`;
- document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your appointment details…";
- window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
-}
-(function(){const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!('IntersectionObserver' in window))return;document.body.classList.add('reveal-ready');const targets=document.querySelectorAll('.section h2,.card');targets.forEach((el,i)=>{el.classList.add('reveal');el.style.animationDelay=(Math.min(i%5,4)*70)+'ms';});const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12});targets.forEach(el=>observer.observe(el));})();
-</script><script>
-(function(){
- const button=document.querySelector('.menu-toggle');
- const menu=document.querySelector('.main-nav');
- const header=document.querySelector('.site-header');
- if(!button||!menu||!header)return;
- function setHeaderHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px');}
- function setMenu(open){
-   setHeaderHeight();
-   menu.classList.toggle('menu-open',open);
-   button.setAttribute('aria-expanded',String(open));
-   const icon=button.querySelector('.menu-icon');
-   if(icon)icon.textContent=open?'✕':'☰';
-   button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
- }
- setHeaderHeight();
- window.addEventListener('resize',setHeaderHeight,{passive:true});
- setMenu(false);
- button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));
- menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
- document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
-})();
-</script></body></html>
+</footer></div><script>(function(){const button=document.querySelector('.menu-toggle'),menu=document.querySelector('.main-nav'),header=document.querySelector('.site-header');if(!button||!menu||!header)return;function syncHeight(){document.documentElement.style.setProperty('--naadiveda-header-height',Math.ceil(header.getBoundingClientRect().height)+'px')}function setMenu(open){syncHeight();menu.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');const icon=button.querySelector('.menu-icon');if(icon)icon.textContent=open?'✕':'☰'}syncHeight();window.addEventListener('resize',syncHeight,{passive:true});setMenu(false);button.addEventListener('click',()=>setMenu(button.getAttribute('aria-expanded')!=='true'));menu.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false)});})();</script></body></html>
