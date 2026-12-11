@@ -1,0 +1,37 @@
+/* NAADIVEDA shared responsive navigation */
+(function(){
+  'use strict';
+  function init(){
+    const button=document.querySelector('.menu-toggle');
+    const menu=document.querySelector('.main-nav');
+    const header=document.querySelector('.site-header');
+    if(!button||!menu||!header||button.dataset.ndReady==='true')return;
+    button.dataset.ndReady='true';
+    if(!menu.id){menu.id='main-menu';button.setAttribute('aria-controls',menu.id);}
+    const icon=button.querySelector('.menu-icon');
+    const label=button.querySelector('span:not(.menu-icon)');
+    function syncHeight(){
+      const height=Math.ceil(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--nd-header-height',height+'px');
+    }
+    function setOpen(open){
+      syncHeight();
+      menu.classList.toggle('menu-open',open);
+      button.setAttribute('aria-expanded',String(open));
+      button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+      if(icon)icon.textContent=open?'✕':'☰';
+      if(label)label.textContent=open?'CLOSE':'MENU';
+    }
+    setOpen(false);
+    button.addEventListener('click',function(){setOpen(button.getAttribute('aria-expanded')!=='true');});
+    menu.addEventListener('click',function(event){if(event.target.closest('a'))setOpen(false);});
+    document.addEventListener('keydown',function(event){if(event.key==='Escape')setOpen(false);});
+    document.addEventListener('click',function(event){
+      if(button.getAttribute('aria-expanded')==='true'&&!menu.contains(event.target)&&!button.contains(event.target))setOpen(false);
+    });
+    window.addEventListener('resize',syncHeight,{passive:true});
+    window.addEventListener('orientationchange',syncHeight,{passive:true});
+    syncHeight();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
