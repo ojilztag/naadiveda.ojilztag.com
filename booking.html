@@ -790,7 +790,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 .booking-card .field{display:flex;flex-direction:column;gap:6px;margin:10px 0;min-width:0}
 .booking-card .field label{font-weight:750;color:#304638;font-size:14px}
 .booking-card input:not([type=checkbox]),.booking-card select,.booking-card textarea{width:100%;min-width:0;min-height:46px;padding:11px 12px;border:1px solid #d7dfd3;border-radius:12px;background:#fff;color:#203127;font:inherit}
-.booking-card textarea{min-height:86px;resize:vertical}
+.booking-card textarea{min-height:86px;resize:vertical}.booking-options{margin:10px 0 16px;border:1px solid #dce5d9;border-radius:13px;background:#fbfcf8;overflow:hidden}.booking-options summary{padding:13px 15px;cursor:pointer;font-weight:800;color:#174b30;list-style:none}.booking-options summary::-webkit-details-marker{display:none}.booking-options summary:after{content:"＋";float:right;font-size:18px}.booking-options[open] summary:after{content:"−"}.booking-options summary span{font-size:12px;font-weight:500;color:#718071}.booking-options .booking-choice-grid{padding:0 12px 12px}#openConsentChecklist{margin:4px 0 8px;display:inline-flex}
 .booking-form-note{font-size:13px;line-height:1.65;color:#68766b;margin:8px 0 14px}
 .booking-form-consent{margin:18px 0;padding:14px;border:1px solid #dce5d9;border-radius:13px;background:#f7faf5}
 .booking-form-consent label{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.65}
@@ -828,7 +828,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <p class="booking-form-note">Home Service is arranged for individuals and groups. Please share the number of people so the visit duration, service arrangement and travel estimate can be planned appropriately.</p>
 <h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Select all areas you would like to discuss. Full Body may be selected along with any specific areas.</p>
-<div class="booking-choice-grid">
+<details class="booking-options"><summary>Choose body areas <span>(tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Full Body"> Full Body</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"> Head / Scalp</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"> Neck</label>
@@ -842,13 +842,11 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Knees"> Knees</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Legs / Calves"> Legs / Calves</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Feet"> Feet</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Multiple areas"> Multiple areas</label>
-</div>
+</div></details>
 <h3>04 · What Would You Like Support With?</h3>
 <p class="booking-form-note" id="concernPrompt">Select all concerns or experiences relevant to you. This information helps us understand your request and prepare for a discussion before the session.</p>
-<div class="booking-choice-grid">
+<details class="booking-options"><summary>Choose requirements / concerns <span>(tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="General relaxation / wellness"> General relaxation / wellness</label>
-<label class="booking-choice"><input type="checkbox" name="a_concerns" value="Full body care"> Full body care</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Neck discomfort"> Neck discomfort</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Shoulder discomfort"> Shoulder discomfort</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Upper or lower back discomfort"> Upper or lower back discomfort</label>
@@ -865,7 +863,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Swelling"> Swelling</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Posture-related discomfort"> Posture-related discomfort</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Other concern / discuss privately"> Other concern / discuss privately</label>
-</div>
+</div></details>
 <div class="field"><label for="a_goal" id="goalLabel">Please describe your main requirement (optional)</label><textarea id="a_goal" rows="3" maxlength="1200" placeholder="Share any additional details that will help us understand your request."></textarea></div>
 <h3>05 · Health & Comfort Information</h3>
 <div class="booking-form-grid">
@@ -883,7 +881,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 <div class="field"><label for="a_time">Preferred Time *</label><select id="a_time" required><option value="">Choose preferred time</option><option>Morning (9 AM–12 PM)</option><option>Afternoon (12 PM–3 PM)</option><option>Evening (3 PM–6 PM)</option><option>Flexible – coordinate with me</option></select></div>
 </div>
 <div class="field"><label for="a_notes">Additional arrangements / access details (optional)</label><textarea id="a_notes" rows="2" maxlength="700" placeholder="Preferred contact time, parking or visit coordination details."></textarea></div>
-<div class="booking-form-consent"><label><input id="a_consent" type="checkbox" required> I agree to share the details entered in this form with NAADIVEDA through WhatsApp for appointment coordination. I understand that the appointment date, visit schedule and applicable charges will be confirmed with me. *</label></div>
+<div class="booking-form-consent" id="consent-step"><strong>Client Consent Checklist *</strong><p class="booking-form-note" id="bookingConsentStatus">Before sending your appointment request, please review and complete the required consent checklist.</p><a class="btn btn-outline" id="openConsentChecklist" href="session-consent.html?return=booking">Review & Complete Consent Checklist</a><input id="a_consent" type="checkbox" required hidden aria-hidden="true" tabindex="-1"><p class="booking-form-note">Your consent checklist must be completed using the link above. Final comfort and consent will be reconfirmed in person before the session.</p></div><div class="booking-form-consent"><label><input id="a_data_consent" type="checkbox" required> I agree to share the details entered in this form with NAADIVEDA through WhatsApp for appointment coordination. I understand that the appointment date, visit schedule and applicable charges will be confirmed with me. *</label></div>
 <button class="btn btn-green booking-submit" type="submit">Send Online Home Service Request via WhatsApp</button>
 <p class="booking-form-note">Travel charges are estimated according to the visit location and distance, and shared with you before confirming the appointment. Session details and applicable service charges are also discussed in advance.</p>
 <p id="appointmentFormStatus" class="booking-form-status" role="status" aria-live="polite"></p>
@@ -897,7 +895,7 @@ nav.main-nav.menu-open a[aria-current=page]{background:#e8f0e6!important;border-
 </div>
 </section>
 <section class="section" id="session-guide"><h2>Preparing for Your Home Visit</h2><p class="lead">Please keep the preferred service areas, a comfortable space, and any relevant health or allergy information ready for discussion. The practitioner will review the agreed service, session duration and charges with you before beginning.</p><p lang="ml">സേവനം ആവശ്യമായ ശരീരഭാഗങ്ങൾ, സൗകര്യപ്രദമായ സ്ഥലം, പ്രസക്തമായ ആരോഗ്യവിവരങ്ങൾ, അലർജികൾ എന്നിവ ചർച്ചയ്ക്കായി തയ്യാറാക്കുക. സെഷൻ ആരംഭിക്കുന്നതിന് മുമ്പ് സേവനം, സമയം, ഫീസ് എന്നിവ വിശദീകരിച്ച് ഉറപ്പാക്കും.</p></section>
-<section class="section" id="consent-link"><h2>Client Consent & Personal Comfort</h2><p class="lead">Review the client comfort, privacy, health information and body-contact guidance before your appointment.</p><a class="btn btn-green" href="consent.html">Review Client Consent Information</a></section><footer class="site-footer">
+<section class="section" id="consent-link"><h2>Client Consent & Personal Comfort</h2><p class="lead">Complete the required consent checklist directly from the booking form before sending your appointment request.</p><a class="btn btn-green" href="session-consent.html?return=booking">Open Session Consent Checklist</a></section><footer class="site-footer">
   <div style="max-width:1120px;margin:0 auto;text-align:left">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;padding:4px 0 20px">
       <div>
@@ -948,11 +946,26 @@ function updateQuestionWording(){
 }
 peopleSelect?.addEventListener("change",updateQuestionWording);
 updateQuestionWording();
-function selectedValues(name){return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value);}
+function selectedValues(name){return [...new Set(Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value.trim()).filter(Boolean))];}
+const CONSENT_SESSION_KEY="naadiveda_booking_consent_v1";
+function getBookingConsent(){try{return JSON.parse(sessionStorage.getItem(CONSENT_SESSION_KEY)||"null");}catch(e){return null;}}
+function refreshBookingConsent(){
+ const consent=getBookingConsent(), name=document.getElementById("a_name")?.value.trim()||"";
+ const valid=!!(consent&&consent.completed===true&&consent.clientName&&name&&consent.clientName.toLowerCase()===name.toLowerCase());
+ const status=document.getElementById("bookingConsentStatus"), checkbox=document.getElementById("a_consent");
+ if(status)status.textContent=valid?"✓ Consent checklist completed by "+consent.clientName+" on "+consent.date+".":"Please review and complete the consent checklist using the button below. The name must match the booking name.";
+ if(checkbox)checkbox.checked=valid;
+ return valid;
+}
+document.getElementById("a_name")?.addEventListener("input",refreshBookingConsent);
+window.addEventListener("pageshow",refreshBookingConsent);
+refreshBookingConsent();
 function submitAppointment(event){
  event.preventDefault();
  const form=document.getElementById("appointmentBookingForm");
  if(!form.reportValidity())return;
+ if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
+ const bookingConsent=getBookingConsent();
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const phone=val("a_phone");
  if(!/^[0-9+()\\s-]{10,16}$/.test(phone)){alert("Please enter a valid mobile / WhatsApp number.");document.getElementById("a_phone").focus();return;}
@@ -983,7 +996,8 @@ function submitAppointment(event){
 *Health Notes:* ${val("a_health_notes")}
 *Visit Arrangements:* ${val("a_notes")}
 
-*Consent:* Client agreed to share the entered information with NAADIVEDA for appointment coordination.
+*Client Consent Checklist:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. All required checklist statements were acknowledged on this device. Final consent will be reconfirmed in person.
+*Information Sharing:* Client agreed to share the entered booking details with NAADIVEDA for appointment coordination.
 *Travel Charge:* To be estimated from the visit location and distance and shared before appointment confirmation.
 
 _Please contact me to coordinate the home visit date, time, service arrangements and applicable charges._`;
