@@ -51,3 +51,26 @@ body a.home-feature-card strong,body a.home-feature-card small{color:#fff!import
  :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions)>:where(a,button){width:100%;min-height:52px}
  :where(.qa-more-questions,.helpdesk-whatsapp){margin-block:22px 28px!important}
 }
+
+
+/* SITE-WIDE FINAL PASS: readable text, predictable buttons and spacing */
+body{font-size:16px;line-height:1.7}
+body :where(p,li,dd,dt,label,summary){line-height:1.65}
+body :where(.card,.info-card,.policy-card,.booking-card,.qa-faq-card,.notice-card){min-width:0;overflow-wrap:anywhere}
+body :where(.card,.info-card,.policy-card,.booking-card,.qa-faq-card) :where(h2,h3,p,li,a,small,strong){max-width:100%;overflow-wrap:anywhere}
+body :where(.hero,.page-masthead,.chat-card,.helpdesk-whatsapp,.site-footer,footer){color:#fff}
+body :where(.hero,.page-masthead,.chat-card,.helpdesk-whatsapp,.site-footer,footer) :where(h1,h2,h3,p,li,small,strong,a:not(.btn)){color:#fff!important}
+body :where(.hero,.page-masthead) :where(.eyebrow,.pill){color:#fff4d6!important}
+body :where(a.btn,button.btn,.btn,.brochure-btn,.order-button,.hero-actions a,.session-actions a){display:inline-flex;align-items:center;justify-content:center;min-height:50px;max-width:100%;padding:12px 18px;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+body :where(.qa-more-questions,.helpdesk-whatsapp){margin-block:20px!important}
+body :where(input,select,textarea){box-sizing:border-box;max-width:100%;min-width:0}
+body :where(input[type=checkbox],input[type=radio]){width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important;flex:0 0 20px!important}
+body :where(label){overflow-wrap:anywhere}
+body :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #b17c20!important;outline-offset:3px!important}
+@media(max-width:700px){
+ body{font-size:16px}
+ body :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions){flex-direction:column;align-items:stretch;gap:12px}
+ body :where(.hero-actions a,.session-actions a,.button-group a,.cta-group a,.form-actions button){width:100%;max-width:100%;min-height:52px}
+ body :where(.section,.page-content,.content-section){min-width:0}
+}
