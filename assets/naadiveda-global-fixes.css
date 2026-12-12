@@ -34,3 +34,20 @@ footer h1,footer h2,footer h3,footer p,footer a,footer strong{color:#fff!importa
 .hero .eyebrow,.hero .pill,.page-masthead .eyebrow{color:#fff4d6!important}
 body a.home-feature-card{color:#fff!important}
 body a.home-feature-card strong,body a.home-feature-card small{color:#fff!important}
+
+/* SITE-WIDE COMPONENT SPACING AND TEXT LEGIBILITY */
+:where(.card,.booking-card,.policy-card,.info-card,.faq-card){min-width:0;overflow-wrap:anywhere}
+:where(.card,.booking-card,.policy-card,.info-card,.faq-card) :where(p,li,label,small){line-height:1.7}
+:where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px!important;margin-block:20px!important}
+:where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions)>:where(a,button){margin:0!important;min-width:0;max-width:100%;white-space:normal}
+:where(.qa-more-questions,.helpdesk-whatsapp){margin-block:22px 26px!important}
+:where(.qa-more-questions,.helpdesk-whatsapp)+.card{margin-top:22px!important}
+:where(.section,.page-content,.content-section) :where(h1,h2,h3){text-wrap:pretty}
+:where(.section,.page-content,.content-section) :where(p,li){overflow-wrap:break-word;word-break:normal}
+:where(input,select,textarea,button){font-family:inherit}
+:focus-visible{outline:3px solid #b18b3c!important;outline-offset:3px!important}
+@media(max-width:700px){
+ :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions){flex-direction:column;align-items:stretch;gap:12px!important}
+ :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions)>:where(a,button){width:100%;min-height:52px}
+ :where(.qa-more-questions,.helpdesk-whatsapp){margin-block:22px 28px!important}
+}
