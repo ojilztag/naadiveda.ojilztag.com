@@ -18,3 +18,19 @@ body{color:#203127}
 .booking-card,.booking-options,.booking-choice-grid{min-width:0!important;max-width:100%!important}
 .booking-card input:not([type=checkbox]),.booking-card select,.booking-card textarea{max-width:100%!important;min-width:0!important}
 @media(max-width:650px){.booking-choice-grid{grid-template-columns:minmax(0,1fr)!important}.booking-choice{font-size:16px!important;padding:13px 14px!important;min-height:54px!important}.page-masthead h1{font-size:clamp(25px,7vw,34px)!important;line-height:1.25!important}.page-masthead{padding:25px 16px!important}}
+
+/* GLOBAL CONTRAST SYSTEM — enforce readable foregrounds on image/dark surfaces */
+.home-feature-card,.home-feature-card:visited,.home-feature-card:hover,.home-feature-card:focus,
+.home-feature-card strong,.home-feature-card small{color:#fff!important}
+.home-feature-card{background-color:#103b27!important;text-shadow:0 1px 3px rgba(0,0,0,.55)!important}
+.home-feature-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,28,17,.94) 0%,rgba(4,28,17,.48) 58%,rgba(4,28,17,.16) 100%);pointer-events:none;z-index:0}
+.home-feature-card>*{position:relative;z-index:1}
+.home-feature-card span{color:#fff!important;background:rgba(0,0,0,.42)!important}
+.hero,.page-masthead,.chat-card,.helpdesk-whatsapp,footer{color:#fff!important}
+.hero h1,.hero h2,.hero h3,.hero p,.hero a,.hero strong,.hero span,
+.page-masthead h1,.page-masthead h2,.page-masthead h3,.page-masthead p,.page-masthead a,.page-masthead strong,
+.chat-card h1,.chat-card h2,.chat-card h3,.chat-card p,.chat-card a,.chat-card strong,
+footer h1,footer h2,footer h3,footer p,footer a,footer strong{color:#fff!important}
+.hero .eyebrow,.hero .pill,.page-masthead .eyebrow{color:#fff4d6!important}
+body a.home-feature-card{color:#fff!important}
+body a.home-feature-card strong,body a.home-feature-card small{color:#fff!important}
