@@ -141,3 +141,28 @@ body :where(.card,.info-card,.policy-card,.booking-card) :where(p,li){text-wrap:
   min-height:56px!important;margin-top:16px!important;padding:14px 15px!important;font-size:17px!important;
  }
 }
+
+/* 2026-12-13 RESPONSIVE READING NORMALISATION
+   Last-layer overrides keep ordinary reading comfortable and prevent desktop-wide CTA rules
+   from producing oversized mobile blocks. */
+html{font-size:16px!important}
+body{font-size:16px!important;line-height:1.7!important}
+body :where(.section,.page-content,.content-section) :where(p,li,.lead){font-size:16px!important;line-height:1.75!important}
+body :where(.section,.page-content,.content-section) :where(h2){font-size:clamp(23px,3vw,31px)!important;line-height:1.3!important}
+body :where(.section,.page-content,.content-section) :where(h3){font-size:clamp(18px,2vw,22px)!important;line-height:1.38!important}
+body :where(.card,.info-card,.policy-card,.booking-card,.qa-faq-card){height:auto!important;min-height:0!important;padding:clamp(16px,2vw,23px)!important;border-radius:17px!important}
+body :where(.grid,.cards-grid,.home-feature-grid){gap:clamp(12px,1.8vw,18px)!important}
+body :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions){width:auto!important;max-width:100%!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+body :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions)>:where(a,button),
+body :where(a.btn,button.btn,.btn,.brochure-btn,.order-button){width:auto!important;max-width:100%!important;min-height:46px!important;margin:4px auto!important;padding:11px 16px!important;font-size:16px!important;line-height:1.35!important}
+@media(max-width:700px){
+ body{font-size:16px!important;line-height:1.7!important}
+ body :where(.section,.page-content,.content-section){padding:24px 16px!important}
+ body :where(.section,.page-content,.content-section) :where(p,li,.lead){font-size:16px!important;line-height:1.72!important}
+ body :where(.section,.page-content,.content-section) :where(h2){font-size:clamp(23px,6.3vw,29px)!important}
+ body :where(.section,.page-content,.content-section) :where(h3){font-size:19px!important}
+ body :where(.card,.info-card,.policy-card,.booking-card,.qa-faq-card){padding:17px!important;border-radius:16px!important}
+ body :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions){width:100%!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+ body :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions)>:where(a,button),
+ body :where(a.btn,button.btn,.btn,.brochure-btn,.order-button){width:100%!important;min-height:48px!important;margin:4px 0!important;font-size:16px!important}
+}
