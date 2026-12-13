@@ -172,3 +172,56 @@ body{color:var(--nd-ink)!important;background:#f1f0e9!important;font-size:16px!i
     width:24px!important;
   }
 }
+
+
+/* Compact single button-like frame: keep all descriptor text inside, with no outer glow */
+.nadi-hero .nadi-hero-kicker-frame{
+  display:flex!important;
+  width:fit-content!important;
+  max-width:min(100%,430px)!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  margin:0 auto 20px!important;
+  padding:12px 24px!important;
+  border:1px solid #c9aa68!important;
+  border-radius:12px!important;
+  background:#17452f!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+}
+.nadi-hero .nadi-hero-kicker{
+  width:100%!important;
+  min-width:0!important;
+  gap:4px!important;
+  font-size:clamp(9px,1.7vw,11px)!important;
+  line-height:1.25!important;
+  letter-spacing:.055em!important;
+  font-weight:750!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+.nadi-hero .nadi-hero-kicker span{
+  display:block!important;
+  max-width:100%!important;
+  text-align:center!important;
+}
+.nadi-hero .nadi-hero-kicker b{
+  width:22px!important;
+  height:1px!important;
+  flex:0 0 1px!important;
+}
+@media(max-width:700px){
+  .nadi-hero .nadi-hero-kicker-frame{
+    width:fit-content!important;
+    max-width:calc(100% - 20px)!important;
+    padding:10px 16px!important;
+    margin-bottom:18px!important;
+    border-radius:10px!important;
+  }
+  .nadi-hero .nadi-hero-kicker{
+    font-size:clamp(8px,2.25vw,9.5px)!important;
+    letter-spacing:.035em!important;
+    line-height:1.2!important;
+    gap:3px!important;
+  }
+}
