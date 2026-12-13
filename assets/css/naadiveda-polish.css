@@ -225,3 +225,24 @@ body{color:var(--nd-ink)!important;background:#f1f0e9!important;font-size:16px!i
     gap:3px!important;
   }
 }
+
+
+/* Hero descriptor split around the main heading — no enclosing frame */
+.nadi-hero .nadi-hero-label{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0 auto!important;padding:0!important;
+  color:#e8d6a9!important;text-align:center!important;
+  font-size:clamp(10px,1.7vw,13px)!important;font-weight:800!important;
+  letter-spacing:.12em!important;line-height:1.4!important;
+}
+.nadi-hero .nadi-hero-label-top{margin:0 auto 13px!important}
+.nadi-hero .nadi-hero-label-bottom{margin:9px auto 20px!important}
+.nadi-hero h1{margin-top:0!important;margin-bottom:0!important}
+@media(max-width:700px){
+  .nadi-hero .nadi-hero-label{
+    font-size:clamp(9px,2.6vw,11px)!important;
+    letter-spacing:.075em!important;line-height:1.35!important;
+  }
+  .nadi-hero .nadi-hero-label-top{margin-bottom:10px!important}
+  .nadi-hero .nadi-hero-label-bottom{margin:7px auto 16px!important}
+}
