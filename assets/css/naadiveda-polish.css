@@ -110,3 +110,12 @@ body{color:var(--nd-ink)!important;background:#f1f0e9!important;font-size:16px!i
   .nadi-hero .nadi-hero-kicker{font-size:clamp(10px,2.9vw,13px)!important;letter-spacing:.09em!important;gap:8px!important}
   .nadi-hero .nadi-hero-logo{margin:0 auto 20px!important;width:min(290px,78vw)!important}
 }
+
+
+/* Keep the logo immediately below the Malayalam hero subtitle */
+.nadi-hero .nadi-hero-subtitle{margin-bottom:18px!important}
+.nadi-hero .nadi-hero-logo{margin:0 auto 22px!important}
+@media(max-width:700px){
+  .nadi-hero .nadi-hero-subtitle{margin-bottom:16px!important}
+  .nadi-hero .nadi-hero-logo{margin:0 auto 20px!important}
+}
