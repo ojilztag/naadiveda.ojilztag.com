@@ -119,3 +119,22 @@ body{color:var(--nd-ink)!important;background:#f1f0e9!important;font-size:16px!i
   .nadi-hero .nadi-hero-subtitle{margin-bottom:16px!important}
   .nadi-hero .nadi-hero-logo{margin:0 auto 20px!important}
 }
+
+
+/* Refined hero logo sizing — balanced with the title and Malayalam subtitle */
+.nadi-hero .nadi-hero-logo{
+  width:min(270px,68vw)!important;
+  max-height:145px!important;
+  padding:9px 15px!important;
+  border-radius:18px!important;
+  margin:0 auto 22px!important;
+}
+@media(max-width:700px){
+  .nadi-hero .nadi-hero-logo{
+    width:min(230px,62vw)!important;
+    max-height:125px!important;
+    padding:8px 12px!important;
+    border-radius:16px!important;
+    margin:0 auto 20px!important;
+  }
+}
