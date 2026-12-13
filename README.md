@@ -25,3 +25,11 @@ Changes committed here update the repository. The live website will reflect them
 - Open Graph URLs and Twitter card metadata use the new domain.
 - NAADIVEDA favicon assets are provided in `/favicon.ico` and `/assets/`.
 - THEE THYLAM remains the product name; NAADIVEDA is the website and wellness-centre brand.
+
+## Nadi-first content and reading update (13 December 2026)
+
+- Homepage positioning leads with Traditional Nadi Wellness and THEE THYLAM external oil care.
+- Mudra, acupressure and pressure-point awareness remain complementary concepts, not substitutes for clinical neurological assessment.
+- The Nadi & Nerve Guide remains a separate health-information section for general awareness and medical-care signposting.
+- Contact/help desk spacing and mobile FAQ reading layout have been refined.
+- Shared reading styles are normalised to avoid oversized body copy and CTA blocks on phone screens.
