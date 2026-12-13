@@ -1252,20 +1252,51 @@ body{padding-top:82px!important}
 .nadi-concern-tags a{padding:7px 12px;border:1px solid #c9b783;border-radius:999px;background:#fffdf8;color:#17472d;text-decoration:none;font-size:13px;font-weight:750}
 .nadi-concern-link{display:inline-block;margin-top:14px;color:#17472d;font-weight:850;text-decoration:none}
 @media(max-width:700px){.nadi-hero{min-height:0;padding:56px 18px 42px!important}.nadi-hero-brand{letter-spacing:.07em}.nadi-hero-kicker{font-size:9px;letter-spacing:.12em;gap:8px}.nadi-concern-focus{padding:17px}.nadi-concern-tags a{font-size:12px}}
-</style></head><body><div class="site page-home"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Wellness Guide</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Stress &amp; Panic</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="hero nadi-hero" id="home">
+
+/* NADI-FIRST HOMEPAGE HIERARCHY + READABLE MOBILE LAYOUT */
+.nadi-hero{min-height:400px!important;padding:clamp(38px,6vw,68px) clamp(18px,5vw,52px)!important}
+.nadi-hero .nadi-hero-kicker{flex-wrap:wrap;text-align:center;line-height:1.6}
+.nadi-hero .nadi-hero-brand{margin:20px 0 4px!important}
+.nadi-hero h1{max-width:820px!important}
+.nadi-hero .hero-intro{max-width:760px!important}
+.nadi-hero .hero-meta{max-width:850px;margin:18px auto 10px!important}
+.nadi-hero .pill{line-height:1.45}
+.nadi-hero .hero-actions{width:min(100%,720px);margin:18px auto 0!important;display:flex;flex-direction:row!important;align-items:center!important;justify-content:center!important}
+.nadi-hero .hero-actions a{width:auto!important;min-width:210px;max-width:100%;min-height:50px}
+.nadi-concept-intro{max-width:82ch!important;line-height:1.85!important}
+@media(max-width:700px){
+ .nadi-hero{min-height:0!important;padding:38px 18px 34px!important}
+ .nadi-hero .nadi-hero-kicker{font-size:10px!important;letter-spacing:.08em!important;gap:7px}
+ .nadi-hero .nadi-hero-brand{font-size:clamp(38px,11vw,54px)!important;letter-spacing:.04em!important}
+ .nadi-hero h1{font-size:clamp(25px,7vw,32px)!important;line-height:1.2!important}
+ .nadi-hero .hero-intro{font-size:16px!important;line-height:1.75!important}
+ .nadi-hero .hero-meta{gap:7px!important}
+ .nadi-hero .pill{font-size:12px!important;padding:6px 10px!important}
+ .nadi-hero .hero-actions{width:100%!important;flex-direction:column!important;gap:8px!important}
+ .nadi-hero .hero-actions a{width:100%!important;min-width:0!important}
+ .home-welcome{padding-top:22px!important}
+ .home-intro-card{padding:23px 18px!important;margin-bottom:18px!important}
+ .home-intro-card h2{font-size:clamp(25px,7vw,31px)!important;line-height:1.25!important}
+ .home-feature-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .home-feature-card{min-height:148px!important;padding:18px!important}
+ .home-feature-card strong{font-size:20px!important}
+ .home-feature-card small{font-size:14px!important}
+ .nadi-concern-focus{margin-top:18px!important}
+}
+</style></head><body><div class="site page-home"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi &amp; Nerve Guide</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="pain-information.html">Nadi &amp; Nerve Guide</a><a href="stress-anxiety.html#panic-oil-care">Stress &amp; Panic</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="hero nadi-hero" id="home">
   <div class="nadi-hero-orbit" aria-hidden="true"><span></span><i></i></div>
-  <div class="nadi-hero-kicker"><span>MUDRA THERAPY &amp; OIL CARE</span><b></b><span>TRADITIONAL WELLNESS CENTRE</span></div>
+  <div class="nadi-hero-kicker"><span>TRADITIONAL NADI WELLNESS</span><b></b><span>OIL CARE &amp; BODY AWARENESS</span></div>
   <div class="nadi-hero-brand">NAADIVEDA</div>
-  <h1>Mudra Therapy &amp; Traditional Oil Care</h1>
-  <p class="nadi-hero-subtitle">മുദ്രാ അധിഷ്ഠിത പരമ്പരാഗത വെൽനെസ് ആശയവും THEE THYLAM ഓയിൽ കെയറും</p>
-  <p class="hero-intro">Mudra Therapy എന്ന മുഖ്യ ആശയത്തിനൊപ്പം Acupressure, Pressure-Point awareness, മൃദുവായ Traditional Oil Care, THEE THYLAM എന്നിവയെ വ്യക്തിഗത സൗകര്യത്തിന് അനുസരിച്ച് ഏകോപിപ്പിക്കുന്ന NAADIVEDA-യുടെ വെൽനെസ് സമീപനം.</p>
-  <div class="hero-meta"><span class="pill">Mudra Therapy</span><span class="pill">Traditional Oil Care</span><span class="pill">Stress &amp; Relaxation Support</span><span class="pill">THEE THYLAM · 100 mL</span></div>
+  <h1>Traditional Nadi Wellness &amp; Oil Care</h1>
+  <p class="nadi-hero-subtitle">പാരമ്പര്യ നാഡി പരിചരണ ആശയവും THEE THYLAM ഉപയോഗിച്ചുള്ള പുറമേയുള്ള തൈലപരിചരണവും</p>
+  <p class="hero-intro">NAADIVEDA അവതരിപ്പിക്കുന്നത് Traditional Nadi-based wellness perspective, വ്യക്തിഗത body-comfort awareness, gentle external oil care എന്നിവയാണ്. Mudra, selected acupressure awareness, stress-related relaxation information എന്നിവ അനുബന്ധ വിഭാഗങ്ങളായി പരിചയപ്പെടുത്തുന്നു.</p>
+  <div class="hero-meta"><span class="pill">Traditional Nadi Wellness</span><span class="pill">THEE THYLAM Oil Care</span><span class="pill">Mudra &amp; Acupressure Awareness</span><span class="pill">Personalised Sessions</span></div>
   <div class="hero-actions" aria-label="Explore website"><a href="wellness-services.html">Explore Wellness Services</a><a href="pain-information.html#conditions">Explore Body &amp; Nerve Concerns</a></div>
 </header><section class="section home-welcome">
   <div class="home-intro-card">
     <p class="eyebrow" style="color:#98783b">WELCOME TO NAADIVEDA</p>
-    <h2>An Integrated Mudra &amp; Traditional Oil-Care Experience</h2>
-    <p>Explore Mudra Therapy, selected acupressure concepts, traditional oil care, stress-related relaxation support and THEE THYLAM — our featured herbal massage oil.</p>
+    <h2>A Traditional Nadi Wellness &amp; Oil-Care Approach</h2>
+    <p>Discover NAADIVEDA’s traditional Nadi-based wellness perspective, THEE THYLAM external oil care, gentle body-comfort practices, Mudra and selected acupressure awareness. Each service is explained separately with attention to suitability, privacy and informed consent.</p>
     <a class="btn btn-green" href="booking.html">Book an Appointment</a>
   </div>
   <div class="home-feature-grid">
@@ -1309,9 +1340,10 @@ main{scroll-margin-top:160px;}
 }
 @media(min-width:701px){.main-nav[style*="display: grid"],.main-nav[style*="display:grid"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
 </style><section class="section nd-overview" id="naadiveda-overview">
-<h2>NAADIVEDA · Mudra Therapy &amp; Traditional Oil Care</h2>
-<p class="nadi-concept-intro">NAADIVEDA-യുടെ മുഖ്യ ആശയം Mudra Therapy ആണ്. പരമ്പരാഗത കൈമുദ്രകൾ, തിരഞ്ഞെടുത്ത അക്യുപ്രഷർ രീതികൾ, ശരീരബോധം, മൃദുവായ തൈലപ്രയോഗം, വ്യക്തിഗത ഓയിൽ കെയർ എന്നിവയെ ഏകോപിപ്പിക്കുന്ന സമീപനമാണിത്. ഇതിൽ THEE THYLAM ഉപയോഗിച്ചുള്ള പുറമേയുള്ള എണ്ണപരിചരണത്തിന് പ്രത്യേക പ്രാധാന്യമുണ്ട്.</p>
+<h2>NAADIVEDA · Traditional Nadi Wellness &amp; Oil Care</h2>
+<p class="nadi-concept-intro">NAADIVEDA-യുടെ അവതരണത്തിന്റെ കേന്ദ്രത്തിൽ പാരമ്പര്യ Nadi-based wellness perspective ഉം THEE THYLAM ഉപയോഗിച്ചുള്ള external oil care ഉം ആണ്. ഇവിടെ “നാഡി” എന്നത് പരമ്പരാഗത ശരീരബോധ/പരിചരണ ആശയത്തെ സൂചിപ്പിക്കുന്നതാണ്; അത് Nervous System-ന്റെ clinical assessment-ിനോ neurological diagnosis-ിനോ പകരമല്ല. ശരീരത്തിലെ നാഡീവ്യവസ്ഥ, നാഡീവേദന, numbness, tingling, weakness തുടങ്ങിയ വിഷയങ്ങൾ പൊതുവായ ആരോഗ്യവിവരങ്ങളായി പ്രത്യേകം വിശദീകരിക്കുന്നു.</p>
 <div class="grid">
+<article class="card"><h3>Traditional Nadi-Based Wellness</h3><p>പാരമ്പര്യ നാഡി പരിചരണ ആശയം, body awareness, വ്യക്തിയുടെ comfort എന്നിവയെക്കുറിച്ചുള്ള പരിചയപ്പെടുത്തൽ. സേവനത്തിന്റെ പരിധിയും രീതിയും മുൻകൂട്ടി വിശദീകരിക്കുന്നു.</p><a class="btn btn-green" href="about.html#approach">Understand Our Approach</a></article>
 <article class="card"><h3>Traditional Oil Care</h3><p>THEE THYLAM ഉപയോഗിച്ചുള്ള traditional external oil application, വ്യക്തിഗത comfort അനുസരിച്ചുള്ള gentle oil care എന്നിവയാണ് ഈ വിഭാഗത്തിന്റെ പ്രധാന ഘടകങ്ങൾ.</p><a class="btn btn-green" href="wellness-services.html">Explore Oil Care</a></article>
 <article class="card"><h3>Mudra Therapy</h3><p>Traditional hand mudras, കൈസ്ഥാന ബോധവൽക്കരണം, body awareness എന്നിവയെ ഉൾക്കൊള്ളുന്ന ഒരു traditional wellness approach.</p><a class="btn btn-green" href="mudra-acupressure.html">Explore Mudra Therapy</a></article>
 <article class="card"><h3>Acupressure &amp; Pressure Points</h3><p>Selected pressure-point concepts, ശരീരത്തിലെ അനുബന്ധ പോയിന്റുകളെക്കുറിച്ചുള്ള awareness, പരിശീലനപരിധിക്കുള്ളിലുള്ള gentle practices.</p><a class="btn btn-green" href="pressure-points.html">Explore Acupressure</a></article>
@@ -1330,7 +1362,7 @@ main{scroll-margin-top:160px;}
       <div>
         <strong style="display:block;margin-bottom:8px">Explore</strong>
         <div style="display:grid;gap:6px;font-size:13px">
-          <a href="index.html">Home</a><a href="about.html">About NAADIVEDA</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Mudra Therapy &amp; Oil Care</a><a href="pain-information.html">Wellness Guide</a><a href="product.html">THEE THYLAM</a><a href="order.html">Order THEE THYLAM</a><a href="booking.html">Appointments</a><a href="contact.html">Contact</a>
+          <a href="index.html">Home</a><a href="about.html">About NAADIVEDA</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Mudra Therapy &amp; Oil Care</a><a href="pain-information.html">Nadi &amp; Nerve Guide</a><a href="product.html">THEE THYLAM</a><a href="order.html">Order THEE THYLAM</a><a href="booking.html">Appointments</a><a href="contact.html">Contact</a>
         </div>
       </div>
       <div>
