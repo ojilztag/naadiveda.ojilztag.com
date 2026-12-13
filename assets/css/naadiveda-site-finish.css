@@ -1,0 +1,105 @@
+/* NAADIVEDA — consistent compact layout, readable content and clear CTAs */
+:root{
+  --nd-forest:#123f2b;--nd-forest-deep:#0d3020;--nd-leaf:#245c3a;
+  --nd-gold:#c5a45e;--nd-cream:#f3ead2;--nd-paper:#fffdf8;
+  --nd-ink:#203127;--nd-muted:#59685e;--nd-border:#e4e2d8;
+}
+html{font-size:16px!important;scroll-behavior:smooth}
+body{font-size:16px!important;line-height:1.7!important;color:var(--nd-ink)!important;background:#f1f0e9!important}
+.site{width:100%!important;max-width:1180px!important;margin-inline:auto!important;overflow:visible!important;box-shadow:0 10px 40px rgba(18,63,43,.06)!important}
+.site :where(*, *::before, *::after){box-sizing:border-box}
+.site main,.site section,.site article,.site p,.site h1,.site h2,.site h3,.site ul,.site ol{min-width:0}
+.site :where(p,li){font-size:16px;line-height:1.75!important;overflow-wrap:anywhere}
+.site :where(h1,h2,h3,h4){line-height:1.3!important;overflow-wrap:anywhere;text-wrap:pretty}
+.site .section,.site section.section,.site .page-content,.site .content-section{
+  padding:clamp(22px,3.2vw,38px) clamp(16px,3.8vw,38px)!important;
+  margin-block:0!important;
+}
+.site .section h2,.site section h2{
+  display:flex!important;align-items:flex-start!important;gap:10px!important;
+  margin:0 0 17px!important;font-size:clamp(22px,3.5vw,30px)!important;
+  line-height:1.28!important;color:var(--nd-forest)!important;
+}
+.site .section h2>span,.site section h2>span{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+  justify-content:center!important;min-width:26px!important;line-height:1.25!important;
+}
+.site :where(h3){font-size:clamp(18px,2.2vw,22px)!important;line-height:1.35!important}
+.site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid){
+  display:grid!important;align-items:stretch!important;gap:clamp(12px,1.8vw,18px)!important;
+}
+.site :where(.card,.info-card,.condition-card,.service-card,.wellness-card,.price-card,.policy-card,.booking-card,.home-feature-card,.home-intro-card){
+  min-width:0!important;max-width:100%!important;height:auto!important;
+  padding:clamp(16px,2vw,22px)!important;border:1px solid var(--nd-border)!important;
+  border-radius:16px!important;background:var(--nd-paper)!important;
+  box-shadow:0 4px 14px rgba(18,63,43,.045)!important;overflow-wrap:anywhere!important;
+}
+.site :where(.card,.info-card,.condition-card,.service-card,.wellness-card,.price-card) :where(p,li){line-height:1.7!important}
+.site :where(.card,.info-card,.condition-card,.service-card,.wellness-card,.price-card) :where(h2,h3,h4){margin-top:0!important}
+.site :where(a.btn,button.btn,.btn,.brochure-btn,.order-button,.hero-actions a,.session-actions a,.button-group a,.cta-group a,.form-actions a,.form-actions button,.order-actions a,.order-actions button,.support-actions a,.concept-actions a){
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;max-width:min(100%,380px)!important;min-width:0!important;
+  height:auto!important;min-height:48px!important;max-height:none!important;
+  margin:0!important;padding:11px 18px!important;border-radius:12px!important;
+  font:750 15.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  text-align:center!important;text-decoration:none!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;box-shadow:0 3px 9px rgba(18,63,43,.08)!important;
+  transform:none!important;vertical-align:middle!important;
+}
+.site :where(a.btn,button.btn,.btn,.brochure-btn,.order-button,.hero-actions a:first-child,.session-actions a:first-child){
+  background:var(--nd-forest)!important;color:#fff!important;border:1px solid var(--nd-forest)!important;
+}
+.site :where(.btn-outline,.btn-secondary,.hero-actions a+a,.session-actions a+a,.button-group a+a,.cta-group a+a,.support-actions a+a){
+  background:var(--nd-cream)!important;color:var(--nd-forest)!important;border:1px solid #d6c18b!important;
+}
+.site :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions,.nd-pricing-cta){
+  display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;width:100%!important;margin:16px auto!important;padding:0!important;
+}
+.site p:has(>a.btn),.site p:has(>a.btn-outline),.site p:has(>a.btn-green){
+  display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;margin:16px 0!important;
+}
+.site :where(a.btn,button.btn,.btn,.brochure-btn,.order-button):hover{
+  filter:brightness(1.04)!important;transform:translateY(-1px)!important;
+  box-shadow:0 5px 12px rgba(18,63,43,.13)!important;
+}
+.site :where(a,button,input,select,textarea):focus-visible{outline:3px solid rgba(197,164,94,.8)!important;outline-offset:3px!important}
+.site :where(input,select,textarea){min-height:46px!important;padding:10px 13px!important;border:1px solid #cbd5ca!important;border-radius:11px!important;background:#fff!important;color:var(--nd-ink)!important}
+.site :where(img,svg,iframe,video){max-width:100%!important}
+.site .page-masthead{padding:clamp(22px,3vw,34px) 18px!important}
+.site .page-masthead h1{font-size:clamp(27px,5vw,42px)!important;line-height:1.2!important}
+.site footer,.site footer.site-footer{
+  padding:26px clamp(16px,3.5vw,34px) calc(22px + env(safe-area-inset-bottom))!important;
+  background:var(--nd-forest-deep)!important;color:#f5f5ee!important;
+  border-top:3px solid var(--nd-gold)!important;line-height:1.6!important;
+}
+.site footer :where(p,span,small){font-size:13px!important;line-height:1.65!important;color:#e7eee8!important}
+.site footer :where(strong){font-size:14px!important;color:#fff!important}
+.site footer a{min-height:28px!important;color:#f0dfb7!important;text-decoration:none!important;line-height:1.5!important}
+.site footer a:hover{text-decoration:underline!important}
+.site footer>div>div:first-child{gap:18px!important;padding-bottom:18px!important}
+.site footer>div>div:last-child{padding-top:13px!important}
+@media(max-width:700px){
+  .site .section,.site section.section,.site .page-content,.site .content-section{padding:22px 16px!important}
+  .site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid){grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .site :where(.card,.info-card,.condition-card,.service-card,.wellness-card,.price-card,.policy-card,.booking-card,.home-feature-card,.home-intro-card){padding:16px!important;border-radius:15px!important}
+  .site :where(p,li){font-size:15.5px!important;line-height:1.72!important}
+  .site .section h2,.site section h2{font-size:clamp(21px,6vw,27px)!important;gap:8px!important;margin-bottom:14px!important}
+  .site :where(h3){font-size:19px!important}
+  .site :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions,.nd-pricing-cta),
+  .site p:has(>a.btn),.site p:has(>a.btn-outline),.site p:has(>a.btn-green){
+    flex-direction:column!important;align-items:center!important;gap:9px!important;margin:14px auto!important;
+  }
+  .site :where(a.btn,button.btn,.btn,.brochure-btn,.order-button,.hero-actions a,.session-actions a,.button-group a,.cta-group a,.form-actions a,.form-actions button,.order-actions a,.order-actions button,.support-actions a,.concept-actions a){
+    width:min(100%,360px)!important;max-width:100%!important;min-height:48px!important;
+    padding:11px 15px!important;margin:0!important;font-size:15px!important;line-height:1.3!important;
+  }
+  .site footer>div>div:first-child{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .site footer>div>div:first-child>div{padding-bottom:12px!important;border-bottom:1px solid rgba(255,255,255,.14)!important}
+  .site footer>div>div:first-child>div:last-child{border-bottom:0!important;padding-bottom:0!important}
+}
+@media(min-width:701px) and (max-width:980px){
+  .site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.site :where(a,button){transition:none!important}}
