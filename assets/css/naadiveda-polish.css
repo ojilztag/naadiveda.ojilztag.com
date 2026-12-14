@@ -246,3 +246,16 @@ body{color:var(--nd-ink)!important;background:#f1f0e9!important;font-size:16px!i
   .nadi-hero .nadi-hero-label-top{margin-bottom:10px!important}
   .nadi-hero .nadi-hero-label-bottom{margin:7px auto 16px!important}
 }
+
+
+/* Homepage hero brand mark: keep the visual identity neat and secondary to the heading */
+.nadi-hero .nadi-hero-logo{
+  width:min(230px,58vw)!important;max-height:125px!important;
+  padding:7px 11px!important;border-radius:15px!important;
+}
+@media(max-width:700px){
+  .nadi-hero .nadi-hero-logo{
+    width:min(190px,54vw)!important;max-height:108px!important;
+    padding:6px 9px!important;border-radius:13px!important;
+  }
+}
