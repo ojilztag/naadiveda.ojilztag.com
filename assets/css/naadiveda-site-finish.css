@@ -224,3 +224,128 @@ body{font-size:16px!important;line-height:1.7!important;color:var(--nd-ink)!impo
   .site .nd-promo-copy span{font-size:12px!important}
   .site .nd-promo-cta{padding:8px 10px!important;font-size:12px!important}
 }
+
+
+/* FINAL MOBILE FIT: keep every component inside the viewport */
+html,body{max-width:100%!important;overflow-x:clip!important}
+.site,.site main,.site section,.site .section,.site .card,.site .booking-card,
+.site .naadiveda-pricing-card,.site .nd-rate-table-wrap{min-width:0!important;max-width:100%!important}
+.site :where(img,video,iframe,table){max-width:100%!important}
+.site :where(p,li,h1,h2,h3,h4,small,strong,span){overflow-wrap:anywhere}
+.site :where(a,button,.btn){max-width:100%!important}
+.site .site-header{width:100%!important;max-width:100vw!important}
+.site .site-brand{min-width:0!important;max-width:calc(100% - 145px)!important}
+.site .site-brand img{flex:0 0 auto!important;max-width:92px!important;max-height:58px!important;object-fit:contain!important}
+.site .site-brand-copy{min-width:0!important}
+.site .site-brand-copy strong{font-size:clamp(19px,4.8vw,28px)!important;white-space:nowrap!important}
+.site .site-brand-copy small{font-size:clamp(9px,2vw,11px)!important;letter-spacing:.06em!important}
+.site .menu-toggle{flex:0 0 auto!important;min-width:112px!important;max-width:42vw!important;min-height:48px!important;padding:10px 14px!important}
+@media(max-width:390px){
+ .site .site-brand{max-width:calc(100% - 126px)!important;gap:8px!important}
+ .site .site-brand img{max-width:68px!important}
+ .site .site-brand-copy strong{font-size:18px!important}
+ .site .menu-toggle{min-width:104px!important;padding:9px 10px!important}
+}
+
+/* Landscape hero mark: controlled width and height, never a tall oversized panel */
+.site .nadi-hero .nadi-hero-logo{
+ display:block!important;width:min(290px,72vw)!important;height:auto!important;
+ max-height:118px!important;object-fit:contain!important;
+ margin:0 auto 18px!important;padding:7px 12px!important;
+ border:1px solid rgba(215,190,132,.72)!important;border-radius:15px!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.12)!important;
+}
+@media(max-width:700px){
+ .site .nadi-hero .nadi-hero-logo{width:min(255px,68vw)!important;max-height:104px!important;padding:6px 10px!important;margin-bottom:16px!important}
+}
+
+/* Rate cards: use flex rows on phones so duration and price cannot escape the card */
+@media(max-width:700px){
+ .site .nd-rate-table-wrap{width:100%!important;max-width:100%!important;overflow:visible!important}
+ .site table.nd-rate-table{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+ .site .nd-rate-table tbody{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ .site .nd-rate-table tbody tr{
+   display:flex!important;flex-flow:row wrap!important;align-items:center!important;
+   width:100%!important;max-width:100%!important;min-width:0!important;
+   gap:9px 10px!important;margin:0 0 11px!important;padding:13px!important;
+   box-sizing:border-box!important;overflow:visible!important;
+   border:1px solid #e0e2d8!important;border-radius:15px!important;
+   background:#fff!important;box-shadow:0 3px 12px rgba(18,55,35,.05)!important;
+ }
+ .site .nd-rate-table tbody td{
+   display:block!important;float:none!important;position:static!important;
+   width:auto!important;min-width:0!important;max-width:100%!important;
+   flex:0 1 auto!important;box-sizing:border-box!important;
+   margin:0!important;padding:0!important;border:0!important;
+   text-align:left!important;white-space:normal!important;overflow:visible!important;
+ }
+ .site .nd-rate-table tbody td:first-child{flex:0 0 100%!important;width:100%!important}
+ .site .nd-rate-table td:first-child>strong{
+   display:block!important;width:100%!important;max-width:100%!important;
+   margin:0 0 6px!important;font-size:16px!important;line-height:1.4!important;
+   color:#205b3d!important;white-space:normal!important;
+ }
+ .site .nd-rate-table td:first-child>small{
+   display:block!important;width:100%!important;max-width:100%!important;
+   font-size:14px!important;line-height:1.65!important;color:#536257!important;
+ }
+ .site .nd-rate-table tbody td:nth-child(2){
+   display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;
+   width:auto!important;max-width:calc(100% - 100px)!important;
+   padding:6px 10px!important;border-radius:999px!important;
+   background:#f0f2eb!important;color:#405b48!important;
+   font-size:13px!important;line-height:1.35!important;white-space:nowrap!important;
+ }
+ .site .nd-rate-table tbody td:nth-child(2)::before{
+   content:"Duration ·";display:inline!important;flex:0 0 auto!important;
+   font-size:11px!important;font-weight:750!important;color:#69766c!important;
+ }
+ .site .nd-rate-table tbody td:nth-child(3){
+   display:block!important;flex:0 0 auto!important;width:auto!important;
+   max-width:100%!important;margin-left:auto!important;padding:0 1px 0 0!important;
+   text-align:right!important;white-space:nowrap!important;
+ }
+ .site .nd-rate-table td:nth-child(3)>strong{
+   display:inline-block!important;max-width:100%!important;
+   font-size:18px!important;line-height:1.3!important;
+   color:#205b3d!important;white-space:nowrap!important;
+   font-variant-numeric:tabular-nums!important;
+ }
+ .site .nd-rate-packages{grid-template-columns:minmax(0,1fr)!important}
+ .site .nd-rate-packages>article{min-width:0!important;max-width:100%!important}
+ .site .nd-rate-packages>article>strong{white-space:normal!important;overflow-wrap:anywhere!important}
+ .site .nd-product-price{grid-template-columns:minmax(0,1fr) auto!important;width:100%!important}
+ .site .nd-product-price strong{font-size:clamp(19px,5vw,23px)!important}
+}
+
+/* Image-backed inner homepage cards, using the site's own product photography */
+.site .home-feature-card{
+ min-width:0!important;min-height:190px!important;background-size:cover!important;
+ background-position:center!important;border:1px solid rgba(215,190,132,.32)!important;
+}
+.site .home-feature-card:before{
+ content:"";position:absolute;inset:0;z-index:0;
+ background:linear-gradient(180deg,rgba(8,34,22,.12) 0%,rgba(8,34,22,.22) 38%,rgba(6,31,19,.9) 100%);
+}
+.site .home-feature-card>*{position:relative;z-index:1}
+@media(max-width:700px){.site .home-feature-card{min-height:168px!important;padding:14px!important}}
+
+/* Small image-led product placements — restrained, readable and consistent */
+.site .nd-promo-display{
+ min-height:88px!important;margin:18px auto!important;padding:12px 15px!important;
+ border-radius:14px!important;gap:10px!important;box-shadow:0 5px 16px rgba(20,55,36,.09)!important;
+}
+.site .nd-promo-display:before{
+ background:linear-gradient(90deg,rgba(7,34,21,.94) 0%,rgba(10,42,27,.82) 65%,rgba(10,42,27,.50) 100%)!important;
+}
+.site .nd-promo-copy{gap:3px!important}
+.site .nd-promo-copy small{font-size:9px!important;letter-spacing:.11em!important}
+.site .nd-promo-copy strong{font-size:clamp(15px,2vw,19px)!important}
+.site .nd-promo-copy span{font-size:12px!important}
+.site .nd-promo-cta{padding:8px 11px!important;font-size:12px!important}
+@media(max-width:420px){
+ .site .nd-promo-display{align-items:center!important;padding:11px!important;gap:7px!important}
+ .site .nd-promo-copy strong{font-size:14px!important}
+ .site .nd-promo-copy span{font-size:11px!important}
+ .site .nd-promo-cta{font-size:11px!important;padding:7px 8px!important}
+}
