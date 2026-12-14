@@ -1386,9 +1386,14 @@ function refreshBookingConsent(){
  const valid=!!(consent&&consent.completed===true&&consent.clientName&&name&&consent.clientName.toLowerCase()===name.toLowerCase());
  const status=document.getElementById("bookingConsentStatus"), checkbox=document.getElementById("a_consent"), link=document.getElementById("openConsentChecklist");
  if(status){
-  status.textContent=valid?"✓ CONSENT COMPLETED — "+consent.clientName+" · "+consent.date+". You can continue with your booking.":(consent&&consent.completed?"Consent name does not match the booking name. Please correct the booking name or review the checklist again.":"Please review and complete the consent checklist using the button below. The name must match the booking name.");
-  status.style.color=valid?"#176b3b":"";
-  status.style.fontWeight=valid?"800":"";
+  status.textContent=valid?"✓ CONSENT COMPLETED — സമ്മതം പൂർത്തിയായി — "+consent.clientName+" · "+consent.date+". You can continue with your booking. / ഇനി ബുക്കിംഗ് തുടരാം.":(consent&&consent.completed?"⚠ CONSENT NAME MISMATCH — കൺസെന്റ് പേരും ബുക്കിംഗ് പേരും പൊരുത്തപ്പെടുന്നില്ല. Please enter the exact same client name in both places. / രണ്ട് സ്ഥലങ്ങളിലും ഒരേ ക്ലയന്റിന്റെ പേര് കൃത്യമായി നൽകുക.":"Please review and complete the consent checklist using the button below. / താഴെയുള്ള ബട്ടൺ ഉപയോഗിച്ച് സമ്മതപത്രം വായിച്ച് പൂർത്തിയാക്കുക. The name must match the booking name. / ബുക്കിംഗിലെ പേരും കൺസെന്റിലെ പേരും ഒരുപോലെ ആയിരിക്കണം.");
+  status.style.color=valid?"#176b3b":(consent&&consent.completed?"#9b2c24":"");
+  status.style.fontWeight=valid||consent&&consent.completed?"800":"";
+  status.style.background=consent&&consent.completed&&!valid?"#fff1ef":"";
+  status.style.border=consent&&consent.completed&&!valid?"1px solid #e7b6b0":"";
+  status.style.borderRadius=consent&&consent.completed&&!valid?"10px":"";
+  status.style.padding=consent&&consent.completed&&!valid?"12px":"";
+  status.setAttribute("role",consent&&consent.completed&&!valid?"alert":"status");
  }
  if(link){link.hidden=valid;link.setAttribute("aria-hidden",valid?"true":"false");link.tabIndex=valid?-1:0;}
  if(checkbox)checkbox.checked=valid;
