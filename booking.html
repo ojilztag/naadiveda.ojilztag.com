@@ -1294,7 +1294,7 @@ body{padding-top:82px!important}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
-<p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Choose the number of people attending; preferred dates and times help us coordinate the visit.</p>
+<p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Enter the number of male and female attendees; preferred dates and times help us coordinate the visit.</p>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
 <div class="individual-booking-banner"><span class="individual-booking-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="17" r="6.5" fill="currentColor"/><path d="M11.5 37c1.4-7 6-10.5 12.5-10.5S35.1 30 36.5 37" fill="currentColor"/></svg></span><div><strong>Individual &amp; Group Booking</strong></div></div>
 <h3>01 · Contact & Visit Details</h3>
@@ -1307,7 +1307,7 @@ body{padding-top:82px!important}
 <h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
 <div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
-<div class="field"><label for="a_people">Number of People *</label><select id="a_people" required><option value="1 person" selected>1 Person</option><option value="2 persons">2 Persons</option><option value="3 persons">3 Persons</option><option value="4 persons">4 Persons</option><option value="5 persons">5 Persons</option><option value="5+ persons">5+ Persons</option></select></div>
+<input type="hidden" id="a_people" value="group booking">
 <div class="field"><label for="a_male">Number of Male <span aria-hidden="true">*</span><small class="booking-ml" lang="ml">പുരുഷന്മാരുടെ എണ്ണം</small></label><input id="a_male" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" required></div>
 <div class="field"><label for="a_female">Number of Female <span aria-hidden="true">*</span><small class="booking-ml" lang="ml">സ്ത്രീകളുടെ എണ്ണം</small></label><input id="a_female" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" required></div>
 <p class="booking-form-note" id="genderCountHint">Male + Female count must match the total number of people selected above. / പുരുഷന്മാരുടെയും സ്ത്രീകളുടെയും എണ്ണം മുകളിലെ ആകെ ആളുകളുടെ എണ്ണവുമായി പൊരുത്തപ്പെടണം.</p>
@@ -1422,7 +1422,7 @@ const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
 const peopleSelect=document.getElementById("a_people");
 
 function updateQuestionWording(){
- const isSingle=!peopleSelect||peopleSelect.value==="1 person";
+ const isSingle=Number(document.getElementById("a_male")?.value||0)+Number(document.getElementById("a_female")?.value||0)===1;
  const setText=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
  setText("concernPrompt",isSingle
   ?"Select the concerns or experiences that apply to you."
@@ -1438,7 +1438,7 @@ function updateQuestionWording(){
  const groupOptions=document.querySelectorAll('#a_injury option, #a_sensation option, #a_allergy option, #a_medication option');
  groupOptions.forEach(option=>{if(option.textContent.includes("some members of the group"))option.hidden=isSingle;});
 }
-peopleSelect?.addEventListener("change",updateQuestionWording);
+document.getElementById("a_male")?.addEventListener("input",updateQuestionWording); document.getElementById("a_female")?.addEventListener("input",updateQuestionWording);
 updateQuestionWording();
 
 function selectedValues(name){return [...new Set(Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value.trim()).filter(Boolean))];}
@@ -1497,13 +1497,11 @@ function submitAppointment(event){
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
  const bookingConsent=getBookingConsent();
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
- const peopleCount=val("a_people");
  const maleCount=Number(document.getElementById("a_male")?.value||0);
  const femaleCount=Number(document.getElementById("a_female")?.value||0);
  const totalGenderCount=maleCount+femaleCount;
- const expectedCount=peopleCount==="5+ persons"?null:Number.parseInt(peopleCount,10);
- if(!Number.isInteger(maleCount)||!Number.isInteger(femaleCount)||maleCount<0||femaleCount<0||totalGenderCount===0||(expectedCount!==null&&totalGenderCount!==expectedCount)||(expectedCount===null&&totalGenderCount<6)){
-  alert(peopleCount==="5+ persons"?"For 5+ persons, enter at least 6 people in total. Male + Female must equal the total.":"Please ensure Number of Male + Number of Female matches the Number of People selected.");
+ if(!Number.isInteger(maleCount)||!Number.isInteger(femaleCount)||maleCount<0||femaleCount<0||totalGenderCount===0){
+  alert("Please enter valid Male and Female counts. At least one attendee is required.");
   document.getElementById("a_male")?.focus();return;
  }
  const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
@@ -1515,7 +1513,7 @@ function submitAppointment(event){
 *PIN Code:* ${val("a_pin")}
 *Booking Method:* Online request via website
 
-*Number of People:* ${val("a_people")}
+*Total Number of People:* ${Number(val("a_male"))+Number(val("a_female"))}
 *Number of Male:* ${val("a_male")}
 *Number of Female:* ${val("a_female")}
 *Service Interest:* ${val("a_category")}
@@ -1695,7 +1693,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 (function(){
  const labelTranslations={
   a_name:"പൂർണ്ണ പേര്",a_location:"ഹോം സർവീസ് വിലാസം / സ്ഥലം",a_pin:"പിൻ കോഡ്",
-  a_people:"എത്ര പേർക്ക് സേവനം ആവശ്യമാണ്?",a_category:"ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക",
+  a_category:"ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക",
   a_duration:"ഈ ബുദ്ധിമുട്ട് എത്ര നാളായി ഉണ്ട്?",a_injury:"സമീപകാലത്ത് പരിക്ക് അല്ലെങ്കിൽ ശസ്ത്രക്രിയ ഉണ്ടായിട്ടുണ്ടോ?",
   a_sensation:"തരിപ്പ്, മരവിപ്പ് അല്ലെങ്കിൽ ബലക്കുറവ് അനുഭവപ്പെടുന്നുണ്ടോ?",
   a_allergy:"എണ്ണയോടോ ഔഷധസസ്യങ്ങളോടോ ചർമ്മത്തിനോ അലർജി / സെൻസിറ്റിവിറ്റി ഉണ്ടോ?",
@@ -1744,8 +1742,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  if(home){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="ഹോം വിസിറ്റിന് അനുയോജ്യമായ തീയതിയും സമയവും";home.appendChild(sm);}
  const consent=document.querySelector("#appointmentBookingForm #consent-step>strong");
  if(consent){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="ഉപഭോക്താവിന്റെ സമ്മത ചെക്ക്‌ലിസ്റ്റ്";consent.appendChild(sm);}
- const select=document.getElementById("a_people");
- if(select){const ml=["1 Person · 1 വ്യക്തി","2 Persons · 2 പേർ","3 Persons · 3 പേർ","4 Persons · 4 പേർ","5 Persons · 5 പേർ","5+ Persons · 5-ൽ കൂടുതൽ പേർ"];[...select.options].forEach((o,i)=>{if(ml[i])o.textContent=ml[i];});}
+ 
  const category=document.getElementById("a_category");
  if(category){const translations=["സേവനം തിരഞ്ഞെടുക്കുക","പരമ്പരാഗത എണ്ണ പരിചരണം – THEE THYLAM","മൃദുവായ എണ്ണ മസാജ്","മുദ്ര തെറാപ്പി","അക്യുപ്രഷർ / പ്രഷർ പോയിന്റ് പരിചരണം","മുദ്ര + എണ്ണ പരിചരണം","അക്യുപ്രഷർ + എണ്ണ പരിചരണം","സ്ട്രെസ് റിലാക്സേഷൻ ഓയിൽ കെയർ","വ്യക്തിഗത വെൽനെസ് സെഷൻ","അനുയോജ്യമായ സേവനത്തെക്കുറിച്ച് അറിയുക"];[...category.options].forEach((o,i)=>{if(translations[i])o.textContent=o.textContent+" · "+translations[i];});}
 })();
