@@ -1206,7 +1206,7 @@ body{padding-top:82px!important}
 </head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
-<p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Home Service is available from one person onwards; preferred dates and times help us coordinate the visit.</p>
+<p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Each booking is for one individual only; preferred dates and times help us coordinate the visit.</p>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
 <h3>01 · Contact & Visit Details</h3>
 <div class="booking-form-grid">
@@ -1215,14 +1215,14 @@ body{padding-top:82px!important}
 <div class="field"><label for="a_location">Home Service Address / Location *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
-<h3>02 · Number of People & Service Interest</h3>
+<h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
-<div class="field"><label for="a_people">How many people need a session? *</label><select id="a_people" required><option value="">Select number of people</option><option>1 person</option><option>2 people</option><option>3 people</option><option>4 people</option><option>5 people</option><option>6–10 people</option><option>11–15 people</option><option>16 or more people</option></select></div>
+<input type="hidden" id="a_people" value="1 person"><div class="notice" role="note"><strong>Individual Booking Only / വ്യക്തിഗത ബുക്കിംഗ് മാത്രം</strong><br>One booking is accepted for one person. Each person must submit a separate booking request. / ഒരു ബുക്കിംഗിൽ ഒരാൾ മാത്രം. ഓരോ വ്യക്തിയും പ്രത്യേകം ബുക്കിംഗ് സമർപ്പിക്കണം.</div>
 <div class="field"><label for="a_category">Service Interest *</label><select id="a_category" required><option value="">Choose your interest</option><option>Traditional Oil Care – THEE THYLAM</option><option>Gentle Oil Massage</option><option>Mudra Therapy</option><option>Acupressure / Pressure-Point Care</option><option>Mudra + Oil Care</option><option>Acupressure + Oil Care</option><option>Stress-Related Relaxation Oil Care</option><option>Personalised Integrated Wellness Session</option><option>Guidance about suitable service</option></select></div>
 <div class="field"><label for="a_session_plan">Session Plan *</label><select id="a_session_plan" required><option value="">Choose a session plan</option><option>One individual session</option><option>5-session Focused Care Package</option><option>5-session Full-Body Oil Care Package</option><option>Need guidance before choosing</option></select></div>
 </div>
 <p class="booking-form-note">A session means one scheduled service appointment for the duration listed on the Pricing page. A 5-session package means five separate appointments, not one continuous visit. / ഒരു Session എന്നത് നിശ്ചിത സമയത്തേക്കുള്ള ഒരു സേവന സന്ദർശനമാണ്. 5-session package എന്നത് അഞ്ച് വ്യത്യസ്ത സന്ദർശനങ്ങളാണ്.</p>
-<p class="booking-form-note">Home Service requests are accepted from one person onwards. Please share the number of participants so the visit duration, service arrangement and location-based travel estimate can be planned appropriately.</p>
+<p class="booking-form-note">Each booking is for one individual only. / ഓരോ ബുക്കിംഗും ഒരാൾക്കു മാത്രമായിരിക്കും.</p>
 <h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Select all areas you would like to discuss. Full Body may be selected along with any specific areas.</p>
 <details class="booking-options"><summary>Choose body areas <span>(tap to expand)</span></summary><div class="booking-choice-grid">
@@ -1265,23 +1265,23 @@ body{padding-top:82px!important}
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Posture-related discomfort"> Posture-related discomfort</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Other concern / discuss privately"> Other concern / discuss privately</label>
 </div></details>
-<div class="field"><label for="a_goal" id="goalLabel">Please describe your main requirement (optional)</label><textarea id="a_goal" rows="3" maxlength="1200" placeholder="Share any additional details that will help us understand your request."></textarea></div>
+
 <h3>05 · Health & Comfort Information</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_duration" id="durationLabel">How long have these concerns been present?</label><select id="a_duration"><option value="">Choose if relevant</option><option>Recent / a few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option><option>Varies between people</option></select></div>
-<div class="field"><label for="a_injury" id="injuryLabel">Have you had a recent injury or surgery?</label><select id="a_injury"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>For some members of the group</option><option>Would like to discuss privately</option></select></div>
+<div class="field"><label for="a_injury" id="injuryLabel">Have you had a recent injury or surgery?</label><select id="a_injury"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Would like to discuss privately</option><option>Would like to discuss privately</option></select></div>
 <div class="field"><label for="a_sensation" id="sensationLabel">Do you experience tingling, numbness or weakness?</label><select id="a_sensation"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>For some members of the group</option><option>Unsure</option></select></div>
 <div class="field"><label for="a_allergy" id="allergyLabel">Do you have any oil, herbal or skin sensitivity?</label><select id="a_allergy"><option value="">Choose an answer</option><option>No known sensitivity</option><option>Yes</option><option>For some members of the group</option><option>Unsure</option></select></div>
 <div class="field"><label for="a_health_condition" id="conditionLabel">Do you have any relevant health conditions?</label><select id="a_health_condition"><option value="">Choose if relevant</option><option>Diabetes</option><option>High blood pressure</option><option>Heart or circulation condition</option><option>Spine / disc-related diagnosis</option><option>Joint or bone condition</option><option>Skin condition</option><option>Pregnancy / postnatal care</option><option>Multiple / other conditions</option><option>Would like to discuss privately</option></select></div>
 <div class="field"><label for="a_medication" id="medicationLabel">Are you currently taking any medication?</label><select id="a_medication"><option value="">Choose if relevant</option><option>No regular medication</option><option>Yes</option><option>For some members of the group</option><option>Would like to discuss privately</option></select></div>
 </div>
-<div class="field"><label for="a_health_notes" id="healthNotesLabel">Additional health information, allergies or individual notes</label><textarea id="a_health_notes" rows="3" maxlength="1200" placeholder="Share any relevant health information or individual notes."></textarea></div>
+
 <h3>06 · Preferred Home Visit Schedule</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_date">Preferred Date *</label><input id="a_date" type="date" required></div>
 <div class="field"><label for="a_time">Preferred Time *</label><select id="a_time" required><option value="">Choose preferred time</option><option>Morning (9 AM–12 PM)</option><option>Afternoon (12 PM–3 PM)</option><option>Evening (3 PM–6 PM)</option><option>Flexible – coordinate with me</option></select></div>
 </div>
-<div class="field"><label for="a_notes">Additional arrangements / access details (optional)</label><textarea id="a_notes" rows="2" maxlength="700" placeholder="Preferred contact time, parking or visit coordination details."></textarea></div>
+
 <div class="booking-form-consent" id="consent-step"><strong>Client Consent Checklist *</strong><p class="booking-form-note" id="bookingConsentStatus">Booking അയയ്ക്കുന്നതിന് മുമ്പ് Consent Checklist വായിച്ച് എല്ലാ ആവശ്യമായ സമ്മതങ്ങളും രേഖപ്പെടുത്തുക. / Please complete the required consent checklist before sending your booking request.</p><a class="btn btn-outline" id="openConsentChecklist" href="session-consent.html?return=booking">Review Consent Checklist / സമ്മതവിവരങ്ങൾ പരിശോധിക്കുക</a><input id="a_consent" type="checkbox" hidden aria-hidden="true" tabindex="-1"><p class="booking-form-note">മുകളിലെ ലിങ്കിലൂടെ Consent Checklist പൂർത്തിയാക്കണം. Session ആരംഭിക്കുന്നതിന് മുമ്പ് നേരിട്ടും സമ്മതവും സൗകര്യവും വീണ്ടും ഉറപ്പാക്കും. / Complete the checklist above; consent and comfort will be reconfirmed in person before the session.</p></div><div class="booking-form-consent"><label><input id="a_data_consent" type="checkbox" required> I agree to share the details entered in this form with NAADIVEDA through WhatsApp for appointment coordination. I understand that the appointment date, visit schedule and applicable charges will be confirmed with me. *</label></div>
 <button class="btn btn-green booking-submit" type="submit">Send Online Home Service Request via WhatsApp</button>
 <p class="booking-form-note">Travel charges are estimated according to the visit location and distance, and shared with you before confirming the appointment. Session details and applicable service charges are also discussed in advance.</p>
@@ -1292,7 +1292,7 @@ body{padding-top:82px!important}
 <section class="section" id="booking-terms">
 <h2>Online Booking & Home Service Information</h2>
 <div class="grid">
-<div class="card"><h3>How to Book</h3><ol><li>Complete the online form with contact details, number of people and service preferences.</li><li>Select body areas and concerns relevant to the visit.</li><li>Choose a preferred date and time for the home visit.</li><li>Send the request through WhatsApp for coordination and confirmation.</li></ol><p lang="ml">ഓൺലൈൻ ഫോമിൽ ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ, ആളുകളുടെ എണ്ണം, സേവനതാൽപര്യം, ശരീരഭാഗങ്ങൾ, ആവശ്യങ്ങൾ, തീയതി, സമയം എന്നിവ നൽകുക. WhatsApp വഴി അപേക്ഷ അയച്ച് ഹോം വിസിറ്റ് ക്രമീകരണം സ്ഥിരീകരിക്കുക.</p></div>
+<div class="card"><h3>How to Book</h3><ol><li>Complete one booking per person using the available selection options and contact details.</li><li>Select body areas and concerns relevant to the visit.</li><li>Choose a preferred date and time for the home visit.</li><li>Send the request through WhatsApp for coordination and confirmation.</li></ol><p lang="ml">ഓരോ വ്യക്തിയും പ്രത്യേകം ബുക്കിംഗ് സമർപ്പിക്കുക. തിരഞ്ഞെടുപ്പ് ഓപ്ഷനുകളും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും നൽകി WhatsApp വഴി അപേക്ഷ അയയ്ക്കുക.</p></div>
 <div class="card naadiveda-pricing-card booking-pricing-link"><span class="nd-pricing-kicker">SERVICE PRICING</span><h3>View the Complete Price List</h3><p>All session rates, durations, packages and home-visit travel terms are maintained in one dedicated Pricing section.</p><p lang="ml">സെഷൻ നിരക്കുകൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ, ഹോം വിസിറ്റ് യാത്രാനിബന്ധനകൾ എന്നിവ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#service-pricing">View Pricing / വിലവിവരങ്ങൾ കാണുക</a></div><div class="card"><h3>Home Visit & Charges</h3><p>Home Service is available from one person onwards. The applicable wellness-session fee is explained and agreed before booking confirmation, based on the selected service and session arrangement. Home Service travel charges are calculated separately according to the visit location and distance, and shared in advance. THEE THYLAM 100 mL is ₹299 per bottle. A ₹70 parcel/courier charge applies only to separate product delivery orders; it is not a Home Service travel fee.</p><p lang="ml">ഒരാൾ മുതൽ Home Service ലഭ്യമാണ്. തിരഞ്ഞെടുക്കുന്ന സേവനവും സെഷൻ ക്രമീകരണവും അനുസരിച്ചുള്ള ഫീസ് ബുക്കിംഗ് ഉറപ്പിക്കുന്നതിന് മുമ്പ് വ്യക്തമായി അറിയിച്ച് സമ്മതം വാങ്ങും. യാത്രാചെലവ് സേവനസ്ഥലവും ദൂരവും കണക്കാക്കി പ്രത്യേകം മുൻകൂട്ടി അറിയിക്കും. THEE THYLAM 100 mL ഒരു ബോട്ടിലിന് ₹299 ആണ്. ₹70 parcel/courier ചാർജ് പ്രത്യേകം ഉൽപ്പന്ന ഡെലിവറിക്ക് മാത്രമാണ്; ഇത് Home Service യാത്രാചെലവല്ല.</p></div>
 </div>
 </section>
@@ -1329,20 +1329,21 @@ const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
 const aDate=document.getElementById("a_date");
 if(aDate){const now=new Date();aDate.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
 const peopleSelect=document.getElementById("a_people");
+if(peopleSelect)peopleSelect.value="1 person";
 function updateQuestionWording(){
- const isSingle=peopleSelect && peopleSelect.value==="1 person";
+ const isSingle=true;
  const setText=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
  setText("concernPrompt",isSingle
   ?"Select all concerns or experiences that apply to you."
-  :"Select all concerns or experiences relevant to the people attending. If their needs differ, include those details in the individual notes.");
- setText("goalLabel",isSingle?"Please describe your main requirement (optional)":"Please describe the group's requirements (optional)");
+  :"Select all concerns or experiences relevant to the people attending. Each individual must submit a separate booking request.");
+ 
  setText("durationLabel",isSingle?"How long have these concerns been present?":"How long have these concerns been present among the attendees?");
- setText("injuryLabel",isSingle?"Have you had a recent injury or surgery?":"Has anyone attending had a recent injury or surgery?");
+ setText("injuryLabel",isSingle?"Have you had a recent injury or surgery?":"Have you had a recent injury or surgery?");
  setText("sensationLabel",isSingle?"Do you experience tingling, numbness or weakness?":"Does anyone attending experience tingling, numbness or weakness?");
  setText("allergyLabel",isSingle?"Do you have any oil, herbal or skin sensitivity?":"Does anyone attending have an oil, herbal or skin sensitivity?");
  setText("conditionLabel",isSingle?"Do you have any relevant health conditions?":"Do any attendees have relevant health conditions?");
  setText("medicationLabel",isSingle?"Are you currently taking any medication?":"Are any attendees currently taking medication?");
- setText("healthNotesLabel",isSingle?"Additional health information, allergies or individual notes":"Additional health information, allergies or notes for each attendee");
+ 
  const groupOptions=document.querySelectorAll('#a_injury option, #a_sensation option, #a_allergy option, #a_medication option');
  groupOptions.forEach(option=>{if(option.textContent.includes("some members of the group"))option.hidden=isSingle;});
 }
@@ -1416,12 +1417,12 @@ function submitAppointment(event){
 *PIN Code:* ${val("a_pin")}
 *Booking Method:* Online request via website
 
-*Number of People:* ${val("a_people")}
+*Booking Type:* Individual – one person only
 *Service Interest:* ${val("a_category")}
 *Session Plan:* ${val("a_session_plan")}
 *Body Areas:* ${areas.join(", ")}
 *Requirements / Concerns:* ${concerns.join(", ")}
-*Additional Requirement:* ${val("a_goal")}
+
 
 *Preferred Date:* ${val("a_date")}
 *Preferred Time:* ${val("a_time")}
@@ -1431,8 +1432,8 @@ function submitAppointment(event){
 *Oil / Skin Sensitivity:* ${val("a_allergy")}
 *Relevant Health Condition:* ${val("a_health_condition")}
 *Current Medication:* ${val("a_medication")}
-*Health Notes:* ${val("a_health_notes")}
-*Visit Arrangements:* ${val("a_notes")}
+
+
 
 *Client Consent Checklist:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. All required checklist statements were acknowledged on this device. Final consent will be reconfirmed in person.
 *Information Sharing:* Client agreed to share the entered booking details with NAADIVEDA for appointment coordination.
