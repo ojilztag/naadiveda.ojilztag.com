@@ -1846,4 +1846,37 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointmentBookingForm .individual-booking-banner strong{font-size:15px!important}
 }
 </style>
+
+<style id="booking-contrast-and-heading-fix-20261214">
+/* Accessibility correction: strong contrast for bilingual notice and safe anchor spacing */
+#appointment-form{
+  scroll-margin-top:110px!important;
+}
+#appointment-form>h2{
+  scroll-margin-top:110px!important;
+  color:#103b27!important;
+}
+#appointmentBookingForm .individual-booking-banner>div{
+  background:#f5ffe9!important;
+  color:#123b28!important;
+}
+#appointmentBookingForm .individual-booking-banner>div strong{
+  color:#123b28!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#appointmentBookingForm .individual-booking-banner>div .booking-ml,
+#appointmentBookingForm .individual-booking-banner>div small,
+#appointmentBookingForm .individual-booking-banner>div span[lang="ml"]{
+  color:#244d32!important;
+  opacity:1!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+}
+@media(max-width:700px){
+  #appointment-form{scroll-margin-top:94px!important}
+  #appointment-form>h2{font-size:clamp(22px,6vw,29px)!important;line-height:1.28!important}
+  #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
+}
+</style>
 </body></html>
