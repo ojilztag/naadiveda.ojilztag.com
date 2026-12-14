@@ -1308,6 +1308,9 @@ body{padding-top:82px!important}
 <div class="booking-form-grid">
 <div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
 <div class="field"><label for="a_people">Number of People *</label><select id="a_people" required><option value="1 person" selected>1 Person</option><option value="2 persons">2 Persons</option><option value="3 persons">3 Persons</option><option value="4 persons">4 Persons</option><option value="5 persons">5 Persons</option><option value="5+ persons">5+ Persons</option></select></div>
+<div class="field"><label for="a_male">Number of Male <span aria-hidden="true">*</span><small class="booking-ml" lang="ml">പുരുഷന്മാരുടെ എണ്ണം</small></label><input id="a_male" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" required></div>
+<div class="field"><label for="a_female">Number of Female <span aria-hidden="true">*</span><small class="booking-ml" lang="ml">സ്ത്രീകളുടെ എണ്ണം</small></label><input id="a_female" type="number" min="0" max="100" step="1" value="0" inputmode="numeric" required></div>
+<p class="booking-form-note" id="genderCountHint">Male + Female count must match the total number of people selected above. / പുരുഷന്മാരുടെയും സ്ത്രീകളുടെയും എണ്ണം മുകളിലെ ആകെ ആളുകളുടെ എണ്ണവുമായി പൊരുത്തപ്പെടണം.</p>
 <div class="field"><label for="a_category">Service Interest *</label><select id="a_category" required><option value="">Choose your interest</option><option>Traditional Oil Care – THEE THYLAM</option><option>Gentle Oil Massage</option><option>Mudra Therapy</option><option>Acupressure / Pressure-Point Care</option><option>Mudra + Oil Care</option><option>Acupressure + Oil Care</option><option>Stress-Related Relaxation Oil Care</option><option>Personalised Integrated Wellness Session</option><option>Guidance about suitable service</option></select></div>
 
 </div>
@@ -1494,6 +1497,15 @@ function submitAppointment(event){
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
  const bookingConsent=getBookingConsent();
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
+ const peopleCount=val("a_people");
+ const maleCount=Number(document.getElementById("a_male")?.value||0);
+ const femaleCount=Number(document.getElementById("a_female")?.value||0);
+ const totalGenderCount=maleCount+femaleCount;
+ const expectedCount=peopleCount==="5+ persons"?null:Number.parseInt(peopleCount,10);
+ if(!Number.isInteger(maleCount)||!Number.isInteger(femaleCount)||maleCount<0||femaleCount<0||totalGenderCount===0||(expectedCount!==null&&totalGenderCount!==expectedCount)||(expectedCount===null&&totalGenderCount<6)){
+  alert(peopleCount==="5+ persons"?"For 5+ persons, enter at least 6 people in total. Male + Female must equal the total.":"Please ensure Number of Male + Number of Female matches the Number of People selected.");
+  document.getElementById("a_male")?.focus();return;
+ }
  const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
  if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
@@ -1504,6 +1516,8 @@ function submitAppointment(event){
 *Booking Method:* Online request via website
 
 *Number of People:* ${val("a_people")}
+*Number of Male:* ${val("a_male")}
+*Number of Female:* ${val("a_female")}
 *Service Interest:* ${val("a_category")}
 *Body Areas:* ${areas.join(", ")}
 *Requirements / Concerns:* ${concerns.join(", ")}
