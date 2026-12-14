@@ -103,3 +103,123 @@ body{font-size:16px!important;line-height:1.7!important;color:var(--nd-ink)!impo
   .site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.site :where(a,button){transition:none!important}}
+
+
+/* NAADIVEDA responsive rate card: readable desktop table + mobile service cards */
+.site .naadiveda-pricing-card{
+  min-width:0!important;padding:clamp(16px,2.5vw,26px)!important;
+  border:1px solid #d7c69d!important;border-radius:18px!important;
+  background:#fffdf8!important;overflow:hidden!important;
+}
+.site .naadiveda-pricing-card>h3{
+  margin:0 0 18px!important;font-size:clamp(21px,3vw,28px)!important;
+  line-height:1.35!important;overflow-wrap:anywhere!important;
+}
+.site .nd-rate-table-wrap{width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+.site table.nd-rate-table{
+  display:table!important;width:100%!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:collapse!important;
+  border-spacing:0!important;font-size:15px!important;
+}
+.site .nd-rate-table th,.site .nd-rate-table td{
+  box-sizing:border-box!important;min-width:0!important;
+  padding:13px 12px!important;vertical-align:top!important;
+  border-bottom:1px solid #e8e2d5!important;text-align:left!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+}
+.site .nd-rate-table th{background:#f1eee4!important;color:#244b35!important;font-size:13px!important;font-weight:800!important}
+.site .nd-rate-table th:first-child,.site .nd-rate-table td:first-child{width:68%!important}
+.site .nd-rate-table th:nth-child(2),.site .nd-rate-table td:nth-child(2){width:16%!important;text-align:center!important}
+.site .nd-rate-table th:nth-child(3),.site .nd-rate-table td:nth-child(3){width:16%!important;text-align:right!important}
+.site .nd-rate-table td:first-child>strong{display:block!important;margin:0 0 5px!important;color:#205b3d!important;font-size:16px!important;line-height:1.4!important}
+.site .nd-rate-table td:first-child>small{display:block!important;margin:0!important;color:#536257!important;font-size:14px!important;line-height:1.65!important}
+.site .nd-rate-table td:nth-child(2){white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+.site .nd-rate-table td:nth-child(3)>strong{display:inline-block!important;color:#205b3d!important;font-size:18px!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+.site .nd-rate-packages{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:14px 0 20px!important}
+.site .nd-rate-packages>article{min-width:0!important;padding:18px!important;border:1px solid #e1d7bd!important;border-radius:15px!important;background:#f8f5ec!important}
+.site .nd-rate-packages>article h3{margin:0 0 8px!important;font-size:18px!important;line-height:1.4!important}
+.site .nd-rate-packages>article p{margin:0 0 12px!important;color:#58665c!important;line-height:1.6!important}
+.site .nd-rate-packages>article>strong{display:block!important;margin:0 0 4px!important;color:#205b3d!important;font-size:24px!important;line-height:1.25!important;white-space:nowrap!important}
+.site .nd-rate-packages>article>small{display:block!important;color:#536257!important;font-size:14px!important;line-height:1.5!important}
+.site .nd-rate-travel{margin:18px 0!important;padding:18px!important;border:1px solid #e0e5da!important;border-radius:16px!important;background:#f7f8f3!important}
+.site .nd-rate-travel h3{margin:0 0 12px!important;line-height:1.35!important}
+.site .nd-rate-policy-item{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:14px!important;margin:9px 0!important;padding:13px!important;border:1px solid #e0e5da!important;border-radius:12px!important;background:#fff!important}
+.site .nd-rate-policy-item strong{flex:0 0 125px!important;color:#205b3d!important}
+.site .nd-rate-policy-item span{min-width:0!important;color:#536257!important;line-height:1.6!important}
+.site .nd-product-price{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 14px!important;margin:18px 0!important;padding:16px!important;border:1px solid #ddc994!important;border-radius:14px!important;background:#f8f2e3!important}
+.site .nd-product-price span{min-width:0!important;line-height:1.5!important}
+.site .nd-product-price strong{color:#205b3d!important;font-size:23px!important;white-space:nowrap!important}
+.site .nd-rate-disclaimer{margin:16px 0 0!important;padding:16px!important;border-left:4px solid #c6a765!important;border-radius:12px!important;background:#f5f2e9!important}
+.site .nd-rate-disclaimer>strong{display:block!important;margin-bottom:7px!important;color:#205b3d!important}
+.site .nd-rate-disclaimer p{margin:0 0 10px!important;color:#536257!important;line-height:1.7!important}
+.site .nd-rate-disclaimer p:last-child{margin-bottom:0!important}
+@media(max-width:700px){
+  .site .naadiveda-pricing-card{padding:15px!important;border-radius:16px!important}
+  .site table.nd-rate-table{display:block!important;width:100%!important;table-layout:auto!important;border-collapse:separate!important}
+  .site .nd-rate-table thead{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+  .site .nd-rate-table tbody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;width:100%!important}
+  .site .nd-rate-table tbody tr{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;gap:9px 12px!important;width:100%!important;
+    min-width:0!important;margin:0!important;padding:14px!important;
+    border:1px solid #e2dfd3!important;border-radius:14px!important;
+    background:#fff!important;box-shadow:0 3px 10px rgba(22,55,36,.045)!important;
+  }
+  .site .nd-rate-table tbody td{
+    display:block!important;width:auto!important;min-width:0!important;
+    padding:0!important;border:0!important;text-align:left!important;
+    white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
+  }
+  .site .nd-rate-table tbody td:first-child{grid-column:1/-1!important}
+  .site .nd-rate-table td:first-child>strong{font-size:16px!important;line-height:1.4!important;margin:0 0 6px!important}
+  .site .nd-rate-table td:first-child>small{font-size:14px!important;line-height:1.65!important}
+  .site .nd-rate-table tbody td:nth-child(2){
+    display:inline-flex!important;align-items:center!important;gap:5px!important;
+    width:max-content!important;max-width:100%!important;padding:5px 9px!important;
+    border-radius:999px!important;background:#f0f2eb!important;color:#405b48!important;
+    font-size:13px!important;line-height:1.35!important;white-space:nowrap!important;
+  }
+  .site .nd-rate-table tbody td:nth-child(2)::before{
+    content:"Duration ·";font-size:11px!important;font-weight:750!important;color:#69766c!important;
+  }
+  .site .nd-rate-table tbody td:nth-child(3){justify-self:end!important;text-align:right!important}
+  .site .nd-rate-table td:nth-child(3)>strong{font-size:18px!important;line-height:1.3!important;white-space:nowrap!important}
+  .site .nd-rate-packages{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .site .nd-rate-packages>article{padding:15px!important}
+  .site .nd-rate-travel{padding:14px!important}
+  .site .nd-rate-policy-item{display:block!important;padding:12px!important}
+  .site .nd-rate-policy-item strong{display:block!important;margin-bottom:5px!important}
+  .site .nd-product-price{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:7px 10px!important;padding:13px!important}
+  .site .nd-product-price span:last-child{grid-column:1/-1!important}
+  .site .nd-rate-disclaimer{padding:13px!important}
+}
+@media(max-width:360px){
+  .site .nd-rate-table tbody tr{padding:11px!important;gap:8px!important}
+  .site .nd-rate-table td:first-child>strong{font-size:15px!important}
+  .site .nd-rate-table td:first-child>small{font-size:13px!important}
+  .site .nd-rate-table td:nth-child(3)>strong{font-size:17px!important}
+}
+
+/* Compact, image-backed product promotion used across the site */
+.site .nd-promo-display{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:14px!important;isolation:isolate!important;
+  width:100%!important;min-height:112px!important;box-sizing:border-box!important;
+  margin:clamp(18px,3vw,28px) 0!important;padding:18px clamp(16px,3vw,26px)!important;
+  overflow:hidden!important;border:1px solid rgba(214,190,132,.8)!important;
+  border-radius:16px!important;background:#143f2b!important;color:#fff!important;
+  text-decoration:none!important;box-shadow:0 7px 20px rgba(20,55,36,.10)!important;
+}
+.site .nd-promo-display:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(7,34,21,.93) 0%,rgba(10,42,27,.82) 48%,rgba(10,42,27,.28) 100%)!important}
+.site .nd-promo-copy{display:grid!important;gap:4px!important;min-width:0!important}
+.site .nd-promo-copy small{color:#ead8ad!important;font-size:10px!important;font-weight:800!important;letter-spacing:.14em!important}
+.site .nd-promo-copy strong{color:#fff!important;font-size:clamp(17px,2.5vw,22px)!important;line-height:1.25!important}
+.site .nd-promo-copy span{color:#f4f1e8!important;font-size:13px!important;line-height:1.4!important}
+.site .nd-promo-cta{flex:0 0 auto!important;padding:9px 13px!important;border:1px solid #e5d09b!important;border-radius:10px!important;background:#f2e6c8!important;color:#17432d!important;font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
+@media(max-width:520px){
+  .site .nd-promo-display{min-height:100px!important;padding:14px!important;gap:9px!important;border-radius:14px!important}
+  .site .nd-promo-copy small{font-size:9px!important}
+  .site .nd-promo-copy strong{font-size:16px!important}
+  .site .nd-promo-copy span{font-size:12px!important}
+  .site .nd-promo-cta{padding:8px 10px!important;font-size:12px!important}
+}
