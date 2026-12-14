@@ -1,0 +1,9 @@
+/* Privacy and analytics consent controls */
+.naadiveda-consent-panel{position:fixed;z-index:99990;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;padding:18px;border:1px solid #d8dfd4;border-radius:18px;background:#fffdf8;color:#173626;box-shadow:0 12px 42px #10271930;display:flex;align-items:center;gap:18px;font:500 14px/1.55 system-ui,sans-serif}
+.naadiveda-consent-panel[hidden],.naadiveda-privacy-launcher[hidden]{display:none!important}
+.naadiveda-consent-copy{flex:1;min-width:0}.naadiveda-consent-copy strong{display:block;font-size:16px;margin-bottom:5px}.naadiveda-consent-copy p{margin:0;color:#33483b;font-size:13px;line-height:1.55}.naadiveda-consent-copy a{color:#075c35;text-decoration:underline}
+.naadiveda-consent-actions{display:flex;flex-wrap:wrap;gap:8px;flex-shrink:0}.naadiveda-consent-actions button,.naadiveda-privacy-launcher{border:0;border-radius:999px;padding:10px 15px;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer}
+.naadiveda-consent-accept{background:#155b38;color:#fff}.naadiveda-consent-reject{background:#e9eee8;color:#183b29}
+.naadiveda-privacy-launcher{position:fixed;z-index:99989;left:14px;bottom:14px;background:#173d2a;color:#fff;box-shadow:0 4px 16px #0002}
+.naadiveda-consent-panel button:focus-visible,.naadiveda-privacy-launcher:focus-visible{outline:3px solid #d4a83b;outline-offset:3px}
+@media(max-width:640px){.naadiveda-consent-panel{left:10px;right:10px;bottom:10px;padding:15px;display:block;max-height:75vh;overflow:auto}.naadiveda-consent-actions{margin-top:12px}.naadiveda-consent-actions button{flex:1;min-width:120px}.naadiveda-privacy-launcher{left:10px;bottom:10px}}
