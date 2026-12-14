@@ -1280,6 +1280,9 @@ body{padding-top:82px!important}
 #appointmentBookingForm .booking-visit-coordination strong{display:block;margin:0 0 9px;color:#17472f;font-size:16px;font-weight:900;line-height:1.5}
 #appointmentBookingForm .booking-visit-coordination p{margin:7px 0 0;font-size:14px;line-height:1.75}
 @media(max-width:620px){#appointmentBookingForm .booking-visit-coordination{padding:15px;border-radius:14px}#appointmentBookingForm .booking-visit-coordination p{font-size:13px}}
+</style><style id="naadiveda-session-plan-price-style">
+#appointmentBookingForm .session-price-note{display:block;margin-top:10px;color:#617066;font-size:12px;line-height:1.65}
+#appointmentBookingForm #a_session_plan{font-weight:650}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
@@ -1289,7 +1292,7 @@ body{padding-top:82px!important}
 <h3>01 · Contact & Visit Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_name">Full Name *</label><input id="a_name" autocomplete="name" required maxlength="100" placeholder="Your full name"></div>
-<div class="field"><label for="a_phone">Mobile / WhatsApp Number *</label><input id="a_phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="10-digit mobile number"></div>
+
 <div class="field"><label for="a_location">Home Service Address / Location *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
@@ -1297,10 +1300,10 @@ body{padding-top:82px!important}
 <div class="booking-form-grid">
 <input type="hidden" id="a_people" value="1 person">
 <div class="field"><label for="a_category">Service Interest *</label><select id="a_category" required><option value="">Choose your interest</option><option>Traditional Oil Care – THEE THYLAM</option><option>Gentle Oil Massage</option><option>Mudra Therapy</option><option>Acupressure / Pressure-Point Care</option><option>Mudra + Oil Care</option><option>Acupressure + Oil Care</option><option>Stress-Related Relaxation Oil Care</option><option>Personalised Integrated Wellness Session</option><option>Guidance about suitable service</option></select></div>
-<div class="field"><label for="a_session_plan">Session Plan *</label><select id="a_session_plan" required><option value="">Choose a session plan</option><option>One individual session</option><option>5-session Focused Care Package</option><option>5-session Full-Body Oil Care Package</option><option>Need guidance before choosing</option></select></div>
+<div class="field"><label for="a_session_plan">Session Plan / Package *</label><select id="a_session_plan" required><option value="">Choose a session plan / പ്ലാൻ തിരഞ്ഞെടുക്കുക</option><option value="One individual session — price as per selected service">One individual session — price as per selected service</option><option value="5-session Focused Care Package — ₹2,250 (₹450 per session)">5-session Focused Care Package — ₹2,250 (₹450 per session)</option><option value="5-session Full-Body Oil Care Package — ₹5,999 (₹1,199.80 per session)">5-session Full-Body Oil Care Package — ₹5,999 (₹1,199.80 per session)</option><option value="Need guidance before choosing">Need guidance before choosing / നിർദേശം ആവശ്യമാണ്</option></select><small class="session-price-note">Package prices are for five separate appointments. Individual session price depends on the selected service. / പാക്കേജ് നിരക്ക് അഞ്ച് വ്യത്യസ്ത സന്ദർശനങ്ങൾക്കാണ്. വ്യക്തിഗത സെഷന്റെ നിരക്ക് തിരഞ്ഞെടുത്ത സേവനത്തിനനുസരിച്ചായിരിക്കും.</small></div>
 </div>
-<p class="booking-form-note">A session means one scheduled service appointment for the duration listed on the Pricing page. A 5-session package means five separate appointments, not one continuous visit. / ഒരു Session എന്നത് നിശ്ചിത സമയത്തേക്കുള്ള ഒരു സേവന സന്ദർശനമാണ്. 5-session package എന്നത് അഞ്ച് വ്യത്യസ്ത സന്ദർശനങ്ങളാണ്.</p>
-<p class="booking-form-note">Each booking is for one individual only. / ഓരോ ബുക്കിംഗും ഒരാൾക്കു മാത്രമായിരിക്കും.</p>
+
+
 <h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Select the body areas you want to include. / ആവശ്യമായ ശരീരഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക.</p>
 <details class="booking-options"><summary>Choose Body Areas / ശരീരഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക <span>(tap to expand / തുറക്കുക)</span></summary><div class="booking-choice-grid">
@@ -1427,7 +1430,7 @@ peopleSelect?.addEventListener("change",updateQuestionWording);
 updateQuestionWording();
 (function addBookingMalayalamLabels(){
  const translations={
-  "a_name":"പൂർണ്ണ പേര്","a_phone":"മൊബൈൽ / WhatsApp നമ്പർ","a_location":"ഹോം സർവീസ് വിലാസം / സ്ഥലം","a_pin":"പിൻ കോഡ്",
+  "a_name":"പൂർണ്ണ പേര്","a_location":"ഹോം സർവീസ് വിലാസം / സ്ഥലം","a_pin":"പിൻ കോഡ്",
   "a_category":"ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക","a_session_plan":"സെഷൻ പ്ലാൻ തിരഞ്ഞെടുക്കുക","a_duration":"ഈ ബുദ്ധിമുട്ട് എത്ര നാളായി ഉണ്ട്?","a_injury":"സമീപകാലത്ത് പരിക്ക് അല്ലെങ്കിൽ ശസ്ത്രക്രിയ ഉണ്ടായിട്ടുണ്ടോ?","a_sensation":"മരവിപ്പ്, തരിപ്പ് അല്ലെങ്കിൽ ബലക്കുറവ് അനുഭവപ്പെടുന്നുണ്ടോ?","a_allergy":"എണ്ണയോടോ ഔഷധസസ്യങ്ങളോടോ ചർമ്മത്തിനോ അലർജി / സെൻസിറ്റിവിറ്റി ഉണ്ടോ?","a_health_condition":"പ്രസക്തമായ ആരോഗ്യപ്രശ്നങ്ങളുണ്ടോ?","a_medication":"നിലവിൽ മരുന്നുകൾ കഴിക്കുന്നുണ്ടോ?"
  };
  Object.entries(translations).forEach(([id,ml])=>{
@@ -1497,14 +1500,11 @@ function submitAppointment(event){
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
  const bookingConsent=getBookingConsent();
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
- const phone=val("a_phone");
- if(!/^[0-9+()\\s-]{10,16}$/.test(phone)){alert("Please enter a valid mobile / WhatsApp number.");document.getElementById("a_phone").focus();return;}
  const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
  if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
-*Mobile / WhatsApp:* ${phone}
 *Home Visit Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *Booking Method:* Online request via website
