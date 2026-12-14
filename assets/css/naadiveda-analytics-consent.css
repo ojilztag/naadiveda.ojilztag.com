@@ -7,3 +7,6 @@
 .naadiveda-privacy-launcher{position:fixed;z-index:99989;left:14px;bottom:14px;background:#173d2a;color:#fff;box-shadow:0 4px 16px #0002}
 .naadiveda-consent-panel button:focus-visible,.naadiveda-privacy-launcher:focus-visible{outline:3px solid #d4a83b;outline-offset:3px}
 @media(max-width:640px){.naadiveda-consent-panel{left:10px;right:10px;bottom:10px;padding:15px;display:block;max-height:75vh;overflow:auto}.naadiveda-consent-actions{margin-top:12px}.naadiveda-consent-actions button{flex:1;min-width:120px}.naadiveda-privacy-launcher{left:10px;bottom:10px}}
+
+/* Keep privacy controls available in the background, but never show the floating settings launcher on the public website. */
+.naadiveda-privacy-launcher{display:none!important;}
