@@ -428,3 +428,39 @@ html,body{max-width:100%!important;overflow-x:clip!important}
  .site .nd-campaign-action{position:absolute!important;right:11px!important;top:11px!important}
 }
 @media(prefers-reduced-motion:reduce){.site .home-feature-image{transition:none!important}}
+
+
+/* User refinement: soften the six homepage photos while keeping captions crisp */
+.site .home-feature-card .home-feature-image{
+  opacity:.34!important;
+  filter:saturate(.88)!important;
+}
+.site .home-feature-card:before{
+  background:linear-gradient(180deg,rgba(7,29,18,.22) 0%,rgba(7,29,18,.34) 42%,rgba(5,27,17,.94) 100%)!important;
+}
+
+/* Clearly disclosed, single rotating advertising placement */
+.site .nd-ad-slot{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+.site .nd-ad-slot:empty{display:none!important}
+.site .nd-campaign-banner{
+  margin:14px auto!important;min-height:128px!important;
+  animation:ndAdEnter .42s ease both!important;
+}
+.site .nd-campaign-banner:after{
+  content:"ADVERTISEMENT · പരസ്യം"!important;
+  position:absolute!important;top:9px!important;left:11px!important;z-index:2!important;
+  padding:4px 7px!important;border:1px solid rgba(255,255,255,.45)!important;
+  border-radius:6px!important;background:rgba(5,27,17,.82)!important;
+  color:#fff!important;font-size:9px!important;font-weight:900!important;
+  letter-spacing:.08em!important;line-height:1.2!important;
+}
+.site .nd-campaign-copy{padding-top:15px!important}
+.site .nd-campaign-banner:before{
+  background:linear-gradient(90deg,rgba(5,27,17,.90) 0%,rgba(5,27,17,.73) 57%,rgba(5,27,17,.28) 100%)!important;
+}
+@keyframes ndAdEnter{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+ .site .nd-campaign-banner{margin:11px auto!important;min-height:116px!important}
+ .site .nd-campaign-banner:after{top:7px!important;left:8px!important;font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.site .nd-campaign-banner{animation:none!important}}
