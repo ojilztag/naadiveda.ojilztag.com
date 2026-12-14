@@ -1294,9 +1294,9 @@ body{padding-top:82px!important}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
-<p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Each booking is for one individual only; preferred dates and times help us coordinate the visit.</p>
+<p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Choose the number of people attending; preferred dates and times help us coordinate the visit.</p>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
-<div class="individual-booking-banner"><span class="individual-booking-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="17" r="6.5" fill="currentColor"/><path d="M11.5 37c1.4-7 6-10.5 12.5-10.5S35.1 30 36.5 37" fill="currentColor"/></svg></span><div><strong>Individual Booking Only</strong></div></div>
+<div class="individual-booking-banner"><span class="individual-booking-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="17" r="6.5" fill="currentColor"/><path d="M11.5 37c1.4-7 6-10.5 12.5-10.5S35.1 30 36.5 37" fill="currentColor"/></svg></span><div><strong>Individual &amp; Group Booking</strong></div></div>
 <h3>01 · Contact & Visit Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_name">Full Name *</label><input id="a_name" autocomplete="name" required maxlength="100" placeholder="Your full name"></div>
@@ -1307,7 +1307,7 @@ body{padding-top:82px!important}
 <h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
 <div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
-<input type="hidden" id="a_people" value="1 person">
+<div class="field"><label for="a_people">Number of People *</label><select id="a_people" required><option value="1 person" selected>1 Person</option><option value="2 persons">2 Persons</option><option value="3 persons">3 Persons</option><option value="4 persons">4 Persons</option><option value="5 persons">5 Persons</option><option value="5+ persons">5+ Persons</option></select></div>
 <div class="field"><label for="a_category">Service Interest *</label><select id="a_category" required><option value="">Choose your interest</option><option>Traditional Oil Care – THEE THYLAM</option><option>Gentle Oil Massage</option><option>Mudra Therapy</option><option>Acupressure / Pressure-Point Care</option><option>Mudra + Oil Care</option><option>Acupressure + Oil Care</option><option>Stress-Related Relaxation Oil Care</option><option>Personalised Integrated Wellness Session</option><option>Guidance about suitable service</option></select></div>
 
 </div>
@@ -1417,13 +1417,13 @@ body{padding-top:82px!important}
 </footer></div><script>
 const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
 const peopleSelect=document.getElementById("a_people");
-if(peopleSelect)peopleSelect.value="1 person";
+
 function updateQuestionWording(){
- const isSingle=true;
+ const isSingle=!peopleSelect||peopleSelect.value==="1 person";
  const setText=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
  setText("concernPrompt",isSingle
   ?"Select the concerns or experiences that apply to you."
-  :"Select all concerns or experiences relevant to the people attending. Each individual must submit a separate booking request.");
+  :"Select the concerns or experiences relevant to the attendees.");
  
  setText("durationLabel",isSingle?"How long have these concerns been present?":"How long have these concerns been present?");
  setText("injuryLabel",isSingle?"Have you had a recent injury or surgery?":"Have you had a recent injury or surgery?");
@@ -1503,7 +1503,7 @@ function submitAppointment(event){
 *PIN Code:* ${val("a_pin")}
 *Booking Method:* Online request via website
 
-*Booking Type:* Individual – one person only
+*Number of People:* ${val("a_people")}
 *Service Interest:* ${val("a_category")}
 *Body Areas:* ${areas.join(", ")}
 *Requirements / Concerns:* ${concerns.join(", ")}
@@ -1671,4 +1671,9 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  #appointmentBookingForm .booking-choice-grid{grid-template-columns:1fr!important}
 }
 </style>
-</body></html>
+
+<style id="booking-group-size-selector-20261214">
+#appointmentBookingForm #a_people{font-weight:750}
+#appointmentBookingForm .booking-form-grid .field:has(#a_people){border-color:#d9e4d7!important;background:linear-gradient(145deg,#f8fbf6,#fff)!important}
+#appointmentBookingForm #a_people:focus{border-color:#a8bf9f!important}
+</style></body></html>
