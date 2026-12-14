@@ -1268,12 +1268,12 @@ body{padding-top:82px!important}
 
 <h3>05 · Health & Comfort Information</h3>
 <div class="booking-form-grid">
-<div class="field"><label for="a_duration" id="durationLabel">How long have these concerns been present?</label><select id="a_duration"><option value="">Choose if relevant</option><option>Recent / a few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option><option>Varies between people</option></select></div>
+<div class="field"><label for="a_duration" id="durationLabel">How long have these concerns been present?</label><select id="a_duration"><option value="">Choose if relevant</option><option>Recent / a few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option></select></div>
 <div class="field"><label for="a_injury" id="injuryLabel">Have you had a recent injury or surgery?</label><select id="a_injury"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Would like to discuss privately</option><option>Would like to discuss privately</option></select></div>
-<div class="field"><label for="a_sensation" id="sensationLabel">Do you experience tingling, numbness or weakness?</label><select id="a_sensation"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>For some members of the group</option><option>Unsure</option></select></div>
-<div class="field"><label for="a_allergy" id="allergyLabel">Do you have any oil, herbal or skin sensitivity?</label><select id="a_allergy"><option value="">Choose an answer</option><option>No known sensitivity</option><option>Yes</option><option>For some members of the group</option><option>Unsure</option></select></div>
+<div class="field"><label for="a_sensation" id="sensationLabel">Do you experience tingling, numbness or weakness?</label><select id="a_sensation"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Unsure</option></select></div>
+<div class="field"><label for="a_allergy" id="allergyLabel">Do you have any oil, herbal or skin sensitivity?</label><select id="a_allergy"><option value="">Choose an answer</option><option>No known sensitivity</option><option>Yes</option><option>Unsure</option></select></div>
 <div class="field"><label for="a_health_condition" id="conditionLabel">Do you have any relevant health conditions?</label><select id="a_health_condition"><option value="">Choose if relevant</option><option>Diabetes</option><option>High blood pressure</option><option>Heart or circulation condition</option><option>Spine / disc-related diagnosis</option><option>Joint or bone condition</option><option>Skin condition</option><option>Pregnancy / postnatal care</option><option>Multiple / other conditions</option><option>Would like to discuss privately</option></select></div>
-<div class="field"><label for="a_medication" id="medicationLabel">Are you currently taking any medication?</label><select id="a_medication"><option value="">Choose if relevant</option><option>No regular medication</option><option>Yes</option><option>For some members of the group</option><option>Would like to discuss privately</option></select></div>
+<div class="field"><label for="a_medication" id="medicationLabel">Are you currently taking any medication?</label><select id="a_medication"><option value="">Choose if relevant</option><option>No regular medication</option><option>Yes</option><option>Would like to discuss privately</option></select></div>
 </div>
 
 <h3>06 · Preferred Home Visit Schedule</h3>
@@ -1334,15 +1334,15 @@ function updateQuestionWording(){
  const isSingle=true;
  const setText=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
  setText("concernPrompt",isSingle
-  ?"Select all concerns or experiences that apply to you."
+  ?"Select the concerns or experiences that apply to you."
   :"Select all concerns or experiences relevant to the people attending. Each individual must submit a separate booking request.");
  
- setText("durationLabel",isSingle?"How long have these concerns been present?":"How long have these concerns been present among the attendees?");
+ setText("durationLabel",isSingle?"How long have these concerns been present?":"How long have these concerns been present?");
  setText("injuryLabel",isSingle?"Have you had a recent injury or surgery?":"Have you had a recent injury or surgery?");
- setText("sensationLabel",isSingle?"Do you experience tingling, numbness or weakness?":"Does anyone attending experience tingling, numbness or weakness?");
- setText("allergyLabel",isSingle?"Do you have any oil, herbal or skin sensitivity?":"Does anyone attending have an oil, herbal or skin sensitivity?");
- setText("conditionLabel",isSingle?"Do you have any relevant health conditions?":"Do any attendees have relevant health conditions?");
- setText("medicationLabel",isSingle?"Are you currently taking any medication?":"Are any attendees currently taking medication?");
+ setText("sensationLabel",isSingle?"Do you experience tingling, numbness or weakness?":"Do you experience tingling, numbness or weakness?");
+ setText("allergyLabel",isSingle?"Do you have any oil, herbal or skin sensitivity?":"Do you have any oil, herbal or skin sensitivity?");
+ setText("conditionLabel",isSingle?"Do you have any relevant health conditions?":"Do you have any relevant health conditions?");
+ setText("medicationLabel",isSingle?"Are you currently taking any medication?":"Are you currently taking any medication?");
  
  const groupOptions=document.querySelectorAll('#a_injury option, #a_sensation option, #a_allergy option, #a_medication option');
  groupOptions.forEach(option=>{if(option.textContent.includes("some members of the group"))option.hidden=isSingle;});
