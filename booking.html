@@ -1361,16 +1361,46 @@ updateQuestionWording();
 function selectedValues(name){return [...new Set(Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value.trim()).filter(Boolean))];}
 const CONSENT_SESSION_KEY="naadiveda_booking_consent_v1";
 function getBookingConsent(){try{return JSON.parse(sessionStorage.getItem(CONSENT_SESSION_KEY)||"null");}catch(e){return null;}}
+const BOOKING_DRAFT_KEY="naadiveda_booking_draft_v1";
+function saveBookingDraft(){
+ const form=document.getElementById("appointmentBookingForm");if(!form)return;
+ const values=[];
+ Array.from(form.elements).forEach((el,index)=>{
+  if(!el||!el.name&&!el.id||el.type==="submit"||el.type==="button")return;
+  values.push({index,id:el.id||"",name:el.name||"",type:el.type||"",value:el.type==="checkbox"||el.type==="radio"?!!el.checked:el.value});
+ });
+ try{sessionStorage.setItem(BOOKING_DRAFT_KEY,JSON.stringify(values));}catch(e){}
+}
+function restoreBookingDraft(){
+ const form=document.getElementById("appointmentBookingForm");if(!form)return;
+ try{
+  const values=JSON.parse(sessionStorage.getItem(BOOKING_DRAFT_KEY)||"[]");
+  values.forEach(item=>{
+   const el=form.elements[item.index];if(!el||el.id!==item.id||el.name!==item.name)return;
+   if(el.type==="checkbox"||el.type==="radio")el.checked=!!item.value;else el.value=item.value;
+  });
+ }catch(e){}
+}
 function refreshBookingConsent(){
  const consent=getBookingConsent(), name=document.getElementById("a_name")?.value.trim()||"";
  const valid=!!(consent&&consent.completed===true&&consent.clientName&&name&&consent.clientName.toLowerCase()===name.toLowerCase());
- const status=document.getElementById("bookingConsentStatus"), checkbox=document.getElementById("a_consent");
- if(status)status.textContent=valid?"✓ Consent checklist completed by "+consent.clientName+" on "+consent.date+".":"Please review and complete the consent checklist using the button below. The name must match the booking name.";
+ const status=document.getElementById("bookingConsentStatus"), checkbox=document.getElementById("a_consent"), link=document.getElementById("openConsentChecklist");
+ if(status){
+  status.textContent=valid?"✓ CONSENT COMPLETED — "+consent.clientName+" · "+consent.date+". You can continue with your booking.":(consent&&consent.completed?"Consent name does not match the booking name. Please correct the booking name or review the checklist again.":"Please review and complete the consent checklist using the button below. The name must match the booking name.");
+  status.style.color=valid?"#176b3b":"";
+  status.style.fontWeight=valid?"800":"";
+ }
+ if(link){link.hidden=valid;link.setAttribute("aria-hidden",valid?"true":"false");link.tabIndex=valid?-1:0;}
  if(checkbox)checkbox.checked=valid;
  return valid;
 }
+restoreBookingDraft();
+const bookingForm=document.getElementById("appointmentBookingForm");
+bookingForm?.addEventListener("input",saveBookingDraft);
+bookingForm?.addEventListener("change",saveBookingDraft);
 document.getElementById("a_name")?.addEventListener("input",refreshBookingConsent);
-window.addEventListener("pageshow",refreshBookingConsent);
+document.getElementById("openConsentChecklist")?.addEventListener("click",saveBookingDraft);
+window.addEventListener("pageshow",()=>{restoreBookingDraft();refreshBookingConsent();});
 refreshBookingConsent();
 function submitAppointment(event){
  event.preventDefault();
