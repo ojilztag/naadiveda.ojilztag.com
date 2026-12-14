@@ -1296,7 +1296,7 @@ body{padding-top:82px!important}
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Each booking is for one individual only; preferred dates and times help us coordinate the visit.</p>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
-<div class="individual-booking-banner"><span class="individual-booking-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="17" r="6.5" fill="currentColor"/><path d="M11.5 37c1.4-7 6-10.5 12.5-10.5S35.1 30 36.5 37" fill="currentColor"/></svg></span><div><strong>Individual Booking Only</strong><span lang="ml">വ്യക്തിഗത ബുക്കിംഗ് മാത്രം</span></div></div>
+<div class="individual-booking-banner"><span class="individual-booking-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="17" r="6.5" fill="currentColor"/><path d="M11.5 37c1.4-7 6-10.5 12.5-10.5S35.1 30 36.5 37" fill="currentColor"/></svg></span><div><strong>Individual Booking Only</strong></div></div>
 <h3>01 · Contact & Visit Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_name">Full Name *</label><input id="a_name" autocomplete="name" required maxlength="100" placeholder="Your full name"></div>
@@ -1306,7 +1306,7 @@ body{padding-top:82px!important}
 </div>
 <h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
-<div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong><span lang="ml">സെഷൻ പ്ലാനുകളും നിരക്കുകളും കാണുക</span></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing / നിരക്കുകൾ കാണുക <span aria-hidden="true">↗</span></a></div>
+<div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
 <input type="hidden" id="a_people" value="1 person">
 <div class="field"><label for="a_category">Service Interest *</label><select id="a_category" required><option value="">Choose your interest</option><option>Traditional Oil Care – THEE THYLAM</option><option>Gentle Oil Massage</option><option>Mudra Therapy</option><option>Acupressure / Pressure-Point Care</option><option>Mudra + Oil Care</option><option>Acupressure + Oil Care</option><option>Stress-Related Relaxation Oil Care</option><option>Personalised Integrated Wellness Session</option><option>Guidance about suitable service</option></select></div>
 
@@ -1314,8 +1314,8 @@ body{padding-top:82px!important}
 
 
 <h3>03 · Body Areas of Interest</h3>
-<p class="booking-form-note">Select the body areas you want to include. / ആവശ്യമായ ശരീരഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക.</p>
-<details class="booking-options"><summary>Choose Body Areas / ശരീരഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക <span>(tap to expand / തുറക്കുക)</span></summary><div class="booking-choice-grid">
+<p class="booking-form-note">Select the body areas you want to include.</p>
+<details class="booking-options"><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Full Body"> Full Body</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"> Head / Scalp</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"> Neck</label>
@@ -1331,8 +1331,8 @@ body{padding-top:82px!important}
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Feet"> Feet</label>
 </div></details>
 <h3>04 · What Would You Like Support With?</h3>
-<p class="booking-form-note" id="concernPrompt">Select the concerns that apply to you. / നിങ്ങൾക്ക് ബാധകമായവ തിരഞ്ഞെടുക്കുക.</p>
-<details class="booking-options"><summary>Choose Requirements / ആവശ്യങ്ങൾ തിരഞ്ഞെടുക്കുക <span>(tap to expand / തുറക്കുക)</span></summary><div class="booking-choice-grid">
+<p class="booking-form-note" id="concernPrompt">Select the concerns or experiences that apply to you.</p>
+<details class="booking-options"><summary>Choose Requirements <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="General relaxation / wellness"> General relaxation / wellness</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Neck discomfort"> Neck discomfort</label>
 <label class="booking-choice"><input type="checkbox" name="a_concerns" value="Shoulder discomfort"> Shoulder discomfort</label>
@@ -1359,20 +1359,20 @@ body{padding-top:82px!important}
 <h3>05 · Health & Comfort Information</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_duration" id="durationLabel">How long have these concerns been present?</label><select id="a_duration"><option value="">Choose if relevant</option><option>Recent / a few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option></select></div>
-<div class="field"><label for="a_injury" id="injuryLabel">Have you had a recent injury or surgery?</label><select id="a_injury"><option value="">Choose an answer</option><option>No / ഇല്ല</option><option>Yes / ഉണ്ട്</option><option>Prefer to discuss privately / സ്വകാര്യമായി സംസാരിക്കാം</option></select></div>
+<div class="field"><label for="a_injury" id="injuryLabel">Have you had a recent injury or surgery?</label><select id="a_injury"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Prefer to discuss privately</option></select></div>
 <div class="field"><label for="a_sensation" id="sensationLabel">Do you experience tingling, numbness or weakness?</label><select id="a_sensation"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Unsure</option></select></div>
-<div class="field"><label for="a_allergy" id="allergyLabel">Do you have any oil, herbal or skin sensitivity?</label><select id="a_allergy"><option value="">Choose an answer</option><option>No known sensitivity / അറിയാവുന്ന അലർജി ഇല്ല</option><option>Yes / ഉണ്ട്</option><option>Unsure / ഉറപ്പില്ല</option></select></div>
+<div class="field"><label for="a_allergy" id="allergyLabel">Do you have any oil, herbal or skin sensitivity?</label><select id="a_allergy"><option value="">Choose an answer</option><option>No known sensitivity</option><option>Yes / ഉണ്ട്</option><option>Unsure</option></select></div>
 <div class="field"><label for="a_health_condition" id="conditionLabel">Do you have any relevant health conditions?</label><select id="a_health_condition"><option value="">Choose if relevant</option><option>Diabetes</option><option>High blood pressure</option><option>Heart or circulation condition</option><option>Spine / disc-related diagnosis</option><option>Joint or bone condition</option><option>Skin condition</option><option>Pregnancy / postnatal care</option><option>Multiple / other conditions</option><option>Would like to discuss privately</option></select></div>
 <div class="field"><label for="a_medication" id="medicationLabel">Are you currently taking any medication?</label><select id="a_medication"><option value="">Choose if relevant</option><option>No regular medication</option><option>Yes</option><option>Would like to discuss privately</option></select></div>
 </div>
 
 <div class="booking-visit-coordination" role="note">
-<strong>Home Visit Date &amp; Time / ഹോം വിസിറ്റ് തീയതിയും സമയവും</strong>
+<strong>Home Visit Date &amp; Time</strong>
 <p>Please share your preferred date and convenient time with our team on WhatsApp. NAADIVEDA will discuss availability with you and confirm the visit directly. No fixed schedule is imposed.</p>
-<p lang="ml">നിങ്ങൾക്ക് അനുയോജ്യമായ തീയതിയും സമയവും WhatsApp വഴി ഞങ്ങളെ അറിയിക്കുക. ലഭ്യത പരിശോധിച്ച് NAADIVEDA നിങ്ങളുമായി സംസാരിച്ച ശേഷം ഹോം വിസിറ്റ് നേരിട്ട് സ്ഥിരീകരിക്കുന്നതാണ്. മുൻകൂട്ടി നിശ്ചയിച്ച സമയക്രമമില്ല.</p>
+
 </div>
 
-<div class="booking-form-consent" id="consent-step"><strong>Client Consent Checklist *</strong><p class="booking-form-note" id="bookingConsentStatus">Booking അയയ്ക്കുന്നതിന് മുമ്പ് Consent Checklist വായിച്ച് എല്ലാ ആവശ്യമായ സമ്മതങ്ങളും രേഖപ്പെടുത്തുക. / Please complete the required consent checklist before sending your booking request.</p><a class="btn btn-outline" id="openConsentChecklist" href="session-consent.html?return=booking">Review Consent Checklist / സമ്മതവിവരങ്ങൾ പരിശോധിക്കുക</a><input id="a_consent" type="checkbox" hidden aria-hidden="true" tabindex="-1"><p class="booking-form-note">മുകളിലെ ലിങ്കിലൂടെ Consent Checklist പൂർത്തിയാക്കണം. Session ആരംഭിക്കുന്നതിന് മുമ്പ് നേരിട്ടും സമ്മതവും സൗകര്യവും വീണ്ടും ഉറപ്പാക്കും. / Complete the checklist above; consent and comfort will be reconfirmed in person before the session.</p></div><div class="booking-form-consent"><label><input id="a_data_consent" type="checkbox" required> I agree to share the details entered in this form with NAADIVEDA through WhatsApp for appointment coordination. I understand that the appointment date, visit schedule and applicable charges will be confirmed with me. *</label></div>
+<div class="booking-form-consent" id="consent-step"><strong>Client Consent Checklist *</strong><p class="booking-form-note" id="bookingConsentStatus">Please complete the required consent checklist before sending your booking request.</p><a class="btn btn-outline" id="openConsentChecklist" href="session-consent.html?return=booking">Review Consent Checklist</a><input id="a_consent" type="checkbox" hidden aria-hidden="true" tabindex="-1"><p class="booking-form-note">Complete the checklist above. Consent and comfort will be reconfirmed in person before the session.</p></div><div class="booking-form-consent"><label><input id="a_data_consent" type="checkbox" required> I agree to share the details entered in this form with NAADIVEDA through WhatsApp for appointment coordination. I understand that the appointment date, visit schedule and applicable charges will be confirmed with me. *</label></div>
 <button class="btn btn-green booking-submit" type="submit">Send Online Home Service Request via WhatsApp</button>
 <p class="booking-form-note">Travel charges are estimated according to the visit location and distance, and shared with you before confirming the appointment. Session details and applicable service charges are also discussed in advance.</p>
 <p id="appointmentFormStatus" class="booking-form-status" role="status" aria-live="polite"></p>
@@ -1437,22 +1437,7 @@ function updateQuestionWording(){
 }
 peopleSelect?.addEventListener("change",updateQuestionWording);
 updateQuestionWording();
-(function addBookingMalayalamLabels(){
- const translations={
-  "a_name":"പൂർണ്ണ പേര്","a_location":"ഹോം സർവീസ് വിലാസം / സ്ഥലം","a_pin":"പിൻ കോഡ്",
-  "a_category":"ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക","a_session_plan":"സെഷൻ പ്ലാൻ തിരഞ്ഞെടുക്കുക","a_duration":"ഈ ബുദ്ധിമുട്ട് എത്ര നാളായി ഉണ്ട്?","a_injury":"സമീപകാലത്ത് പരിക്ക് അല്ലെങ്കിൽ ശസ്ത്രക്രിയ ഉണ്ടായിട്ടുണ്ടോ?","a_sensation":"മരവിപ്പ്, തരിപ്പ് അല്ലെങ്കിൽ ബലക്കുറവ് അനുഭവപ്പെടുന്നുണ്ടോ?","a_allergy":"എണ്ണയോടോ ഔഷധസസ്യങ്ങളോടോ ചർമ്മത്തിനോ അലർജി / സെൻസിറ്റിവിറ്റി ഉണ്ടോ?","a_health_condition":"പ്രസക്തമായ ആരോഗ്യപ്രശ്നങ്ങളുണ്ടോ?","a_medication":"നിലവിൽ മരുന്നുകൾ കഴിക്കുന്നുണ്ടോ?"
- };
- Object.entries(translations).forEach(([id,ml])=>{
-  const el=document.querySelector('label[for="'+id+'"]');
-  if(!el||el.querySelector("small"))return;
-  const small=document.createElement("small");small.lang="ml";small.textContent=ml;el.appendChild(small);
- });
- const headings=[["01 · Contact & Visit Details","01 · Contact & Visit Details","ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും സന്ദർശന വിവരങ്ങളും"],["02 · Individual Booking & Service Interest","02 · Individual Booking & Service Interest","വ്യക്തിഗത ബുക്കിംഗും സേവന തിരഞ്ഞെടുപ്പും"],["03 · Body Areas of Interest","03 · Body Areas of Interest","ശ്രദ്ധിക്കേണ്ട ശരീരഭാഗങ്ങൾ"],["04 · What Would You Like Support With?","04 · What Would You Like Support With?","എന്ത് ആവശ്യത്തിനാണ് സേവനം വേണ്ടത്?"],["05 · Health & Comfort Information","05 · Health & Comfort Information","ആരോഗ്യവും സൗകര്യവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ"],["06 · Preferred Home Visit Schedule","06 · Preferred Home Visit Schedule","ഹോം വിസിറ്റിന് അനുയോജ്യമായ സമയം"]];
- document.querySelectorAll("#appointmentBookingForm h3").forEach(h=>{
-  const row=headings.find(x=>h.textContent.trim()===x[0]);
-  if(row&&!h.querySelector("small")){const sm=document.createElement("small");sm.lang="ml";sm.textContent=row[2];h.appendChild(sm);}
- });
-})();
+
 function selectedValues(name){return [...new Set(Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value.trim()).filter(Boolean))];}
 const CONSENT_SESSION_KEY="naadiveda_booking_consent_v1";
 function getBookingConsent(){try{return JSON.parse(sessionStorage.getItem(CONSENT_SESSION_KEY)||"null");}catch(e){return null;}}
