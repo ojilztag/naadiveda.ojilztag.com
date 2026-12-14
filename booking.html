@@ -1283,6 +1283,14 @@ body{padding-top:82px!important}
 </style><style id="naadiveda-session-plan-price-style">
 #appointmentBookingForm .session-price-note{display:block;margin-top:10px;color:#617066;font-size:12px;line-height:1.65}
 #appointmentBookingForm #a_session_plan{font-weight:650}
+</style><style id="booking-pricing-link-card">
+#appointmentBookingForm .booking-pricing-link{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 8px;padding:17px 18px;border:1px solid #d9e4d7;border-radius:17px;background:linear-gradient(135deg,#f7faf3,#edf4e9)}
+#appointmentBookingForm .booking-pricing-link>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+#appointmentBookingForm .booking-pricing-link strong{color:#17472f;font-size:16px;font-weight:900;line-height:1.4}
+#appointmentBookingForm .booking-pricing-link span[lang=ml]{color:#526b58;font-size:13px;line-height:1.5}
+#appointmentBookingForm .booking-pricing-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;min-height:46px;padding:11px 15px;border:1px solid #c8a45f;border-radius:12px;background:linear-gradient(135deg,#12472f,#1b6240);color:#fff!important;font-size:13px;font-weight:850;text-decoration:none!important;box-shadow:0 5px 14px rgba(18,71,47,.13)}
+#appointmentBookingForm .booking-pricing-button:focus-visible{outline:3px solid rgba(200,164,95,.4);outline-offset:3px}
+@media(max-width:560px){#appointmentBookingForm .booking-pricing-link{align-items:stretch;flex-direction:column;gap:12px;padding:15px}#appointmentBookingForm .booking-pricing-button{width:100%;min-height:49px}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
@@ -1298,9 +1306,10 @@ body{padding-top:82px!important}
 </div>
 <h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
+<div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong><span lang="ml">സെഷൻ പ്ലാനുകളും നിരക്കുകളും കാണുക</span></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing / നിരക്കുകൾ കാണുക <span aria-hidden="true">↗</span></a></div>
 <input type="hidden" id="a_people" value="1 person">
 <div class="field"><label for="a_category">Service Interest *</label><select id="a_category" required><option value="">Choose your interest</option><option>Traditional Oil Care – THEE THYLAM</option><option>Gentle Oil Massage</option><option>Mudra Therapy</option><option>Acupressure / Pressure-Point Care</option><option>Mudra + Oil Care</option><option>Acupressure + Oil Care</option><option>Stress-Related Relaxation Oil Care</option><option>Personalised Integrated Wellness Session</option><option>Guidance about suitable service</option></select></div>
-<div class="field"><label for="a_session_plan">Session Plan / Package *</label><select id="a_session_plan" required><option value="">Choose a session plan / പ്ലാൻ തിരഞ്ഞെടുക്കുക</option><option value="One individual session — price as per selected service">One individual session — price as per selected service</option><option value="5-session Focused Care Package — ₹2,250 (₹450 per session)">5-session Focused Care Package — ₹2,250 (₹450 per session)</option><option value="5-session Full-Body Oil Care Package — ₹5,999 (₹1,199.80 per session)">5-session Full-Body Oil Care Package — ₹5,999 (₹1,199.80 per session)</option><option value="Need guidance before choosing">Need guidance before choosing / നിർദേശം ആവശ്യമാണ്</option></select><small class="session-price-note">Package prices are for five separate appointments. Individual session price depends on the selected service. / പാക്കേജ് നിരക്ക് അഞ്ച് വ്യത്യസ്ത സന്ദർശനങ്ങൾക്കാണ്. വ്യക്തിഗത സെഷന്റെ നിരക്ക് തിരഞ്ഞെടുത്ത സേവനത്തിനനുസരിച്ചായിരിക്കും.</small></div>
+
 </div>
 
 
@@ -1511,7 +1520,6 @@ function submitAppointment(event){
 
 *Booking Type:* Individual – one person only
 *Service Interest:* ${val("a_category")}
-*Session Plan:* ${val("a_session_plan")}
 *Body Areas:* ${areas.join(", ")}
 *Requirements / Concerns:* ${concerns.join(", ")}
 
