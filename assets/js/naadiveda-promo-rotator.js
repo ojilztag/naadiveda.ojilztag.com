@@ -1,4 +1,4 @@
-/* NAADIVEDA image-led campaign rotator — shuffled product and booking banners */
+/* NAADIVEDA — one clearly labelled image advertisement rotating through page positions */
 (function () {
   "use strict";
   var imagePool = [
@@ -9,78 +9,64 @@
     "/assets/thee-thylam-relaxation.png",
     "/assets/thee-thylam-muscle-care.png"
   ];
-  function shuffled(items) {
-    var list = items.slice();
-    for (var i = list.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = list[i]; list[i] = list[j]; list[j] = t;
-    }
+  var content = [
+    {kind:"booking",title:"Plan Your Wellness Session",detail:"Explore session details and appointment availability.",cta:"Book / Enquire",href:"/booking.html",kicker:"NAADIVEDA · PERSONAL WELLNESS"},
+    {kind:"product",title:"THEE THYLAM · 100 mL",detail:"₹299 · Separate parcel / courier delivery ₹70",cta:"View Product",href:"/product.html",kicker:"NAADIVEDA · FEATURED OIL"},
+    {kind:"booking",title:"Discover NAADIVEDA",detail:"Traditional oil-care perspective and personalised session information.",cta:"Explore",href:"/wellness-services.html",kicker:"NAADIVEDA · WELLNESS"},
+    {kind:"product",title:"Traditional Herbal Oil Care",detail:"Explore THEE THYLAM product information and usage details.",cta:"Know More",href:"/product.html",kicker:"THEE THYLAM · PRODUCT"}
+  ];
+  function shuffle(items) {
+    var list=items.slice();
+    for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=list[i];list[i]=list[j];list[j]=t;}
     return list;
   }
-  function makeBanner(kind, image) {
-    var booking = kind === "booking";
-    var a = document.createElement("a");
-    a.className = "nd-campaign-banner nd-campaign-" + kind;
-    a.href = booking ? "/booking.html" : "/product.html";
-    a.setAttribute("aria-label", booking
-      ? "Explore NAADIVEDA wellness sessions and book an appointment."
-      : "THEE THYLAM 100 millilitre traditional external-use oil, 299 rupees plus 70 rupees delivery. View product.");
-    var img = document.createElement("img");
-    img.className = "nd-campaign-image";
-    img.src = image;
-    img.alt = booking ? "NAADIVEDA traditional oil-care wellness session" : "THEE THYLAM traditional herbal oil";
-    img.loading = "lazy";
-    img.decoding = "async";
-    a.appendChild(img);
-    var copy = document.createElement("span");
-    copy.className = "nd-campaign-copy";
-    copy.innerHTML = booking
-      ? '<small class="nd-campaign-kicker">NAADIVEDA · PERSONAL WELLNESS</small><strong>Plan Your Wellness Session</strong><span>Explore session details and appointment availability.</span>'
-      : '<small class="nd-campaign-kicker">NAADIVEDA · FEATURED OIL</small><strong>THEE THYLAM · 100 mL</strong><span>₹299 · Separate parcel / courier delivery ₹70</span>';
+  function makeBanner(item,image){
+    var a=document.createElement("a");
+    a.className="nd-campaign-banner nd-campaign-"+item.kind;
+    a.href=item.href;
+    a.setAttribute("aria-label","Advertisement: "+item.title+". "+item.detail);
+    var img=document.createElement("img");
+    img.className="nd-campaign-image";img.src=image;img.alt=item.title;
+    img.loading="lazy";img.decoding="async";a.appendChild(img);
+    var copy=document.createElement("span");copy.className="nd-campaign-copy";
+    var kicker=document.createElement("small");kicker.className="nd-campaign-kicker";kicker.textContent=item.kicker;copy.appendChild(kicker);
+    var title=document.createElement("strong");title.textContent=item.title;copy.appendChild(title);
+    var detail=document.createElement("span");detail.textContent=item.detail;copy.appendChild(detail);
     a.appendChild(copy);
-    var action = document.createElement("span");
-    action.className = "nd-campaign-action";
-    action.textContent = booking ? "Book / Enquire" : "View Product";
-    a.appendChild(action);
+    var action=document.createElement("span");action.className="nd-campaign-action";action.textContent=item.cta;a.appendChild(action);
     return a;
   }
-  function init() {
-    var site = document.querySelector(".site") || document.body;
-    if (site.querySelector(".nd-campaign-banner")) return;
-    var images = shuffled(imagePool);
-    var isHome = !!site.querySelector(".nadi-hero") && !!site.querySelector(".home-feature-grid");
-    if (isHome) {
-      var intro = site.querySelector(".home-intro-card");
-      var grid = site.querySelector(".home-feature-grid");
-      if (intro) intro.insertAdjacentElement("afterend", makeBanner("booking", images[0]));
-      if (grid) grid.insertAdjacentElement("afterend", makeBanner("product", images[1]));
-      return;
+  function init(){
+    var site=document.querySelector(".site")||document.body;
+    if(site.querySelector(".nd-ad-rotator"))return;
+    var anchors=[];
+    var hero=site.querySelector(".nadi-hero, .page-masthead, .hero");
+    var sections=Array.prototype.slice.call(site.querySelectorAll("main section, .site main .section, .section"))
+      .filter(function(s){return !s.closest("footer")&&!s.classList.contains("nadi-hero")&&s.offsetHeight>70;});
+    function addSlot(after){
+      var slot=document.createElement("div");slot.className="nd-ad-slot";
+      if(after&&after.parentNode)after.insertAdjacentElement("afterend",slot);
+      else {var footer=site.querySelector("footer");(footer&&footer.parentNode?footer.parentNode:site).insertBefore(slot,footer||null);}
+      anchors.push(slot);
     }
-    var page = location.pathname.toLowerCase();
-    var sections = Array.prototype.slice.call(site.querySelectorAll("main section, .site main .section, .page-content section, .content-section"))
-      .filter(function (section) {
-        return !section.closest("footer") && !section.classList.contains("nadi-hero") && section.offsetHeight > 80;
-      });
-    if (page.indexOf("booking.html") !== -1) {
-      var first = sections[0];
-      var second = sections[Math.max(0, Math.floor(sections.length / 2))];
-      if (first) first.insertAdjacentElement("afterend", makeBanner("product", images[0]));
-      if (second && second !== first) second.insertAdjacentElement("afterend", makeBanner("booking", images[1]));
-      return;
+    if(hero)addSlot(hero);
+    if(sections.length){addSlot(sections[Math.min(sections.length-1,Math.floor(sections.length/2))]);}
+    var footer=site.querySelector("footer");
+    if(footer&&footer.parentNode)addSlot(footer.previousElementSibling||sections[sections.length-1]||hero);
+    if(!anchors.length)addSlot(null);
+    anchors=anchors.filter(function(slot,i){return anchors.indexOf(slot)===i;});
+    if(!anchors.length)return;
+    var rotator=document.createElement("div");rotator.className="nd-ad-rotator";
+    var images=shuffle(imagePool),items=shuffle(content),position=0,creative=0;
+    function show(){
+      var slot=anchors[position%anchors.length];
+      anchors.forEach(function(s){if(s.firstChild)s.removeChild(s.firstChild);});
+      slot.appendChild(makeBanner(items[creative%items.length],images[creative%images.length]));
+      position=(position+1)%anchors.length;creative++;
     }
-    if (sections.length >= 2) {
-      var one = Math.min(sections.length - 1, Math.floor(sections.length / 3));
-      var two = Math.min(sections.length - 1, Math.floor((sections.length * 2) / 3));
-      sections[one].insertAdjacentElement("afterend", makeBanner("booking", images[0]));
-      sections[two].insertAdjacentElement("afterend", makeBanner("product", images[1]));
-    } else {
-      var footer = site.querySelector("footer");
-      var main = site.querySelector("main");
-      var parent = footer && footer.parentNode ? footer.parentNode : (main || site);
-      parent.insertBefore(makeBanner("booking", images[0]), footer || null);
-      parent.insertBefore(makeBanner("product", images[1]), footer || null);
-    }
+    show();
+    if(anchors.length>1){window.setInterval(show,12000);}
+    else {window.setInterval(function(){var slot=anchors[0];if(slot.firstChild)slot.replaceChild(makeBanner(items[creative%items.length],images[creative%images.length]),slot.firstChild);creative++;},12000);}
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
