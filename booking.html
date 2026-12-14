@@ -1676,4 +1676,73 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 #appointmentBookingForm #a_people{font-weight:750}
 #appointmentBookingForm .booking-form-grid .field:has(#a_people){border-color:#d9e4d7!important;background:linear-gradient(145deg,#f8fbf6,#fff)!important}
 #appointmentBookingForm #a_people:focus{border-color:#a8bf9f!important}
-</style></body></html>
+</style>
+<script id="booking-bilingual-copy-20261214">
+(function(){
+ const labelTranslations={
+  a_name:"പൂർണ്ണ പേര്",a_location:"ഹോം സർവീസ് വിലാസം / സ്ഥലം",a_pin:"പിൻ കോഡ്",
+  a_people:"എത്ര പേർക്ക് സേവനം ആവശ്യമാണ്?",a_category:"ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക",
+  a_duration:"ഈ ബുദ്ധിമുട്ട് എത്ര നാളായി ഉണ്ട്?",a_injury:"സമീപകാലത്ത് പരിക്ക് അല്ലെങ്കിൽ ശസ്ത്രക്രിയ ഉണ്ടായിട്ടുണ്ടോ?",
+  a_sensation:"തരിപ്പ്, മരവിപ്പ് അല്ലെങ്കിൽ ബലക്കുറവ് അനുഭവപ്പെടുന്നുണ്ടോ?",
+  a_allergy:"എണ്ണയോടോ ഔഷധസസ്യങ്ങളോടോ ചർമ്മത്തിനോ അലർജി / സെൻസിറ്റിവിറ്റി ഉണ്ടോ?",
+  a_health_condition:"പ്രസക്തമായ ആരോഗ്യപ്രശ്നങ്ങളുണ്ടോ?",a_medication:"നിലവിൽ മരുന്നുകൾ കഴിക്കുന്നുണ്ടോ?"
+ };
+ Object.entries(labelTranslations).forEach(([id,ml])=>{
+  const label=document.querySelector('label[for="'+id+'"]');
+  if(!label||label.querySelector(".booking-ml"))return;
+  const small=document.createElement("small");small.className="booking-ml";small.lang="ml";small.textContent=ml;label.appendChild(small);
+ });
+ const headingTranslations=[
+  "ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും സന്ദർശന വിവരങ്ങളും",
+  "വ്യക്തിഗത / ഗ്രൂപ്പ് ബുക്കിംഗും സേവന തിരഞ്ഞെടുപ്പും",
+  "ശ്രദ്ധിക്കേണ്ട ശരീരഭാഗങ്ങൾ",
+  "എന്ത് ആവശ്യത്തിനാണ് സേവനം വേണ്ടത്?",
+  "ആരോഗ്യവും സൗകര്യവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ"
+ ];
+ document.querySelectorAll("#appointmentBookingForm>h3").forEach((h,i)=>{
+  if(h.querySelector(".booking-ml"))return;
+  const small=document.createElement("small");small.className="booking-ml";small.lang="ml";small.textContent=headingTranslations[i]||"";h.appendChild(small);
+ });
+ const summaries=[
+  ["Choose Body Areas","ശരീരഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക"],
+  ["Choose Requirements","ആവശ്യങ്ങൾ തിരഞ്ഞെടുക്കുക"]
+ ];
+ document.querySelectorAll("#appointmentBookingForm .booking-options summary").forEach((el,i)=>{
+  if(el.querySelector(".booking-ml"))return;
+  const small=document.createElement("small");small.className="booking-ml";small.lang="ml";small.textContent=summaries[i]?.[1]||"";el.appendChild(small);
+ });
+ const textTranslations={
+  "Select the body areas you want to include.":"ആവശ്യമായ ശരീരഭാഗങ്ങൾ തിരഞ്ഞെടുക്കുക.",
+  "Select the concerns or experiences that apply to you.":"നിങ്ങൾക്ക് ബാധകമായ ബുദ്ധിമുട്ടുകളോ അനുഭവങ്ങളോ തിരഞ്ഞെടുക്കുക.",
+  "Please complete the required consent checklist before sending your booking request.":"ബുക്കിംഗ് അപേക്ഷ അയയ്ക്കുന്നതിന് മുമ്പ് ആവശ്യമായ Consent Checklist പൂർത്തിയാക്കുക.",
+  "Complete the checklist above. Consent and comfort will be reconfirmed in person before the session.":"മുകളിലുള്ള Checklist പൂർത്തിയാക്കുക. സെഷൻ ആരംഭിക്കുന്നതിന് മുമ്പ് നേരിട്ടും സമ്മതവും സൗകര്യവും വീണ്ടും ഉറപ്പാക്കും."
+ };
+ document.querySelectorAll("#appointmentBookingForm p").forEach(p=>{
+  const ml=textTranslations[p.textContent.trim()];
+  if(!ml||p.querySelector(".booking-ml"))return;
+  const small=document.createElement("small");small.className="booking-ml booking-ml-block";small.lang="ml";small.textContent=ml;p.appendChild(small);
+ });
+ const banner=document.querySelector("#appointmentBookingForm .individual-booking-banner strong");
+ if(banner&&!banner.nextElementSibling){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="വ്യക്തിഗതവും ഗ്രൂപ്പുമായുള്ള ബുക്കിംഗ്";banner.parentElement.appendChild(sm);}
+ const pricing=document.querySelector("#appointmentBookingForm .booking-pricing-link strong");
+ if(pricing){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="സെഷൻ നിരക്കുകൾ കാണുക";pricing.parentElement.appendChild(sm);}
+ const home=document.querySelector("#appointmentBookingForm .booking-visit-coordination strong");
+ if(home){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="ഹോം വിസിറ്റിന് അനുയോജ്യമായ തീയതിയും സമയവും";home.appendChild(sm);}
+ const consent=document.querySelector("#appointmentBookingForm #consent-step>strong");
+ if(consent){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="ഉപഭോക്താവിന്റെ സമ്മത ചെക്ക്‌ലിസ്റ്റ്";consent.appendChild(sm);}
+ const select=document.getElementById("a_people");
+ if(select){const ml=["1 Person · 1 വ്യക്തി","2 Persons · 2 പേർ","3 Persons · 3 പേർ","4 Persons · 4 പേർ","5 Persons · 5 പേർ","5+ Persons · 5-ൽ കൂടുതൽ പേർ"];[...select.options].forEach((o,i)=>{if(ml[i])o.textContent=ml[i];});}
+ const category=document.getElementById("a_category");
+ if(category){const translations=["സേവനം തിരഞ്ഞെടുക്കുക","പരമ്പരാഗത എണ്ണ പരിചരണം – THEE THYLAM","മൃദുവായ എണ്ണ മസാജ്","മുദ്ര തെറാപ്പി","അക്യുപ്രഷർ / പ്രഷർ പോയിന്റ് പരിചരണം","മുദ്ര + എണ്ണ പരിചരണം","അക്യുപ്രഷർ + എണ്ണ പരിചരണം","സ്ട്രെസ് റിലാക്സേഷൻ ഓയിൽ കെയർ","വ്യക്തിഗത വെൽനെസ് സെഷൻ","അനുയോജ്യമായ സേവനത്തെക്കുറിച്ച് അറിയുക"];[...category.options].forEach((o,i)=>{if(translations[i])o.textContent=o.textContent+" · "+translations[i];});}
+})();
+</script>
+<style id="booking-bilingual-copy-style">
+#appointmentBookingForm .booking-ml{display:block!important;margin-top:4px!important;color:#687b6c!important;font-size:12px!important;font-weight:650!important;line-height:1.55!important;letter-spacing:0!important}
+#appointmentBookingForm h3 .booking-ml{font-size:12px!important;color:#687b6c!important}
+#appointmentBookingForm .booking-options summary .booking-ml{margin-top:5px!important;font-size:12px!important}
+#appointmentBookingForm .booking-form-note .booking-ml{margin-top:5px!important}
+#appointmentBookingForm .booking-visit-coordination strong .booking-ml{color:#687b6c!important}
+#appointmentBookingForm .booking-form-consent>strong .booking-ml{color:#687b6c!important}
+@media(max-width:620px){#appointmentBookingForm .booking-ml{font-size:11px!important;line-height:1.5!important}}
+</style>
+</body></html>
