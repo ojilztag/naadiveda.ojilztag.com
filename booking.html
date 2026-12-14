@@ -1609,4 +1609,81 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 }
 @media(prefers-reduced-motion:reduce){#appointmentBookingForm *{transition:none!important}}
 </style>
+
+<style id="booking-mobile-heading-accordion-fix-20261214">
+/* Fix bilingual section headings and accordion summaries on narrow screens */
+#appointmentBookingForm>h3{
+ display:block!important;
+ position:relative!important;
+ min-height:38px;
+ padding:0 0 13px 46px!important;
+ line-height:1.42!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+#appointmentBookingForm>h3:before{
+ position:absolute!important;
+ left:0!important;
+ top:0!important;
+}
+#appointmentBookingForm>h3 small{
+ display:block!important;
+ width:100%!important;
+ margin:5px 0 0!important;
+ color:#647568!important;
+ font-size:clamp(12px,3.2vw,14px)!important;
+ font-weight:700!important;
+ line-height:1.55!important;
+ overflow-wrap:anywhere!important;
+}
+#appointmentBookingForm .booking-options summary{
+ position:relative!important;
+ display:block!important;
+ min-height:0!important;
+ padding:16px 54px 16px 17px!important;
+ font-size:clamp(14px,3.8vw,16px)!important;
+ font-weight:850!important;
+ line-height:1.55!important;
+ overflow-wrap:anywhere!important;
+}
+#appointmentBookingForm .booking-options summary span{
+ display:block!important;
+ width:auto!important;
+ margin:6px 0 0!important;
+ color:#7a887d!important;
+ font-size:12px!important;
+ font-weight:600!important;
+ line-height:1.45!important;
+ text-align:left!important;
+}
+#appointmentBookingForm .booking-options summary:after{
+ position:absolute!important;
+ right:15px!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ width:30px!important;
+ height:30px!important;
+ border-radius:50%!important;
+ font-size:17px!important;
+}
+#appointmentBookingForm .booking-options[open] summary:after{content:"−"!important}
+#appointmentBookingForm .booking-choice-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+@media(max-width:620px){
+ #appointmentBookingForm>h3{
+  padding-left:42px!important;
+  margin:25px 0 13px!important;
+  font-size:17px!important;
+  line-height:1.45!important;
+ }
+ #appointmentBookingForm>h3:before{
+  width:31px!important;height:31px!important;flex-basis:31px!important;
+ }
+ #appointmentBookingForm>h3 small{font-size:12px!important;margin-top:4px!important}
+ #appointmentBookingForm .booking-options summary{padding:15px 51px 15px 15px!important;font-size:15px!important}
+ #appointmentBookingForm .booking-options summary span{font-size:11px!important}
+ #appointmentBookingForm .booking-choice-grid{grid-template-columns:1fr!important}
+}
+</style>
 </body></html>
