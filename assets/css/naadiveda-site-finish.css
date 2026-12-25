@@ -880,3 +880,16 @@ footer.site-footer .nd-footer-legal .nd-copyright-year{
   footer.site-footer .nd-footer-product-meta{font-size:10px!important}
   footer.site-footer .nd-footer-legal{margin-top:7px!important;padding-top:7px!important;font-size:11px!important}
 }
+
+
+/* Definitive footer link stack: one full-width link per line on every viewport */
+.site footer.site-footer .nd-footer-links{display:flex!important;flex-direction:column!important;grid-template-columns:1fr!important;align-items:stretch!important;gap:18px!important}
+.site footer.site-footer .nd-footer-links>div{display:block!important;width:100%!important}
+.site footer.site-footer .nd-footer-links>div>div{display:block!important;width:100%!important}
+.site footer.site-footer .nd-footer-list{display:block!important;list-style:none!important;padding:0!important;margin:0!important;width:100%!important}
+.site footer.site-footer .nd-footer-list li{display:block!important;width:100%!important;clear:both!important;margin:0!important;padding:0!important}
+.site footer.site-footer .nd-footer-list li a{display:block!important;width:100%!important;box-sizing:border-box!important;padding:5px 0!important;margin:0!important;line-height:1.4!important;white-space:normal!important}
+.site footer.site-footer .nd-footer-legal,.site footer.site-footer .nd-footer-legal .nd-copyright{text-align:center!important}
+.site footer.site-footer .nd-footer-product{margin:12px auto 10px!important;padding:10px 8px!important}
+.site footer.site-footer .nd-footer-legal{margin:8px 0 0!important;padding:8px 0 0!important}
+@media(max-width:760px){.site footer.site-footer .nd-footer-links{gap:12px!important}.site footer.site-footer .nd-footer-list li a{padding:4px 0!important;font-size:14px!important}}
