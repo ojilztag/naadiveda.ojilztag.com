@@ -36,34 +36,56 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init();initFooter();},{once:true});else{init();initFooter();}
 
   function initFooter(){
-    document.querySelectorAll('footer.site-footer').forEach(function(footer){
-      if(footer.dataset.ndUnified==='true')return;
-      footer.dataset.ndUnified='true';
-      const oldLinks=Array.from(footer.querySelectorAll('a[href]'));
-      const links=[];
-      const seen=new Set();
-      oldLinks.forEach(function(a){
-        const href=a.getAttribute('href');
-        const label=(a.textContent||'').replace(/\\s+/g,' ').trim();
-        if(!href||!label||seen.has(href))return;
-        seen.add(href);links.push({href:href,label:label});
-      });
-      const explore=links.filter(x=>!/(consent|comfort|boundar|declaration|health-information|safety|privacy)/i.test(x.href));
-      const care=links.filter(x=>/(consent|comfort|boundar|declaration|health-information|safety|privacy)/i.test(x.href));
-      function linkList(items){return items.map(function(x){return '<a href="'+x.href.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+x.label+'</a>';}).join('');}
+    const explore=[
+      ['index.html','Home'],['about.html','About NAADIVEDA'],
+      ['wellness-services.html','Wellness Services'],['treatments.html','Treatments & Oil Care'],
+      ['mudra-acupressure.html','Mudra Therapy & Acupressure'],
+      ['pressure-points.html','Pressure Points Awareness'],
+      ['pain-information.html','Nadi & Nerve Information'],
+      ['stress-anxiety.html','Stress & Anxiety Awareness'],
+      ['product.html','THEE THYLAM'],['order.html','Order THEE THYLAM'],
+      ['booking.html','Appointments & Booking'],['contact.html','Contact']
+    ];
+    const client=[
+      ['consent.html','Consent & Client Policy'],
+      ['client-comfort.html','Client Comfort'],
+      ['body-contact-boundaries.html','Body Contact Boundaries'],
+      ['client-declaration.html','Client Declaration'],
+      ['session-consent.html','Session Consent'],
+      ['health-information.html','Health Information'],
+      ['safety.html','Safety & When to Postpone'],
+      ['privacy.html','Privacy & Confidentiality']
+    ];
+    function list(items){
+      return items.map(function(item){
+        return '<a href="'+item[0]+'">'+item[1]+'</a>';
+      }).join('');
+    }
+    document.querySelectorAll('footer').forEach(function(footer){
+      footer.classList.add('site-footer');
+      footer.setAttribute('role','contentinfo');
       footer.innerHTML=
-        '<div class="nd-footer-brand"><div class="nd-footer-brand-name">NAADIVEDA</div>'+
-        '<div class="nd-footer-kicker">Traditional Wellness Centre</div>'+
-        '<div class="nd-footer-tagline">Traditional Wellness · Mudra Therapy · Traditional Oil Care</div></div>'+
+        '<div class="nd-footer-brand">'+
+          '<div class="nd-footer-brand-name">NAADIVEDA</div>'+
+          '<div class="nd-footer-kicker">Traditional Wellness Centre</div>'+
+          '<div class="nd-footer-tagline">Traditional Wellness · Mudra Therapy · Nadi Awareness · Traditional Oil Care</div>'+
+        '</div>'+
         '<div class="nd-footer-links">'+
-        '<div><strong>Explore</strong><div>'+linkList(explore)+'</div></div>'+
-        '<div><strong>Client Care &amp; Information</strong><div>'+linkList(care)+'</div></div></div>'+
-        '<div class="nd-footer-product"><strong>THEE THYLAM</strong>'+
-        '<div class="nd-footer-product-meta">TRADITIONAL HERBAL MASSAGE OIL</div>'+
-        '<div class="nd-footer-product-meta">100 mL <span aria-hidden="true">·</span> FOR EXTERNAL USE ONLY</div></div>'+
-        '<div class="nd-footer-legal"><div class="nd-copyright">© <span class="nd-copyright-year"></span> NAADIVEDA - THEETHYLAM OTTAMOOLI OIL CARE BY OJILZTAG.COM</div></div>';
+          '<div><strong>Explore</strong><div>'+list(explore)+'</div></div>'+
+          '<div><strong>Client Care &amp; Information</strong><div>'+list(client)+'</div></div>'+
+        '</div>'+
+        '<div class="nd-footer-product">'+
+          '<strong>THEE THYLAM</strong>'+
+          '<div class="nd-footer-product-meta">TRADITIONAL HERBAL MASSAGE OIL</div>'+
+          '<div class="nd-footer-product-meta">100 mL · FOR EXTERNAL USE ONLY</div>'+
+        '</div>'+
+        '<div class="nd-footer-legal">'+
+          '<div class="nd-copyright">© <span class="nd-copyright-year"></span> NAADIVEDA - THEETHYLAM OTTAMOOLI OIL CARE BY OJILZTAG.COM</div>'+
+        '</div>';
     });
-    document.querySelectorAll('.nd-copyright-year').forEach(function(el){el.textContent=String(new Date().getFullYear());});
+    document.querySelectorAll('.nd-copyright-year').forEach(function(el){
+      el.textContent=String(new Date().getFullYear());
+    });
   }
 
 })();
