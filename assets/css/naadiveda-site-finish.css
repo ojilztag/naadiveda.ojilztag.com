@@ -1016,3 +1016,60 @@ footer.site-footer:before{
   .site footer.site-footer .nd-footer-kicker{margin-top:7px!important}
   .site footer.site-footer .nd-footer-tagline{margin-top:6px!important}
 }
+
+
+/* Refined footer identity panel: no loose rules crossing the heading */
+.site footer.site-footer:before,
+footer.site-footer:before{display:none!important;content:none!important}
+.site footer.site-footer .nd-footer-brand{
+  box-sizing:border-box!important;
+  width:min(100%,680px)!important;
+  margin:0 auto 18px!important;
+  padding:17px 14px 15px!important;
+  border:1px solid rgba(220,195,140,.48)!important;
+  border-radius:13px!important;
+  background:linear-gradient(135deg,rgba(225,205,157,.075),rgba(255,255,255,.018))!important;
+  box-shadow:inset 0 0 0 3px rgba(220,195,140,.055)!important;
+  text-align:center!important;
+}
+.site footer.site-footer .nd-footer-brand-name{
+  margin:0!important;
+  padding:0!important;
+  line-height:1.22!important;
+}
+.site footer.site-footer .nd-footer-kicker{
+  margin:8px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  line-height:1.4!important;
+}
+.site footer.site-footer .nd-footer-tagline{
+  margin:7px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  line-height:1.4!important;
+}
+.site footer.site-footer .nd-footer-brand hr,
+.site footer.site-footer .nd-footer-brand .divider{display:none!important}
+.site footer.site-footer .nd-footer-list{list-style:none!important;padding:0!important;margin:0!important}
+.site footer.site-footer .nd-footer-list li{
+  display:flex!important;align-items:baseline!important;gap:9px!important;
+  margin:0!important;padding:0!important;list-style:none!important
+}
+.site footer.site-footer .nd-footer-list li:before{
+  content:"›"!important;display:inline-block!important;flex:0 0 12px!important;
+  width:12px!important;margin:0!important;padding:0!important;
+  color:#d9bf82!important;text-align:center!important;line-height:1.4!important
+}
+.site footer.site-footer .nd-footer-list li a{
+  display:inline-block!important;flex:1 1 auto!important;width:auto!important;
+  min-width:0!important;padding:4px 0!important;margin:0!important;
+  line-height:1.4!important
+}
+@media(max-width:760px){
+ .site footer.site-footer .nd-footer-brand{padding:14px 11px 13px!important;margin-bottom:15px!important;border-radius:11px!important}
+ .site footer.site-footer .nd-footer-brand-name{font-size:27px!important}
+ .site footer.site-footer .nd-footer-list li{gap:8px!important}
+ .site footer.site-footer .nd-footer-list li:before{flex-basis:12px!important;width:12px!important}
+ .site footer.site-footer .nd-footer-list li a{padding:3px 0!important}
+}
