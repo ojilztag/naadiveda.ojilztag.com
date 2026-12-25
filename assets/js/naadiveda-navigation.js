@@ -57,9 +57,9 @@
       ['privacy.html','Privacy & Confidentiality']
     ];
     function list(items){
-      return items.map(function(item){
-        return '<a href="'+item[0]+'">'+item[1]+'</a>';
-      }).join('');
+      return '<ul class="nd-footer-list">'+items.map(function(item){
+        return '<li><a href="'+item[0]+'">'+item[1]+'</a></li>';
+      }).join('')+'</ul>';
     }
     document.querySelectorAll('footer').forEach(function(footer){
       footer.classList.add('site-footer');
@@ -80,7 +80,7 @@
           '<div class="nd-footer-product-meta">100 mL · FOR EXTERNAL USE ONLY</div>'+
         '</div>'+
         '<div class="nd-footer-legal">'+
-          '<div class="nd-copyright">© <span class="nd-copyright-year"></span> NAADIVEDA - THEETHYLAM OTTAMOOLI OIL CARE BY OJILZTAG.COM</div>'+
+          '<div class="nd-copyright">© <span class="nd-copyright-year"></span> NAADIVEDA BY OJILZTAG.COM</div>'+
         '</div>';
     });
     document.querySelectorAll('.nd-copyright-year').forEach(function(el){
