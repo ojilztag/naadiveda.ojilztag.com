@@ -1096,3 +1096,22 @@ footer.site-footer:before{display:none!important;content:none!important}
  .site footer.site-footer .nd-footer-list li:before{flex-basis:12px!important;width:12px!important}
  .site footer.site-footer .nd-footer-list li a{padding:2px 0!important}
 }
+
+
+/* Footer brand logo: reuse the transparent header mark inside the identity panel */
+.site footer.site-footer .nd-footer-brand{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;
+}
+.site footer.site-footer .nd-footer-brand-logo{
+  display:block!important;width:clamp(150px,42vw,220px)!important;
+  height:auto!important;max-height:112px!important;object-fit:contain!important;
+  object-position:center!important;margin:0 auto!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+.site footer.site-footer .nd-footer-brand-name{display:none!important}
+@media(max-width:760px){
+ .site footer.site-footer .nd-footer-brand{gap:5px!important;padding:12px 10px!important}
+ .site footer.site-footer .nd-footer-brand-logo{width:min(62vw,190px)!important;max-height:94px!important}
+}
