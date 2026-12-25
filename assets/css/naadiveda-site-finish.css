@@ -792,3 +792,91 @@ html,body{max-width:100%!important;overflow-x:clip!important}
 .site footer.site-footer .nd-footer-links>div>strong{display:block!important;margin:0 0 10px!important;font-size:13px!important}
 .site footer.site-footer .nd-footer-links>div>div{display:grid!important;gap:7px!important;font-size:13px!important;line-height:1.5!important}
 @media(max-width:760px){.site footer.site-footer .nd-footer-links{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}.site footer.site-footer .nd-footer-links>div>div{gap:6px!important}}
+
+
+/* NAADIVEDA FINAL MOBILE FOOTER POLISH — vertical links, compact spacing */
+footer.site-footer{
+  box-sizing:border-box!important;
+  padding:25px 18px 16px!important;
+}
+footer.site-footer .nd-footer-brand{
+  padding:0 0 13px!important;
+  margin:0 0 14px!important;
+}
+footer.site-footer .nd-footer-brand-name{margin:0!important}
+footer.site-footer .nd-footer-kicker{margin-top:5px!important}
+footer.site-footer .nd-footer-tagline{margin-top:5px!important;line-height:1.45!important}
+footer.site-footer .nd-footer-links{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:13px!important;
+  padding:0 0 12px!important;
+  margin:0!important;
+}
+footer.site-footer .nd-footer-links>div{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 0 11px!important;
+  border-bottom:1px solid rgba(220,195,140,.18)!important;
+}
+footer.site-footer .nd-footer-links>div>strong{
+  display:block!important;
+  margin:0 0 6px!important;
+  line-height:1.35!important;
+}
+footer.site-footer .nd-footer-links>div>div{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:3px!important;
+  width:100%!important;
+  line-height:1.35!important;
+}
+footer.site-footer .nd-footer-links a{
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  padding:3px 0!important;
+  margin:0!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+}
+footer.site-footer .nd-footer-product{
+  margin:11px auto 10px!important;
+  padding:10px 8px!important;
+}
+footer.site-footer .nd-footer-product-meta{margin-top:4px!important;line-height:1.35!important}
+footer.site-footer .nd-footer-legal{
+  margin:9px 0 0!important;
+  padding:9px 0 0!important;
+  line-height:1.35!important;
+  text-align:center!important;
+}
+footer.site-footer .nd-footer-legal .nd-copyright{
+  display:block!important;
+  text-align:center!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+footer.site-footer .nd-footer-legal .nd-copyright-year{
+  display:inline!important;
+  white-space:nowrap!important;
+  font:inherit!important;
+  color:inherit!important;
+}
+@media(max-width:760px){
+  footer.site-footer{padding:21px 16px calc(12px + env(safe-area-inset-bottom))!important}
+  footer.site-footer:before{margin-bottom:9px!important;font-size:17px!important}
+  footer.site-footer .nd-footer-brand{padding-bottom:11px!important;margin-bottom:11px!important}
+  footer.site-footer .nd-footer-links{gap:10px!important;padding-bottom:8px!important}
+  footer.site-footer .nd-footer-links>div{padding-bottom:8px!important}
+  footer.site-footer .nd-footer-links>div>div{gap:2px!important}
+  footer.site-footer .nd-footer-links a{padding:2px 0!important;font-size:13px!important}
+  footer.site-footer .nd-footer-product{margin:8px auto 7px!important;padding:8px 6px!important}
+  footer.site-footer .nd-footer-product strong{font-size:17px!important}
+  footer.site-footer .nd-footer-product-meta{font-size:10px!important}
+  footer.site-footer .nd-footer-legal{margin-top:7px!important;padding-top:7px!important;font-size:11px!important}
+}
