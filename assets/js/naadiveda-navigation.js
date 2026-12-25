@@ -36,47 +36,8 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init();initFooter();},{once:true});else{init();initFooter();}
 
   function initFooter(){
-    const explore=[
-      ['index.html','Home'],['about.html','About NAADIVEDA'],
-      ['wellness-services.html','Wellness Services'],['treatments.html','Treatments & Oil Care'],
-      ['mudra-acupressure.html','Mudra Therapy & Acupressure'],
-      ['pressure-points.html','Pressure Points Awareness'],
-      ['pain-information.html','Nadi & Nerve Information'],
-      ['stress-anxiety.html','Stress & Anxiety Awareness'],
-      ['product.html','THEE THYLAM'],['order.html','Order THEE THYLAM'],
-      ['booking.html','Appointments & Booking'],['contact.html','Contact']
-    ];
-    const client=[
-      ['consent.html','Consent & Client Policy'],
-      ['client-comfort.html','Client Comfort'],
-      ['body-contact-boundaries.html','Body Contact Boundaries'],
-      ['client-declaration.html','Client Declaration'],
-      ['session-consent.html','Session Consent'],
-      ['health-information.html','Health Information'],
-      ['safety.html','Safety & When to Postpone'],
-      ['privacy.html','Privacy & Confidentiality']
-    ];
-    function list(items){
-      return '<ul class="nd-footer-list">'+items.map(function(item){
-        return '<li><a href="'+item[0]+'">'+item[1]+'</a></li>';
-      }).join('')+'</ul>';
-    }
-    document.querySelectorAll('footer').forEach(function(footer){
-      footer.classList.add('site-footer');
+    document.querySelectorAll('footer.site-footer').forEach(function(footer){
       footer.setAttribute('role','contentinfo');
-      footer.innerHTML=
-        '<div class="nd-footer-brand">'+
-          '<div class="nd-footer-brand-name">NAADIVEDA</div>'+
-          '<div class="nd-footer-kicker">Traditional Wellness Centre</div>'+
-          '<div class="nd-footer-tagline">Traditional Wellness · Mudra Therapy · Nadi Awareness · Traditional Oil Care</div>'+
-        '</div>'+
-        '<div class="nd-footer-links">'+
-          '<div><strong>Explore</strong><div>'+list(explore)+'</div></div>'+
-          '<div><strong>Client Care &amp; Information</strong><div>'+list(client)+'</div></div>'+
-        '</div>'+
-        '<div class="nd-footer-legal">'+'+
-          '<div class="nd-copyright">© NAADIVEDA BY OJILZTAG.COM</div>'+
-        '</div>';
     });
   }
 
