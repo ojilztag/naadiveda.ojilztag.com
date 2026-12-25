@@ -752,3 +752,38 @@ html,body{max-width:100%!important;overflow-x:clip!important}
     grid-column:1!important;grid-row:auto!important;
   }
 }
+
+
+/* NAADIVEDA — unified premium global footer */
+.site footer.site-footer{
+  position:relative!important;isolation:isolate!important;
+  background:linear-gradient(145deg,#0b2c20 0%,#123b2b 52%,#0a281d 100%)!important;
+  color:#f1ead9!important;border-top:1px solid rgba(211,181,119,.65)!important;
+  padding:38px 22px 22px!important;overflow:hidden!important;
+}
+.site footer.site-footer:before{
+  content:"❧  ✧  ❧";display:block;text-align:center;
+  color:#d7bd82;font-family:Georgia,serif;font-size:20px;
+  letter-spacing:.32em;margin:0 auto 18px;opacity:.9;
+}
+.site footer.site-footer>div{max-width:1160px!important}
+.site footer.site-footer a{color:#f0e7d3!important;text-decoration:none!important;transition:color .2s ease,opacity .2s ease!important}
+.site footer.site-footer a:hover{color:#e5c77f!important;opacity:1!important;text-decoration:underline!important;text-underline-offset:3px}
+.site footer.site-footer strong{color:#e6cf98!important;letter-spacing:.035em!important}
+.site footer.site-footer .nd-footer-brand{text-align:center;padding:0 0 22px;border-bottom:1px solid rgba(220,195,140,.24);margin-bottom:22px}
+.site footer.site-footer .nd-footer-brand-name{font-family:Georgia,serif;font-size:clamp(25px,4vw,34px);letter-spacing:.14em;color:#ead8ad;line-height:1.15}
+.site footer.site-footer .nd-footer-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#d7c8a6;margin-top:7px}
+.site footer.site-footer .nd-footer-tagline{font-size:12px;color:#d4ddcf;margin-top:7px}
+.site footer.site-footer .nd-footer-product{margin:22px auto 18px;padding:17px 12px;text-align:center;border-top:1px solid rgba(220,195,140,.22);border-bottom:1px solid rgba(220,195,140,.22);max-width:760px}
+.site footer.site-footer .nd-footer-product strong{font-family:Georgia,serif;font-size:19px;letter-spacing:.12em}
+.site footer.site-footer .nd-footer-product-meta{font-size:11px;letter-spacing:.09em;color:#e8dfcc;margin-top:6px}
+.site footer.site-footer .nd-footer-legal{text-align:center;border-top:1px solid rgba(220,195,140,.28);padding-top:17px;margin-top:18px;color:#e9dfca;font-size:12px;line-height:1.8}
+.site footer.site-footer .nd-footer-legal .nd-copyright{color:#e6cf98;font-weight:600;letter-spacing:.04em}
+.site footer.site-footer .nd-footer-legal .nd-rights{color:#cbd7cc;font-size:11px}
+@media(max-width:760px){
+ .site footer.site-footer{padding:28px 17px calc(18px + env(safe-area-inset-bottom))!important}
+ .site footer.site-footer:before{margin-bottom:13px}
+ .site footer.site-footer .nd-footer-brand{padding-bottom:17px;margin-bottom:17px}
+ .site footer.site-footer .nd-footer-product{margin:17px auto 14px;padding:14px 8px}
+ .site footer.site-footer .nd-footer-legal{margin-top:14px;padding-top:13px}
+}
