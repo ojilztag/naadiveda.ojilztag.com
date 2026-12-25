@@ -893,3 +893,60 @@ footer.site-footer .nd-footer-legal .nd-copyright-year{
 .site footer.site-footer .nd-footer-product{margin:12px auto 10px!important;padding:10px 8px!important}
 .site footer.site-footer .nd-footer-legal{margin:8px 0 0!important;padding:8px 0 0!important}
 @media(max-width:760px){.site footer.site-footer .nd-footer-links{gap:12px!important}.site footer.site-footer .nd-footer-list li a{padding:4px 0!important;font-size:14px!important}}
+
+
+/* Final refined footer ornament and compact, consistent rhythm */
+.site footer.site-footer:before{
+  content:"✧  ─────  ✧"!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto 16px!important;
+  color:#d9bf82!important;
+  font-family:Georgia,serif!important;
+  font-size:17px!important;
+  letter-spacing:.16em!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  opacity:.95!important;
+}
+.site footer.site-footer .nd-footer-brand{
+  margin:0 0 15px!important;
+  padding:0 0 14px!important;
+}
+.site footer.site-footer .nd-footer-tagline{margin-top:6px!important}
+.site footer.site-footer .nd-footer-links{gap:13px!important;padding:0!important}
+.site footer.site-footer .nd-footer-links>div{padding:0 0 10px!important;margin:0!important}
+.site footer.site-footer .nd-footer-links>div>strong{margin:0 0 7px!important}
+.site footer.site-footer .nd-footer-list li a{padding:4px 0!important;line-height:1.35!important}
+.site footer.site-footer .nd-footer-legal{
+  border-top:1px solid rgba(220,195,140,.28)!important;
+  margin:12px 0 0!important;
+  padding:12px 0 0!important;
+  text-align:center!important;
+  line-height:1.3!important;
+}
+.site footer.site-footer .nd-footer-legal .nd-copyright{
+  display:inline-block!important;
+  padding:9px 18px!important;
+  border:1px solid rgba(220,195,140,.45)!important;
+  border-radius:30px!important;
+  background:rgba(220,195,140,.07)!important;
+  color:#ead8ad!important;
+  font-family:Georgia,serif!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:.055em!important;
+  line-height:1.35!important;
+  text-align:center!important;
+}
+@media(max-width:760px){
+ .site footer.site-footer{padding:20px 16px calc(12px + env(safe-area-inset-bottom))!important}
+ .site footer.site-footer:before{margin-bottom:12px!important;font-size:15px!important}
+ .site footer.site-footer .nd-footer-brand{margin-bottom:12px!important;padding-bottom:11px!important}
+ .site footer.site-footer .nd-footer-links{gap:10px!important}
+ .site footer.site-footer .nd-footer-links>div{padding-bottom:8px!important}
+ .site footer.site-footer .nd-footer-list li a{padding:3px 0!important;font-size:13px!important}
+ .site footer.site-footer .nd-footer-legal{margin-top:9px!important;padding-top:9px!important}
+ .site footer.site-footer .nd-footer-legal .nd-copyright{font-size:11px!important;padding:8px 14px!important}
+}
