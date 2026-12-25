@@ -950,3 +950,18 @@ footer.site-footer .nd-footer-legal .nd-copyright-year{
  .site footer.site-footer .nd-footer-legal{margin-top:9px!important;padding-top:9px!important}
  .site footer.site-footer .nd-footer-legal .nd-copyright{font-size:11px!important;padding:8px 14px!important}
 }
+
+
+/* Canonical shared footer override */
+.site footer.site-footer:before,footer.site-footer:before,
+.site footer.site-footer:after,footer.site-footer:after{content:none!important;display:none!important}
+.site footer.site-footer .nd-footer-links{display:flex!important;flex-direction:column!important;gap:14px!important;align-items:stretch!important}
+.site footer.site-footer .nd-footer-links>div{display:block!important;width:100%!important;margin:0!important;padding:0 0 10px!important;border-bottom:1px solid rgba(220,195,140,.2)!important}
+.site footer.site-footer .nd-footer-links>div>strong{display:block!important;margin:0 0 7px!important}
+.site footer.site-footer .nd-footer-list{display:block!important;list-style:none!important;margin:0!important;padding:0!important}
+.site footer.site-footer .nd-footer-list li{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+.site footer.site-footer .nd-footer-list li a{display:block!important;width:100%!important;padding:4px 0!important;margin:0!important;line-height:1.4!important;white-space:normal!important}
+.site footer.site-footer .nd-footer-product{display:none!important}
+.site footer.site-footer .nd-footer-legal{margin:12px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(220,195,140,.28)!important;text-align:center!important}
+.site footer.site-footer .nd-copyright{display:block!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#ead8ad!important;font-family:inherit!important;font-size:13px!important;font-weight:600!important;letter-spacing:.02em!important;text-align:center!important}
+@media(max-width:760px){.site footer.site-footer{padding:20px 16px 14px!important}.site footer.site-footer .nd-footer-brand{margin:0 0 12px!important;padding:0 0 11px!important}.site footer.site-footer .nd-footer-links{gap:10px!important}.site footer.site-footer .nd-footer-links>div{padding-bottom:8px!important}.site footer.site-footer .nd-footer-list li a{padding:3px 0!important;font-size:14px!important}.site footer.site-footer .nd-footer-legal{margin-top:9px!important;padding-top:9px!important}}
