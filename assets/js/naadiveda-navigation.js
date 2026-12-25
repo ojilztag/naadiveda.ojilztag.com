@@ -61,8 +61,7 @@
         '<div class="nd-footer-product"><strong>THEE THYLAM</strong>'+
         '<div class="nd-footer-product-meta">TRADITIONAL HERBAL MASSAGE OIL</div>'+
         '<div class="nd-footer-product-meta">100 mL <span aria-hidden="true">·</span> FOR EXTERNAL USE ONLY</div></div>'+
-        '<div class="nd-footer-legal"><div class="nd-copyright">© <span class="nd-copyright-year"></span> NAADIVEDA</div>'+
-        '<div>OJILZTAG.COM</div><div class="nd-rights">All Rights Reserved.</div></div>';
+        '<div class="nd-footer-legal"><div class="nd-copyright">© <span class="nd-copyright-year"></span> NAADIVEDA - THEETHYLAM OTTAMOOLI OIL CARE BY OJILZTAG.COM</div></div>';
     });
     document.querySelectorAll('.nd-copyright-year').forEach(function(el){el.textContent=String(new Date().getFullYear());});
   }
