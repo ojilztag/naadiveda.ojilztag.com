@@ -787,3 +787,8 @@ html,body{max-width:100%!important;overflow-x:clip!important}
  .site footer.site-footer .nd-footer-product{margin:17px auto 14px;padding:14px 8px}
  .site footer.site-footer .nd-footer-legal{margin-top:14px;padding-top:13px}
 }
+
+.site footer.site-footer .nd-footer-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 36px!important;padding:0 0 12px!important}
+.site footer.site-footer .nd-footer-links>div>strong{display:block!important;margin:0 0 10px!important;font-size:13px!important}
+.site footer.site-footer .nd-footer-links>div>div{display:grid!important;gap:7px!important;font-size:13px!important;line-height:1.5!important}
+@media(max-width:760px){.site footer.site-footer .nd-footer-links{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}.site footer.site-footer .nd-footer-links>div>div{gap:6px!important}}
