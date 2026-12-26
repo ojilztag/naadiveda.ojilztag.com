@@ -1361,6 +1361,41 @@ body{padding-top:82px!important}
 #appointmentBookingForm .area-pricing-summary>div{align-items:center}
 #appointmentBookingForm .area-pricing-summary p{margin-top:6px}
 @media(max-width:600px){#appointmentBookingForm .service-picker-list{grid-template-columns:1fr}#appointmentBookingForm .service-pick-item{min-height:84px;padding:14px}#appointmentBookingForm .booking-choice-grid{grid-template-columns:1fr;gap:8px;padding:10px}#appointmentBookingForm .booking-choice{min-height:50px}#appointmentBookingForm .service-selection-summary{grid-template-columns:minmax(0,1fr) auto;gap:8px}}
+</style><style id="naadiveda-area-based-pricing-v3">
+#appointmentBookingForm .booking-options{border:1px solid #dce5d9;border-radius:19px;background:#fff;overflow:hidden}
+#appointmentBookingForm .booking-options>summary{padding:17px 18px;font-weight:800;color:#174b30}
+#appointmentBookingForm .booking-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+#appointmentBookingForm .booking-choice{display:flex;align-items:center;gap:11px;min-width:0;min-height:65px;padding:12px 13px;border:1px solid #e0e7dc;border-radius:14px;background:#fff;cursor:pointer}
+#appointmentBookingForm .booking-choice:has(input:checked){border-color:#83a98a;background:#edf5eb;box-shadow:0 0 0 1px #83a98a inset}
+#appointmentBookingForm .booking-choice input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:#176342}
+#appointmentBookingForm .booking-choice>span{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+#appointmentBookingForm .booking-choice strong{color:#244a35;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+#appointmentBookingForm .booking-choice small{color:#718075;font-size:11px;line-height:1.35}
+#appointmentBookingForm .booking-full-body{grid-column:1/-1;background:#f8f6eb;border-color:#e4d9b8}
+#appointmentBookingForm .service-picker{margin-top:20px;padding:16px;border:1px solid #dce5d9;border-radius:20px;background:linear-gradient(145deg,#fffefa,#f4f7ef)}
+#appointmentBookingForm .service-picker-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 2px 9px;color:#16452f}
+#appointmentBookingForm .service-picker-heading strong{font-size:18px}
+#appointmentBookingForm .service-picker-heading span{font-size:12px;color:#718071;font-weight:700}
+#appointmentBookingForm .service-picker>.booking-form-note{margin:0 2px 13px;font-size:13px;line-height:1.5;color:#68766b}
+#appointmentBookingForm .service-picker-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#appointmentBookingForm .service-pick-item{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;min-height:88px;margin:0;padding:14px;border:1px solid #e1e7dc;border-radius:15px;background:#fff;cursor:pointer}
+#appointmentBookingForm .service-pick-item:has(input:checked){border-color:#6d9c72;background:#edf5eb;box-shadow:0 0 0 2px #6d9c7220}
+#appointmentBookingForm .service-pick-item span{display:block;flex:1;min-width:0}
+#appointmentBookingForm .service-pick-item strong{display:block;color:#174b30;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#appointmentBookingForm .service-pick-item small{display:block;margin-top:5px;color:#657469;font-size:12px;line-height:1.45}
+#appointmentBookingForm .service-pick-item input[type=radio]{appearance:none;flex:0 0 22px;width:22px;height:22px;min-width:22px;min-height:22px;margin:0;border:2px solid #aab9aa;border-radius:50%;background:#fff;box-shadow:none}
+#appointmentBookingForm .service-pick-item input[type=radio]:checked{border:6px solid #176342;background:#fff}
+#appointmentBookingForm .service-selection-summary{margin-top:13px;padding:16px;border:1px solid #dce6d9;border-radius:17px;background:#edf4e9}
+#appointmentBookingForm .service-selection-summary>strong{display:block;color:#174b30;font-size:17px;line-height:1.4}
+#appointmentBookingForm .selected-area-price-breakdown{display:grid;gap:0;margin:10px 0}
+#appointmentBookingForm .selected-area-price-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid #d9e3d6;color:#4f6254;font-size:13px;line-height:1.4}
+#appointmentBookingForm .selected-area-price-row strong{color:#174b30;white-space:nowrap;font-size:14px}
+#appointmentBookingForm .selected-area-price-breakdown p{margin:5px 0;color:#68766b;font-size:13px;line-height:1.55}
+#appointmentBookingForm .service-total-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding-top:13px;border-top:1px solid #cbdac8}
+#appointmentBookingForm .service-total-line span{color:#536458;font-size:14px;font-weight:700}
+#appointmentBookingForm .service-total-line strong{color:#174b30;font-size:clamp(24px,6vw,30px);white-space:nowrap}
+#appointmentBookingForm .service-selection-summary>small{display:block;margin-top:9px;color:#68766b;font-size:11px;line-height:1.5}
+@media(max-width:600px){#appointmentBookingForm .booking-choice-grid,#appointmentBookingForm .service-picker-list{grid-template-columns:1fr}#appointmentBookingForm .booking-choice{min-height:58px}#appointmentBookingForm .service-picker{padding:13px;border-radius:17px}#appointmentBookingForm .service-pick-item{min-height:78px;padding:13px}#appointmentBookingForm .service-picker-heading{align-items:flex-start;flex-direction:column;gap:3px}#appointmentBookingForm .service-selection-summary{padding:14px}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Each person must submit a separate booking request. This ensures that individual consent and health information are recorded correctly.</p>
@@ -1375,40 +1410,40 @@ body{padding-top:82px!important}
 </div>
 <h3>02 · Choose Your Oil Care Plan</h3>
 <p class="booking-form-note">തിരഞ്ഞെടുക്കുന്ന care plan അനുസരിച്ച് വില കണക്കാക്കും. ഒരു plan മാത്രം തിരഞ്ഞെടുക്കുക.</p>
+
+
+<h3>03 · Body Areas of Interest</h3>
+<p class="booking-form-note">Select one or more areas. Choose Full Body to include every area.</p>
+<details class="booking-options" open><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
+<label class="booking-choice booking-full-body"><input type="checkbox" name="a_areas" value="Full Body"><span><strong>Full Body</strong><small>Includes all listed body areas</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"><span><strong>Head / Scalp</strong><small>Head Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"><span><strong>Neck</strong><small>Neck &amp; Shoulder Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Shoulders"><span><strong>Shoulders</strong><small>Neck &amp; Shoulder Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Upper Back"><span><strong>Upper Back</strong><small>Back Care – Gentle Oil Massage</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Lower Back / Waist"><span><strong>Lower Back / Waist</strong><small>Back Care – Gentle Oil Massage</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Arms / Hands"><span><strong>Arms / Hands</strong><small>Focused Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Abdomen"><span><strong>Abdomen</strong><small>Focused Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Hips"><span><strong>Hips</strong><small>Focused Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Thighs"><span><strong>Thighs</strong><small>Focused Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Knees"><span><strong>Knees</strong><small>Focused Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Legs / Calves"><span><strong>Legs / Calves</strong><small>Foot &amp; Leg Oil Care</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_areas" value="Feet"><span><strong>Feet</strong><small>Foot &amp; Leg Oil Care</small></span></label>
+</div></details>
 <div class="service-picker" id="servicePicker">
+ <div class="service-picker-heading"><strong>Choose Your Care Plan</strong><span lang="ml">നിങ്ങളുടെ പരിചരണ രീതി തിരഞ്ഞെടുക്കുക</span></div>
+ <p class="booking-form-note">Your selected body areas are priced individually. Choose the care level to view the matching rates.</p>
  <div class="service-picker-list">
-  <label class="service-pick-item"><span><strong>Essential Oil Care Package</strong><small>A focused care option with a fixed package price.</small></span><input type="radio" name="a_plan" value="Essential Oil Care Package" data-price="1999"></label>
-  <label class="service-pick-item"><span><strong>Complete / Customised Oil Care Package</strong><small>Choose the areas you need. Your price updates automatically.</small></span><input type="radio" name="a_plan" value="Complete / Customised Oil Care Package" data-price="0"></label>
+  <label class="service-pick-item"><span><strong>Essential Oil Care</strong><small>Essential rates · Up to ₹1,999 when all areas are selected</small></span><input type="radio" name="a_plan" value="Essential Oil Care" data-price="1999"></label>
+  <label class="service-pick-item"><span><strong>Complete / Customised Oil Care</strong><small>Complete rates · Up to ₹3,499 when all areas are selected</small></span><input type="radio" name="a_plan" value="Complete / Customised Oil Care" data-price="3499"></label>
  </div>
  <div class="service-selection-summary" aria-live="polite">
-  <strong>Your Selection <span lang="ml">നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ്</span></strong>
-  <p id="selectedPlanName">Please select one care plan.</p>
-  <div class="service-total-line"><span>Estimated Total</span><strong id="serviceTotal">₹0</strong></div>
-  <small>One care plan only. Travel charges, if applicable, are calculated separately and confirmed before appointment confirmation.</small>
+  <strong>Your Selected Care &amp; Price <span lang="ml">തിരഞ്ഞെടുത്ത സേവനവും നിരക്കും</span></strong>
+  <div id="selectedAreaPriceBreakdown" class="selected-area-price-breakdown"><p>Select body areas and a care plan to see your itemised estimate.</p></div>
+  <div class="service-total-line"><span>Estimated Total</span><strong id="serviceTotal">—</strong></div>
+  <small>Only selected areas are included. Home visit travel charges, if applicable, are confirmed separately before the appointment.</small>
  </div>
 </div>
 
-<h3>03 · Body Areas of Interest</h3>
-<p class="booking-form-note">Select the body areas you want to include.</p>
-<details class="booking-options"><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Full Body"> Full Body</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"> Head / Scalp</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"> Neck</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Shoulders"> Shoulders</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Upper Back"> Upper Back</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Lower Back / Waist"> Lower Back / Waist</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Arms / Hands"> Arms / Hands</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Abdomen"> Abdomen</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Hips"> Hips</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Thighs"> Thighs</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Knees"> Knees</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Legs / Calves"> Legs / Calves</label>
-<label class="booking-choice"><input type="checkbox" name="a_areas" value="Feet"> Feet</label>
-</div></details>
-<div class="area-pricing-summary" aria-live="polite">
- <div><strong>Your selected care estimate</strong><span id="selectedAreaPoints">Select areas</span></div>
- <p id="pricingRuleMessage">Choose a care plan and body areas to view your price.</p>
-</div>
 <h3>04 · What Would You Like Support With?</h3>
 <p class="booking-form-note" id="concernPrompt">Select the concerns or experiences that apply to you.</p>
 <details class="booking-options"><summary>Choose Requirements <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
@@ -1544,13 +1579,14 @@ function submitAppointment(event){
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
  const bookingConsent=getBookingConsent();
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
- const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
+ const concerns=selectedValues("a_concerns");
+ const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
+ const areas=care?care.areas:selectedValues("a_areas");
  const plan=document.querySelector('input[name="a_plan"]:checked');
  if(!plan){alert("Please select one Oil Care Plan.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
  if(!areas.length){alert("Please select at least one body area.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||care.total===null){alert("Essential Oil Care allows up to 58 area points. Remove some selected areas or choose Complete / Customised Oil Care.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(!care||care.total===null){alert("Please select a care plan and one or more body areas to calculate the service total.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
  const total=care.total;
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
@@ -1934,28 +1970,26 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 <script id="naadiveda-care-pricing-20261226">
 (function(){
  const form=document.getElementById("appointmentBookingForm");if(!form)return;
- const weights={"Head / Scalp":7,"Neck":5,"Shoulders":7,"Upper Back":12,"Lower Back / Waist":12,"Arms / Hands":10,"Abdomen":7,"Hips":8,"Thighs":10,"Knees":5,"Legs / Calves":11,"Feet":6};
- const ESSENTIAL_PRICE=1999,FULL_PRICE=3499,ESSENTIAL_MAX_POINTS=58;
+ const areaRates={"Head / Scalp":{essential:195,complete:341},"Neck":{essential:147,complete:257},"Shoulders":{essential:146,complete:256},"Upper Back":{essential:146,complete:257},"Lower Back / Waist":{essential:146,complete:256},"Arms / Hands":{essential:195,complete:341},"Abdomen":{essential:195,complete:341},"Hips":{essential:195,complete:341},"Thighs":{essential:195,complete:341},"Knees":{essential:195,complete:341},"Legs / Calves":{essential:122,complete:214},"Feet":{essential:122,complete:213}};
  const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
- const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')],full=areaInputs.find(x=>x.value==="Full Body");
- function selectedAreas(){return areaInputs.filter(x=>x.checked).map(x=>x.value);}
- function selectedPoints(){const chosen=selectedAreas();return chosen.includes("Full Body")?100:chosen.reduce((sum,name)=>sum+(weights[name]||0),0);}
+ const inputs=[...form.querySelectorAll('input[name="a_areas"]')],full=inputs.find(x=>x.value==="Full Body"),individual=inputs.filter(x=>x!==full);
+ function selectedAreas(){return individual.filter(x=>x.checked).map(x=>x.value);}
  function selectedPlan(){return form.querySelector('input[name="a_plan"]:checked');}
  function calculate(){
-  const plan=selectedPlan(),areas=selectedAreas(),points=selectedPoints(),essential=plan&&plan.value==="Essential Oil Care Package";
-  const invalidEssential=!!(essential&&(areas.includes("Full Body")||points>ESSENTIAL_MAX_POINTS));
-  const total=!plan||!areas.length?null:invalidEssential?null:essential?ESSENTIAL_PRICE:Math.round(FULL_PRICE*points/100);
-  const name=document.getElementById("selectedPlanName"),price=document.getElementById("serviceTotal"),areaLabel=document.getElementById("selectedAreaPoints"),note=document.getElementById("pricingRuleMessage");
-  if(name)name.textContent=plan?plan.value:"Please select one care plan.";
-  if(price)price.textContent=total===null?(invalidEssential?"Change selection":"Select areas"):money(total);
-  if(areaLabel)areaLabel.textContent=!areas.length?"Select areas":areas.includes("Full Body")?"Full Body":areas.length+" area(s) selected";
-  if(note)note.textContent=!plan?"Choose a care plan and body areas to view your price.":!areas.length?"Select one or more body areas to calculate your estimate.":invalidEssential?"This selection is outside the Essential package. Please remove an area or choose Complete / Customised Care.":essential?"Essential package price.":"Your price is based on the selected body areas.";
-  if(note)note.dataset.invalid=invalidEssential?"true":"false";
+  const areas=selectedAreas(),plan=selectedPlan(),tier=plan&&plan.value==="Essential Oil Care"?"essential":"complete";
+  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
+  if(!areas.length){if(breakdown)breakdown.innerHTML="<p>Select one or more body areas to view the individual service rates.</p>";if(totalEl)totalEl.textContent="—";return null;}
+  if(!plan){if(breakdown)breakdown.innerHTML="<p>Now choose Essential or Complete Care to see the exact price for each selected area.</p>";if(totalEl)totalEl.textContent="Choose a plan";return null;}
+  let total=0;
+  const rows=areas.map(name=>{const price=areaRates[name][tier];total+=price;return '<div class="selected-area-price-row"><span>'+name+'</span><strong>'+money(price)+'</strong></div>';});
+  if(breakdown)breakdown.innerHTML=rows.join("")+'<p>'+areas.length+' selected area(s) · '+(areas.length===individual.length?"Full body coverage":"Customised area selection")+'</p>';
+  if(totalEl)totalEl.textContent=money(total);
   return total;
  }
+ function syncFullBody(){if(full)full.checked=individual.length>0&&individual.every(x=>x.checked);}
  window.naadivedaCalculateCarePrice=calculate;
- window.naadivedaCareSelection=()=>({plan:selectedPlan()?.value||"",areas:selectedAreas(),points:selectedPoints(),total:calculate()});
- form.addEventListener("change",e=>{if(e.target.matches('input[name="a_plan"],input[name="a_areas"]')){if(e.target===full&&full.checked)areaInputs.forEach(x=>{if(x!==full)x.checked=false;});else if(e.target.name==="a_areas"&&e.target!==full&&e.target.checked&&full)full.checked=false;calculate();}});
- calculate();window.addEventListener("pageshow",calculate);
+ window.naadivedaCareSelection=()=>({plan:selectedPlan()?.value||"",areas:selectedAreas(),total:calculate()});
+ form.addEventListener("change",e=>{if(e.target===full){individual.forEach(x=>x.checked=full.checked);calculate();return;}if(e.target.matches('input[name="a_areas"]')){syncFullBody();calculate();return;}if(e.target.matches('input[name="a_plan"]'))calculate();});
+ syncFullBody();calculate();window.addEventListener("pageshow",()=>{syncFullBody();calculate();});
 })();
 </script></body></html>
