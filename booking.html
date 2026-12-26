@@ -1509,6 +1509,31 @@ body{padding-top:82px!important}
 #appointmentBookingForm .gender-count-grid label{display:grid;gap:7px;padding:12px;border:1px solid #dce6d9;border-radius:13px;background:#f7faf5;color:#244c34;font-weight:750;font-size:13px}
 #appointmentBookingForm .gender-count-grid select{width:100%;min-width:0}
 @media(max-width:560px){#appointmentBookingForm .gender-count-grid{grid-template-columns:1fr 1fr}}
+</style><style id="naadiveda-clean-price-ui-v6">
+#appointmentBookingForm .service-picker-heading{background:#f5f7f4!important;color:#233b2c!important;border:1px solid #e2e9e2!important;border-radius:12px 12px 0 0!important;padding:11px 13px!important}
+#appointmentBookingForm .service-picker-heading strong{font-size:14px!important;font-weight:750!important;letter-spacing:.01em!important}
+#appointmentBookingForm .service-picker-heading span[lang="ml"]{display:none!important}
+#appointmentBookingForm .selected-area-price-breakdown .price-item-list,
+#appointmentBookingForm .selected-area-price-breakdown .price-item,
+#appointmentBookingForm .selected-area-price-breakdown .price-subtotal,
+#appointmentBookingForm .selected-area-price-breakdown .price-discount,
+#appointmentBookingForm .selected-area-price-breakdown .booking-price-note{display:none!important}
+#appointmentBookingForm .selected-care-state{display:flex;flex-direction:column;gap:3px;padding:8px 0 11px;color:#314b39;font-size:13px}
+#appointmentBookingForm .selected-care-state span{font-size:12px;color:#69776c}
+#appointmentBookingForm .service-total-line{font-size:15px!important;padding:10px 0!important}
+#appointmentBookingForm .service-total-line strong{font-size:19px!important;color:#1d4931!important}
+#appointmentBookingForm .booking-price-note{display:none!important}
+#appointmentBookingForm .booking-choice small{display:none!important}
+#appointmentBookingForm h2,#appointmentBookingForm h3{color:#244333!important}
+#appointmentBookingForm h3{font-size:clamp(15px,3.8vw,18px)!important;line-height:1.35!important;letter-spacing:.01em!important}
+#appointmentBookingForm .booking-form-note{font-size:12px!important;line-height:1.5!important}
+@media(max-width:560px){
+ #appointmentBookingForm .service-picker-heading{padding:10px 12px!important}
+ #appointmentBookingForm .service-selection-summary{padding:11px!important}
+ #appointmentBookingForm .group-payment-summary{font-size:13px!important}
+ #appointmentBookingForm .group-payment-summary>div{gap:8px!important}
+ #appointmentBookingForm .group-payment-summary strong{font-size:14px!important}
+}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Submit one enquiry as the group coordinator for 1–10 people attending at the same location and visit. Select the body areas and additional care services needed; the estimated package and group price are calculated automatically. Each participant’s suitability and consent are confirmed separately.</p>
@@ -1555,7 +1580,7 @@ body{padding-top:82px!important}
 <label class="booking-choice"><input type="checkbox" name="a_addons" value="Additional THEE THYLAM Oil Care" data-price="199"><span><strong>Additional THEE THYLAM Oil Care</strong><small>₹199 per person · For an additional oil-care session</small></span></label>
 </div></details>
 <div class="service-picker" id="servicePicker">
- <div class="service-picker-heading"><strong>Your Selected Care &amp; Price</strong><span lang="ml">തിരഞ്ഞെടുത്ത സേവനവും നിരക്കും</span></div>
+ <div class="service-picker-heading"><strong>Selected Care &amp; Price</strong></div>
  <div class="service-selection-summary" aria-live="polite">
   <div id="selectedAreaPriceBreakdown" class="selected-area-price-breakdown"><p>Select body areas to view your care type and price.</p></div>
   <div class="service-total-line"><span>Service Total</span><strong id="serviceTotal">—</strong></div>
@@ -1730,7 +1755,7 @@ ${itemLines}
 *Coordinator consent:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. This does not replace each participant’s individual consent.
 *Travel:* No separate charge below 60 km from the centre. At 60 km and above, actual travel charges are discussed and agreed before confirmation.
 
-*Pricing rule:* Basic Care starts at ₹1,999. Selected additional areas and care levels increase the estimate step by step, up to ₹3,499 per person. Gender counts are for visit planning only and do not change pricing.\n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. Group rates apply only to 2–10 people under one coordinator at the same location and visit. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is not deducted from the service total.`;
+*Pricing rule:* \n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. Group rates apply only to 2–10 people under one coordinator at the same location and visit. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is not deducted from the service total.`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your enquiry details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
@@ -2088,7 +2113,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
 }
 </style>
-<script id="naadiveda-care-pricing-engine-v5">
+<script id="naadiveda-care-pricing-engine-v6">
 (function(){
 "use strict";
 const form=document.getElementById("appointmentBookingForm");if(!form)return;
@@ -2106,27 +2131,27 @@ function calculate(){
  const areaExtra=areaItems.reduce((sum,x)=>sum+x.price,0),addonExtra=addons.reduce((sum,x)=>sum+x.price,0);
  const raw=1999+areaExtra+addonExtra;
  const packagePrice=all?3499:Math.min(3499,Math.max(1999,raw));
- const capped=Math.max(0,raw-packagePrice);
- const discount=count===1?0:Math.min(Math.floor((count-1)*35),Math.floor(packagePrice*.12));
- const perPerson=packagePrice-discount,total=perPerson*count,advance=Math.ceil(total/2),balance=total-advance;
+ // Group pricing interpolates progressively from the single-person rate to a published 10-person group rate.
+ const groupFloor=499+(packagePrice-1999)*(501/1500);
+ const perPerson=count===1?packagePrice:Math.max(groupFloor,packagePrice-((packagePrice-groupFloor)*(count-1)/9));
+ const roundedPerPerson=Math.round(perPerson),total=roundedPerPerson*count,advance=Math.ceil(total/2),balance=total-advance;
  const validGender=(m+w)===count;
  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
  if(breakdown){
- const lines=[{name:"Basic care & session",price:1999},...areaItems.map(x=>({name:"Additional area · "+x.name,price:x.price})),...addons];
- breakdown.innerHTML='<div class="price-item-list">'+lines.map(x=>'<div class="price-item"><span>'+x.name+'</span><strong>'+money(x.price)+'</strong></div>').join("")+'</div>'+
- (capped?'<div class="price-discount"><span>Complete-care ceiling adjustment</span><strong>− '+money(capped)+'</strong></div>':'')+
- '<div class="price-subtotal"><span>Selected services · one person</span><strong>'+money(packagePrice)+'</strong></div>'+
- '<div class="price-discount"><span>Group benefit · one person</span><strong>− '+money(discount)+'</strong></div>'+
- '<div class="price-per-person"><span>Final price · one person</span><strong>'+money(perPerson)+'</strong></div>'+
- '<div class="price-group-count"><span>Group composition</span><strong>'+m+' men · '+w+' women</strong></div>'+
- '<p class="booking-price-note">Price is calculated automatically from the selected body areas and additional services. Individual estimate ranges from ₹1,999 to ₹3,499 before group benefit. Group benefit is based on the number of people at the same location and visit. Gender count is for visit planning only and does not affect price.</p>';
+  const picked=selected.length||addons.length;
+  breakdown.innerHTML=picked?
+   '<div class="selected-care-state"><strong>Selection received</strong><span>'+selected.length+' body areas · '+addons.length+' additional services</span></div>'+
+   '<div class="price-per-person"><span>Price per person</span><strong>'+money(roundedPerPerson)+'</strong></div>'+
+   '<div class="price-group-count"><span>Group size</span><strong>'+count+' people</strong></div>'
+   :'<p>Select body areas or additional services to view your estimate.</p>';
  }
  if(totalEl)totalEl.textContent=(selected.length||addons.length)?money(total):"—";
  const summary=form.querySelector(".service-selection-summary");
- if(summary){let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
- pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(perPerson)+' per person · '+count+' people. '+(validGender?'Gender count matches group size.':'Men + Women must total '+count+'.')+' Under-18 enquiries require a separate permission process. Travel, if applicable, is separate.</small>';
+ if(summary){
+  let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
+  pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance payable (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service</span><strong>'+money(balance)+'</strong></div><small>'+money(roundedPerPerson)+' per person · '+count+' people. '+(validGender?'Gender count matches group size.':'Men + Women must total '+count+'.')+' Group pricing applies to one coordinator at the same location and visit.</small>';
  }
- return {areas:selected,areaItems,addons,perPerson,people:count,total,advance,balance,packagePrice,discountPerPerson:discount,men:m,women:w,genderValid:validGender};
+ return {areas:selected,areaItems,addons,perPerson:roundedPerPerson,people:count,total,advance,balance,packagePrice,men:m,women:w,genderValid:validGender};
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
