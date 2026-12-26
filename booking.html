@@ -1330,6 +1330,15 @@ body{padding-top:82px!important}
 #appointmentBookingForm .service-total-line{display:flex;justify-content:space-between;gap:12px;padding-top:11px;border-top:1px solid #d3ddcd;color:#174b30}
 #appointmentBookingForm .service-total-line strong{font-size:22px}
 #appointmentBookingForm .service-selection-summary>small{display:block;margin-top:6px;color:#68766b;font-size:11px;line-height:1.5}
+</style><style id="naadiveda-pricing-calculation-ui-20261226">
+#appointmentBookingForm .service-pick-item small{line-height:1.5}
+#appointmentBookingForm .area-pricing-summary{margin:12px 0 24px;padding:14px 16px;border:1px solid #dbe5d7;border-radius:15px;background:#f1f6ed}
+#appointmentBookingForm .area-pricing-summary>div{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#174b30}
+#appointmentBookingForm .area-pricing-summary>div span{font-weight:800;font-variant-numeric:tabular-nums}
+#appointmentBookingForm .area-pricing-summary p{margin:7px 0 0;color:#607064;font-size:13px;line-height:1.55}
+#appointmentBookingForm #pricingRuleMessage[data-invalid="true"]{color:#a13f2b;font-weight:800}
+#appointmentBookingForm .booking-choice small.area-weight{display:block;margin:3px 0 0 25px;color:#788579;font-size:11px;font-weight:700}
+#appointmentBookingForm .service-selection-summary>small{line-height:1.55}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Each person must submit a separate booking request. This ensures that individual consent and health information are recorded correctly.</p>
@@ -1374,6 +1383,10 @@ body{padding-top:82px!important}
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Legs / Calves"> Legs / Calves</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Feet"> Feet</label>
 </div></details>
+<div class="area-pricing-summary" aria-live="polite">
+ <div><strong>Selected Area Coverage</strong><span id="selectedAreaPoints">0 / 100 points</span></div>
+ <p id="pricingRuleMessage">Choose a care plan to calculate your amount.</p>
+</div>
 <h3>04 · What Would You Like Support With?</h3>
 <p class="booking-form-note" id="concernPrompt">Select the concerns or experiences that apply to you.</p>
 <details class="booking-options"><summary>Choose Requirements <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
@@ -1512,9 +1525,11 @@ function submitAppointment(event){
  const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
  const plan=document.querySelector('input[name="a_plan"]:checked');
  if(!plan){alert("Please select one Oil Care Plan.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
- if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
+ if(!areas.length){alert("Please select at least one body area.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const total=window.naadivedaCalculateCarePrice?window.naadivedaCalculateCarePrice():Number(plan.dataset.price||0);
+ const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
+ if(!care||care.total===null){alert("Essential Oil Care allows up to 57 area points. Remove some selected areas or choose Complete / Customised Oil Care.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ const total=care.total;
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
 *Home Visit Location:* ${val("a_location")}
@@ -1897,25 +1912,31 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 (function(){
  const form=document.getElementById("appointmentBookingForm");if(!form)return;
  const weights={"Head / Scalp":7,"Neck":5,"Shoulders":7,"Upper Back":12,"Lower Back / Waist":12,"Arms / Hands":10,"Abdomen":7,"Hips":8,"Thighs":10,"Knees":5,"Legs / Calves":11,"Feet":6};
+ const ESSENTIAL_PRICE=1999, FULL_PRICE=3499, ESSENTIAL_MAX_POINTS=57;
  const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
  const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')];
  const full=areaInputs.find(x=>x.value==="Full Body");
  function selectedAreas(){return areaInputs.filter(x=>x.checked).map(x=>x.value);}
- function customPrice(){
-  const chosen=selectedAreas();
-  if(chosen.includes("Full Body"))return 3499;
-  const points=chosen.reduce((sum,name)=>sum+(weights[name]||0),0);
-  return Math.round(3499*points/100);
- }
+ function selectedPoints(){const chosen=selectedAreas();return chosen.includes("Full Body")?100:chosen.reduce((sum,name)=>sum+(weights[name]||0),0);}
+ function selectedPlan(){return form.querySelector('input[name="a_plan"]:checked');}
  function calculate(){
-  const plan=form.querySelector('input[name="a_plan"]:checked');
-  const total=!plan?0:plan.value==="Complete / Customised Oil Care Package"?customPrice():Number(plan.dataset.price||0);
+  const plan=selectedPlan(),areas=selectedAreas(),points=selectedPoints();
+  const essential=plan&&plan.value==="Essential Oil Care Package";
+  const invalidEssential=!!(essential&&(areas.includes("Full Body")||points>ESSENTIAL_MAX_POINTS));
+  const total=!plan?0:invalidEssential?null:essential?ESSENTIAL_PRICE:Math.round(FULL_PRICE*points/100);
   const name=document.getElementById("selectedPlanName"),price=document.getElementById("serviceTotal");
-  if(name)name.textContent=plan?(plan.value==="Complete / Customised Oil Care Package"?plan.value+" · "+selectedAreas().length+" area(s)":plan.value):"Please select one care plan.";
-  if(price)price.textContent=money(total);
+  const pointNode=document.getElementById("selectedAreaPoints"),note=document.getElementById("pricingRuleMessage");
+  if(name)name.textContent=plan?plan.value:"Please select one care plan.";
+  if(price)price.textContent=total===null?"Adjust body areas":money(total);
+  if(pointNode)pointNode.textContent=points+" / 100 points";
+  if(note){
+   note.textContent=!plan?"Choose a care plan to calculate your amount.":invalidEssential?"Essential Plan allows up to 57 area points. Remove some areas or choose Complete / Customised Plan.":essential?"Fixed Essential package price. Selected areas must remain within 57 points.":"Custom price = ₹3,499 × selected area points ÷ 100, rounded to the nearest rupee.";
+   note.dataset.invalid=invalidEssential?"true":"false";
+  }
   return total;
  }
  window.naadivedaCalculateCarePrice=calculate;
+ window.naadivedaCareSelection=()=>({plan:selectedPlan()?.value||"",areas:selectedAreas(),points:selectedPoints(),total:calculate()});
  form.addEventListener("change",e=>{
   if(e.target.matches('input[name="a_plan"]')||e.target.matches('input[name="a_areas"]')){
    if(e.target===full&&full.checked){areaInputs.forEach(x=>{if(x!==full)x.checked=false;});}
