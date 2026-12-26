@@ -2130,7 +2130,7 @@ function calculate(){
  const raw=1999+areaExtra+addonExtra;
  const packagePrice=all?3499:Math.min(3499,Math.max(1999,raw));
  // Volume pricing prioritises Basic Care group bookings. Anchor rates are set for 1, 2, 3, 5 and 10 people; other group sizes are interpolated.
- const basicAnchors=[{n:1,p:1999},{n:2,p:1799},{n:3,p:1499},{n:5,p:999},{n:10,p:499}];
+ const basicAnchors=[{n:1,p:1999},{n:2,p:1799},{n:3,p:1499},{n:5,p:1099},{n:10,p:599}];
  function basicRate(n){
   for(let i=1;i<basicAnchors.length;i++){
    const a=basicAnchors[i-1],b=basicAnchors[i];
@@ -2139,7 +2139,7 @@ function calculate(){
   return 499;
  }
  const basicGroupRate=basicRate(count);
- const fullBodyGroupRate=3499-(1999-basicGroupRate)*(999/1500);
+ const fullBodyGroupRate=3499-(1999-basicGroupRate)*(999/1400);
  const perPerson=basicGroupRate+(packagePrice-1999)*(fullBodyGroupRate-basicGroupRate)/1500;
  const roundedPerPerson=Math.round(perPerson),total=roundedPerPerson*count,advance=Math.ceil(total/2),balance=total-advance;
  const genderField=document.getElementById("groupGenderField");
