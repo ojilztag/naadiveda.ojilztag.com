@@ -2139,7 +2139,7 @@ function calculate(){
   return 499;
  }
  const basicGroupRate=basicRate(count);
- const fullBodyGroupRate=basicGroupRate+(count===1?0:501*(count-1)/9);
+ const fullBodyGroupRate=3499-(1999-basicGroupRate)*(999/1500);
  const perPerson=basicGroupRate+(packagePrice-1999)*(fullBodyGroupRate-basicGroupRate)/1500;
  const roundedPerPerson=Math.round(perPerson),total=roundedPerPerson*count,advance=Math.ceil(total/2),balance=total-advance;
  const genderField=document.getElementById("groupGenderField");
