@@ -1528,7 +1528,7 @@ function submitAppointment(event){
  if(!areas.length){alert("Please select at least one body area.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||care.total===null){alert("Essential Oil Care allows up to 57 area points. Remove some selected areas or choose Complete / Customised Oil Care.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(!care||care.total===null){alert("Essential Oil Care allows up to 58 area points. Remove some selected areas or choose Complete / Customised Oil Care.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
  const total=care.total;
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
@@ -1913,7 +1913,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 (function(){
  const form=document.getElementById("appointmentBookingForm");if(!form)return;
  const weights={"Head / Scalp":7,"Neck":5,"Shoulders":7,"Upper Back":12,"Lower Back / Waist":12,"Arms / Hands":10,"Abdomen":7,"Hips":8,"Thighs":10,"Knees":5,"Legs / Calves":11,"Feet":6};
- const ESSENTIAL_PRICE=1999, FULL_PRICE=3499, ESSENTIAL_MAX_POINTS=57;
+ const ESSENTIAL_PRICE=1999, FULL_PRICE=3499, ESSENTIAL_MAX_POINTS=58;
  const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
  const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')];
  const full=areaInputs.find(x=>x.value==="Full Body");
@@ -1931,7 +1931,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   if(price)price.textContent=total===null?"Adjust body areas":money(total);
   if(pointNode)pointNode.textContent=points+" / 100 points";
   if(note){
-   note.textContent=!plan?"Choose a care plan to calculate your amount.":invalidEssential?"Essential Plan allows up to 57 area points. Remove some areas or choose Complete / Customised Plan.":essential?"Fixed Essential package price. Selected areas must remain within 57 points.":"Custom price = ₹3,499 × selected area points ÷ 100, rounded to the nearest rupee.";
+   note.textContent=!plan?"Choose a care plan to calculate your amount.":invalidEssential?"Essential Plan allows up to 58 area points. Remove some areas or choose Complete / Customised Plan.":essential?"Fixed Essential package price. Selected areas must remain within 58 points.":"Custom price = ₹3,499 × selected area points ÷ 100, rounded to the nearest rupee.";
    note.dataset.invalid=invalidEssential?"true":"false";
   }
   return total;
