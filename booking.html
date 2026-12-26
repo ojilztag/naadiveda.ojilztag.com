@@ -1741,6 +1741,7 @@ function submitAppointment(event){
 *Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *People:* ${care.people}
+*Booking category:* ${care.familyEligible?"Same Household Full Body Offer":"General Group Booking"}
 ${care.people>1?`*Group composition:* ${care.men} men, ${care.women} women\n`:``}
 *Under-18 enquiries:* Separate process with parent / legal guardian permission required
 *Selected services per person:*
@@ -1759,7 +1760,7 @@ ${itemLines}
 *Coordinator consent:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. This does not replace each participant’s individual consent.
 *Travel:* No separate charge below 60 km from the centre. At 60 km and above, actual travel charges are discussed and agreed before confirmation.
 
-*Pricing rule:* \n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. Group rates apply only to 2–10 people under one coordinator at the same location and visit. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is not deducted from the service total.`;
+*Pricing rule:* \n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. General group rates follow the existing volume-based pricing. The Same Household Offer is only for genuine family members sharing one household and service address, and only for Full Body Care. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is not deducted from the service total.`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your enquiry details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
