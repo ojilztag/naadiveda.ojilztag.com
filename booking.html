@@ -1756,7 +1756,7 @@ ${care.familyEligible?"*Family offer total:* "+moneyForMessage(care.total):"*Est
 *Coordinator consent:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. This does not replace each participant’s individual consent.
 *Travel:* No separate charge below 60 km from the centre. At 60 km and above, actual travel charges are discussed and agreed before confirmation.
 
-*Pricing rule:* \n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. General group rates follow the existing volume-based pricing. The Same Household Offer is for genuine family members sharing one household and service address, for Full Body Care only: ₹1,999 covers up to four people (one paid + three free); each additional person is ₹499. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is calculated from the final booking total.`;
+*Pricing rule:* \n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. General Booking: Partial / Selected Care is ₹1,999 per person; Full Body Care is ₹3,499 per person. Multiply the per-person price by the number of people. The Same Household Offer is for genuine family members sharing one household and service address, for Full Body Care only: ₹1,999 covers up to four people (one paid + three free); each additional person is ₹499. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is calculated from the final booking total.`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your enquiry details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
@@ -2171,7 +2171,7 @@ function calculate(){
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
-form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],#a_group_size,,,#a_booking_category,#a_household_confirm'))calculate();});
+form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],#a_group_size,#a_booking_category,#a_household_confirm'))calculate();});
 sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
 })();
 </script>
