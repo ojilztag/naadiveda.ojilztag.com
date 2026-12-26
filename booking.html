@@ -2100,8 +2100,9 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  function calculate(){
   const selected=chosenAreas(),addons=chosenAddons(),count=Math.max(1,Math.min(10,Number(people?.value)||1));
   const allAreas=areas.length>0&&selected.length===areas.length;
-  const areaLineItems=selected.map(name=>({name,price:areaPrices[name]?.essential||0}));
-  const addonTotal=addons.reduce((a,x)=>a+x.price,0);
+  const areaLineItems=selected.map(name=>({name,price:areaPrices[name]?.[allAreas?"complete":"essential"]||0}));
+  const displayedAddons=addons.map(x=>({...x,displayPrice:allAreas?0:x.price,included:allAreas}));
+  const addonTotal=allAreas?0:addons.reduce((a,x)=>a+x.price,0);
   const selectedSubtotal=areaLineItems.reduce((a,x)=>a+x.price,0)+addonTotal;
   // The full combined care price is a hard ceiling, not an amount to add to component prices.
   // Selecting all 12 body areas automatically fixes the per-person price at ₹3,499,
@@ -2114,10 +2115,10 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const groupTotal=perPerson*count,advance=Math.ceil(groupTotal/2),balance=groupTotal-advance;
   const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
   if(breakdown){
-   const lines=[...areaLineItems,...addons];
+   const lines=[...areaLineItems,...displayedAddons];
    breakdown.innerHTML=
     '<div class="price-summary-head"><span>SELECTED CARE</span><strong>'+(isFullPackage?'Complete Full Body Care · all-inclusive':(selected.length?'Selected Care':'Choose body areas or services'))+'</strong></div>'+
-    (lines.length?'<div class="price-item-list">'+lines.map(x=>'<div class="price-item"><span>'+x.name+'</span><strong>'+money(x.price)+'</strong></div>').join('')+'</div>':'<p>Select body areas or additional care services to view your estimate.</p>')+
+    (lines.length?'<div class="price-item-list">'+lines.map(x=>'<div class="price-item"><span>'+x.name+(x.included?' · Included':'')+'</span><strong>'+(x.included?'Included':money(x.price))+'</strong></div>').join('')+'</div>':'<p>Select body areas or additional care services to view your estimate.</p>')+
     (packageAdjustment?'<div class="price-discount"><span>Combined care package adjustment</span><strong>− '+money(packageAdjustment)+'</strong></div>':'')+
     '<div class="price-subtotal"><span>'+(isFullPackage?'Complete Full Body package · one person':'Core Care package · one person')+'</span><strong>'+money(packagePrice)+'</strong></div>'+
     '<div class="price-discount"><span>Group benefit · one person</span><strong>− '+money(discountPerPerson)+'</strong></div>'+
@@ -2125,7 +2126,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
     '<div class="price-group-count"><span>Group size</span><strong>'+count+' '+(count===1?'person':'people')+'</strong></div>'+
     '<p class="booking-price-note">Single-person Core Care starts at ₹1,999. Complete Full Body Care, including the listed care components, is capped at ₹3,499 per person. Selected component rates are not added on top of the package price.</p>';
   }
-  if(totalEl)totalEl.textContent?(selected.length||addons.length)?money(groupTotal):"—":"";
+  if(totalEl)totalEl.textContent=(selected.length||addons.length)?money(groupTotal):"—";
   const summary=form.querySelector(".service-selection-summary");
   if(summary){
    let pay=summary.querySelector(".group-payment-summary");
