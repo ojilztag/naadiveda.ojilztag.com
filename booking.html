@@ -1459,8 +1459,6 @@ body{padding-top:82px!important}
  <div class="service-selection-summary" aria-live="polite">
   <div id="selectedAreaPriceBreakdown" class="selected-area-price-breakdown"><p>Select body areas to view your care type and price.</p></div>
   <div class="service-total-line"><span>Service Total</span><strong id="serviceTotal">—</strong></div>
-  <div class="service-advance-line"><span>50% Advance to Confirm</span><strong id="serviceAdvance">—</strong></div>
-  <div class="service-balance-line"><span>Balance After Service</span><strong id="serviceBalance">—</strong></div>
   <small>Travel charges, if applicable, are assessed separately and confirmed before the appointment. / ബാധകമായ യാത്രാചെലവ് പ്രത്യേകം മുൻകൂട്ടി അറിയിക്കും.</small>
  </div>
 </div>
@@ -1607,7 +1605,7 @@ function submitAppointment(event){
  const areas=care?care.areas:selectedValues("a_areas");
  if(!areas.length||!care){alert("Please select at least one body area.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const total=care.total,advance=care.advance,balance=care.balance;
+ const total=care.total;
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
 *Home Visit Location:* ${val("a_location")}
@@ -1989,32 +1987,48 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 </style>
 <script id="naadiveda-care-pricing-20261226">
 (function(){
- const form=document.getElementById("appointmentBookingForm");if(!form)return;
- const areaRates={"Head / Scalp":{essential:195,complete:341},"Neck":{essential:147,complete:257},"Shoulders":{essential:146,complete:256},"Upper Back":{essential:146,complete:257},"Lower Back / Waist":{essential:146,complete:256},"Arms / Hands":{essential:195,complete:341},"Abdomen":{essential:195,complete:341},"Hips":{essential:195,complete:341},"Thighs":{essential:195,complete:341},"Knees":{essential:195,complete:341},"Legs / Calve<script id="naadiveda-care-pricing-20261226">
-(function(){
- const form=document.getElementById("appointmentBookingForm");if(!form)return;
- const inputs=[...form.querySelectorAll('input[name="a_areas"]')],full=inputs.find(x=>x.value==="Full Body"),individual=inputs.filter(x=>x!==full);
- const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
- function selectedAreas(){return individual.filter(x=>x.checked).map(x=>x.value);}
- function isFullBody(){return !!(individual.length&&individual.every(x=>x.checked));}
+ "use strict";
+ const form=document.getElementById("appointmentBookingForm");
+ if(!form)return;
+ const inputs=Array.from(form.querySelectorAll('input[name="a_areas"]'));
+ const full=inputs.find(input=>input.value==="Full Body");
+ const individual=inputs.filter(input=>input!==full);
+ const money=value=>"₹"+Number(value).toLocaleString("en-IN",{maximumFractionDigits:0});
+ const selectedAreas=()=>individual.filter(input=>input.checked).map(input=>input.value);
+ const isFullBody=()=>individual.length>0&&individual.every(input=>input.checked);
  function calculate(){
-  const areas=selectedAreas(),fullSelected=isFullBody();
+  const areas=selectedAreas();
+  const fullSelected=isFullBody();
   const breakdown=document.getElementById("selectedAreaPriceBreakdown");
-  const totalEl=document.getElementById("serviceTotal"),advanceEl=document.getElementById("serviceAdvance"),balanceEl=document.getElementById("serviceBalance");
-  if(!areas.length){if(breakdown)breakdown.innerHTML="<p>Select one or more body areas to view your service price.</p>";if(totalEl)totalEl.textContent="—";if(advanceEl)advanceEl.textContent="—";if(balanceEl)balanceEl.textContent="—";return null;}
-  const total=fullSelected?3499:1999,advance=total/2,balance=total-advance;
-  const chips=areas.map(name=>'<span class="selected-area-chip">'+name+'</span>').join("");
+  const totalEl=document.getElementById("serviceTotal");
+  if(!areas.length){
+   if(breakdown)breakdown.innerHTML="<p>Select one or more body areas to view your service price.</p>";
+   if(totalEl)totalEl.textContent="—";
+   return null;
+  }
+  const total=fullSelected?3499:1999;
   const careType=fullSelected?"Full Body Oil Care":"Partial / Selected Body Oil Care";
-  if(breakdown)breakdown.innerHTML='<div class="selected-care-type"><span>Selected Care</span><strong>'+careType+'</strong></div><div class="selected-care-areas"><span>Included Body Areas</span><div class="selected-area-chips">'+chips+'</div></div>';
+  const chips=areas.map(name=>'<span class="selected-area-chip">'+name+'</span>').join("");
+  if(breakdown){
+   breakdown.innerHTML='<div class="selected-care-type"><span>Selected Care</span><strong>'+careType+'</strong></div><div class="selected-care-areas"><span>Included Body Areas</span><div class="selected-area-chips">'+chips+'</div></div>';
+  }
   if(totalEl)totalEl.textContent=money(total);
-  if(advanceEl)advanceEl.textContent=money(advance);
-  if(balanceEl)balanceEl.textContent=money(balance);
-  return {plan:careType,areas,total,advance,balance,fullBody:fullSelected};
+  return {plan:careType,areas,total,fullBody:fullSelected};
  }
  function syncFullBody(){if(full)full.checked=isFullBody();}
  window.naadivedaCalculateCarePrice=calculate;
  window.naadivedaCareSelection=calculate;
- form.addEventListener("change",e=>{if(e.target===full){individual.forEach(x=>x.checked=full.checked);calculate();return;}if(e.target.matches('input[name="a_areas"]')){syncFullBody();calculate();}});
- syncFullBody();calculate();window.addEventListener("pageshow",()=>{syncFullBody();calculate();});
+ form.addEventListener("change",event=>{
+  if(!event.target.matches('input[name="a_areas"]'))return;
+  if(event.target===full){
+   individual.forEach(input=>{input.checked=full.checked;});
+  }else{
+   syncFullBody();
+  }
+  calculate();
+ });
+ syncFullBody();
+ calculate();
+ window.addEventListener("pageshow",()=>{syncFullBody();calculate();});
 })();
 </script>
