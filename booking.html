@@ -2143,7 +2143,11 @@ function calculate(){
  const perPerson=basicGroupRate+(packagePrice-1999)*(fullBodyGroupRate-basicGroupRate)/1500;
  const roundedPerPerson=Math.round(perPerson),total=roundedPerPerson*count,advance=Math.ceil(total/2),balance=total-advance;
  const genderField=document.getElementById("groupGenderField");
- const validGender=count===1||(m+w)===count;\n if(genderField)genderField.hidden=count===1;\n if(men)men.required=count>1;\n if(women)women.required=count>1;\n if(count===1){if(men)men.value="0";if(women)women.value="0";}
+ const validGender=count===1||(m+w)===count;
+ if(genderField)genderField.hidden=count===1;
+ if(men)men.required=count>1;
+ if(women)women.required=count>1;
+ if(count===1){if(men)men.value="0";if(women)women.value="0";}
  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
  if(breakdown){
   const picked=selected.length||addons.length;
