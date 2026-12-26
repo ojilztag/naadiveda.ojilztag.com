@@ -1504,6 +1504,12 @@ body{padding-top:82px!important}
 </style><style id="booking-price-cap-clean-v3">
 #appointmentBookingForm .booking-price-note{margin:12px 0 0;padding:11px 12px;background:#f5f7ed;border-left:3px solid #b89b55;border-radius:7px;color:#405447;font-size:12px;line-height:1.55}
 #appointmentBookingForm .price-item-list{margin-bottom:10px}
+</style><style id="naadiveda-modern-group-selection-v1">
+#appointmentBookingForm .gender-count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+#appointmentBookingForm .gender-count-grid label{display:grid;gap:7px;padding:12px;border:1px solid #dce6d9;border-radius:13px;background:#f7faf5;color:#244c34;font-weight:750;font-size:13px}
+#appointmentBookingForm .gender-count-grid select{width:100%;min-width:0}
+#appointmentBookingForm #a_care_level{border:1px solid #b9ceb5;background:#f4f8f0;font-weight:750}
+@media(max-width:560px){#appointmentBookingForm .gender-count-grid{grid-template-columns:1fr 1fr}#appointmentBookingForm .gender-count-grid label:last-child{grid-column:1/-1}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Submit one enquiry as the group coordinator for 1–10 people attending at the same location and visit. Select the body areas and additional care services needed; the estimated package and group price are calculated automatically. Each participant’s suitability and consent are confirmed separately.</p>
@@ -1519,8 +1525,12 @@ body{padding-top:82px!important}
 <h3>02 · Group Booking Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_group_size">Number of People *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One coordinator · Same location · Same visit. Single-person bookings retain standard rates.</small></div>
-<div class="field"><label>Group Care Selection</label><p class="booking-form-note">The same selected care items and body areas are used to estimate the rate for each participant. Individual suitability, needs and consent are checked separately before confirmation.</p></div>
-</div><h3>03 · Body Areas of Interest</h3>
+<div class="field"><label>Group Gender Count *</label><div class="gender-count-grid">
+<label for="a_men_count">Men / പുരുഷന്മാർ<select id="a_men_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+<label for="a_women_count">Women / സ്ത്രീകൾ< select id="a_women_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+<label for="a_unspecified_count">Not specified / വ്യക്തമല്ല<select id="a_unspecified_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+</div><small>Men + Women + Not specified must equal the total group size. Gender count is for visit planning only; it does not change the service price.</small></div>
+<div class="field"><label for="a_care_level">Care Level / പരിചരണ ഘട്ടം *</label><select id="a_care_level" required><option value="basic" selected>Basic Care · included in ₹1,999</option><option value="extended">Extended Care · +₹500</option><option value="advanced">Advanced Care · +₹1,000</option></select><small>Choose based on additional session time and selected care needs. Health conditions are reviewed for suitability; diagnosis alone does not add a charge.</small></div><h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
 <details class="booking-options" open><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice booking-full-body"><input type="checkbox" name="a_areas" value="Full Body"><span><strong>Full Body</strong><small>Includes all listed body areas · Full Body Care</small></span></label>
@@ -1540,10 +1550,10 @@ body{padding-top:82px!important}
 <h3>04 · Additional Care Services</h3>
 <p class="booking-form-note">Select only the additional services you want included. These are separately priced per person; health concerns below are for suitability review and do not create automatic surcharges.</p>
 <details class="booking-options" open><summary>Choose Additional Services <span>(Optional · Tap to expand)</span></summary><div class="booking-choice-grid">
-<label class="booking-choice"><input type="checkbox" name="a_addons" value="Traditional Nadi Care" data-price="399"><span><strong>Traditional Nadi Care</strong><small>₹399 per person</small></span></label>
-<label class="booking-choice"><input type="checkbox" name="a_addons" value="Mudra Therapy" data-price="249"><span><strong>Mudra Therapy</strong><small>₹249 per person</small></span></label>
-<label class="booking-choice"><input type="checkbox" name="a_addons" value="Acupressure Care" data-price="399"><span><strong>Acupressure Care</strong><small>₹399 per person</small></span></label>
-<label class="booking-choice"><input type="checkbox" name="a_addons" value="Additional THEE THYLAM Oil Care" data-price="299"><span><strong>Additional THEE THYLAM Oil Care</strong><small>₹299 per person · For an additional oil-care session</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_addons" value="Traditional Nadi Care" data-price="299"><span><strong>Traditional Nadi Care</strong><small>₹299 per person</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_addons" value="Mudra Therapy" data-price="199"><span><strong>Mudra Therapy</strong><small>₹199 per person</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_addons" value="Acupressure Care" data-price="299"><span><strong>Acupressure Care</strong><small>₹299 per person</small></span></label>
+<label class="booking-choice"><input type="checkbox" name="a_addons" value="Additional THEE THYLAM Oil Care" data-price="199"><span><strong>Additional THEE THYLAM Oil Care</strong><small>₹199 per person · For an additional oil-care session</small></span></label>
 </div></details>
 <div class="service-picker" id="servicePicker">
  <div class="service-picker-heading"><strong>Your Selected Care &amp; Price</strong><span lang="ml">തിരഞ്ഞെടുത്ത സേവനവും നിരക്കും</span></div>
@@ -1693,7 +1703,7 @@ function submitAppointment(event){
  const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const concerns=selectedValues("a_concerns");
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}
+ if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}\n if(!care.genderValid){alert("Men + Women + Not specified must equal the selected group size.");return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
  const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name+": "+(x.included?"Included in Full Body package":moneyForMessage(x.price))).join("\n");
  const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
@@ -1703,7 +1713,7 @@ function submitAppointment(event){
 *People:* ${care.people}
 *Selected services per person:*
 ${itemLines}
-*Care subtotal per person:* ${moneyForMessage(care.subtotalPerPerson)}
+*Package estimate per person:* ${moneyForMessage(care.packagePrice)}
 *Group benefit per person:* ${moneyForMessage(care.discountPerPerson)}
 *Estimated per-person amount:* ${moneyForMessage(care.perPerson)}
 *Group Service Total:* ${moneyForMessage(care.total)}
@@ -1719,7 +1729,7 @@ ${itemLines}
 *Coordinator consent:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. This does not replace each participant’s individual consent.
 *Travel:* No separate charge below 60 km from the centre. At 60 km and above, actual travel charges are discussed and agreed before confirmation.
 
-*Package rule:* Core Care is capped at ₹1,999 per person; Complete Full Body Care is ₹3,499 per person including the listed care components. Component rates are not charged on top of the package ceiling.\n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. Group rates apply only to 2–10 people under one coordinator at the same location and visit. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is not deducted from the service total.`;
+*Pricing rule:* Basic Care starts at ₹1,999. Selected additional areas and care levels increase the estimate step by step, up to ₹3,499 per person. Gender counts are for visit planning only and do not change pricing.\n\n*Important:* This is an enquiry and estimate, not a confirmed appointment. Group rates apply only to 2–10 people under one coordinator at the same location and visit. Selected care is an estimate for each participant; individual needs, suitability and consent will be checked separately. Final price, availability and travel charges are confirmed before payment. The 50% advance is not deducted from the service total.`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your enquiry details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
@@ -2077,70 +2087,49 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
 }
 </style>
-<script id="naadiveda-care-pricing-engine-v3">
+<script id="naadiveda-care-pricing-engine-v4">
 (function(){
- "use strict";
- const form=document.getElementById("appointmentBookingForm");if(!form)return;
- const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')];
- const full=areaInputs.find(x=>x.value==="Full Body");
- const areas=areaInputs.filter(x=>x!==full);
- const people=document.getElementById("a_group_size");
- const areaPrices={
- "Head / Scalp":{essential:195,complete:341},"Neck":{essential:147,complete:257},
- "Shoulders":{essential:146,complete:256},"Upper Back":{essential:146,complete:257},
- "Lower Back / Waist":{essential:146,complete:256},"Arms / Hands":{essential:195,complete:341},
- "Abdomen":{essential:195,complete:341},"Hips":{essential:195,complete:341},
- "Thighs":{essential:195,complete:341},"Knees":{essential:195,complete:341},
- "Legs / Calves":{essential:122,complete:214},"Feet":{essential:122,complete:213}
- };
- const INCLUDED=["Traditional Nadi Care","Mudra Therapy","Acupressure Care","Additional THEE THYLAM Oil Care"];
- const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
- const chosenAreas=()=>areas.filter(x=>x.checked).map(x=>x.value);
- const chosenAddons=()=>[...form.querySelectorAll('input[name="a_addons"]:checked')].map(x=>({name:x.value,price:Number(x.dataset.price)||0}));
- function calculate(){
-  const selected=chosenAreas(),addons=chosenAddons(),count=Math.max(1,Math.min(10,Number(people?.value)||1));
-  const allAreas=areas.length>0&&selected.length===areas.length;
-  const areaLineItems=selected.map(name=>({name,price:areaPrices[name]?.[allAreas?"complete":"essential"]||0}));
-  const displayedAddons=addons.map(x=>({...x,displayPrice:allAreas?0:x.price,included:allAreas}));
-  const addonTotal=allAreas?0:addons.reduce((a,x)=>a+x.price,0);
-  const selectedSubtotal=areaLineItems.reduce((a,x)=>a+x.price,0)+addonTotal;
-  // The full combined care price is a hard ceiling, not an amount to add to component prices.
-  // Selecting all 12 body areas automatically fixes the per-person price at ₹3,499,
-  // with all listed core therapies/add-ons included. No double charging.
-  const isFullPackage=allAreas;
-  const packagePrice=isFullPackage?3499:Math.min(1999,selectedSubtotal);
-  const packageAdjustment=Math.max(0,selectedSubtotal-packagePrice);
-  const discountPerPerson=count===1?0:Math.min(49*(count-1),Math.floor(packagePrice*.25));
-  const perPerson=Math.max(0,packagePrice-discountPerPerson);
-  const groupTotal=perPerson*count,advance=Math.ceil(groupTotal/2),balance=groupTotal-advance;
-  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
-  if(breakdown){
-   const lines=[...areaLineItems,...displayedAddons];
-   breakdown.innerHTML=
-    '<div class="price-summary-head"><span>SELECTED CARE</span><strong>'+(isFullPackage?'Complete Full Body Care · all-inclusive':(selected.length?'Selected Care':'Choose body areas or services'))+'</strong></div>'+
-    (lines.length?'<div class="price-item-list">'+lines.map(x=>'<div class="price-item"><span>'+x.name+(x.included?' · Included':'')+'</span><strong>'+(x.included?'Included':money(x.price))+'</strong></div>').join('')+'</div>':'<p>Select body areas or additional care services to view your estimate.</p>')+
-    (packageAdjustment?'<div class="price-discount"><span>Combined care package adjustment</span><strong>− '+money(packageAdjustment)+'</strong></div>':'')+
-    '<div class="price-subtotal"><span>'+(isFullPackage?'Complete Full Body package · one person':'Core Care package · one person')+'</span><strong>'+money(packagePrice)+'</strong></div>'+
-    '<div class="price-discount"><span>Group benefit · one person</span><strong>− '+money(discountPerPerson)+'</strong></div>'+
-    '<div class="price-per-person"><span>Final price · one person</span><strong>'+money(perPerson)+'</strong></div>'+
-    '<div class="price-group-count"><span>Group size</span><strong>'+count+' '+(count===1?'person':'people')+'</strong></div>'+
-    '<p class="booking-price-note">Single-person Core Care starts at ₹1,999. Complete Full Body Care, including the listed care components, is capped at ₹3,499 per person. Selected component rates are not added on top of the package price.</p>';
-  }
-  if(totalEl)totalEl.textContent=(selected.length||addons.length)?money(groupTotal):"—";
-  const summary=form.querySelector(".service-selection-summary");
-  if(summary){
-   let pay=summary.querySelector(".group-payment-summary");
-   if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
-   pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(groupTotal)+'</strong></div><div class="service-advance-line"><span>Advance payable after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(perPerson)+' per person · '+count+' '+(count===1?'person':'people')+'. Advance is a payment amount, not a discount. Travel, if applicable, is separate.</small>';
-  }
-  return {areas:selected,areaItems:areaLineItems,addons:displayedAddons,subtotalPerPerson:selectedSubtotal,packageAdjustment,packagePrice,discountPerPerson,perPerson,people:count,total:groupTotal,advance,balance,fullBody:isFullPackage};
+"use strict";
+const form=document.getElementById("appointmentBookingForm");if(!form)return;
+const areas=[...form.querySelectorAll('input[name="a_areas"]')].filter(x=>x.value!=="Full Body");
+const full=form.querySelector('input[name="a_areas"][value="Full Body"]');
+const group=document.getElementById("a_group_size"),men=document.getElementById("a_men_count"),women=document.getElementById("a_women_count"),unspecified=document.getElementById("a_unspecified_count"),level=document.getElementById("a_care_level");
+const prices={"Head / Scalp":146,"Neck":110,"Shoulders":110,"Upper Back":111,"Lower Back / Waist":110,"Arms / Hands":146,"Abdomen":146,"Hips":146,"Thighs":146,"Knees":146,"Legs / Calves":92,"Feet":91};
+const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+function calculate(){
+ const selected=areas.filter(x=>x.checked).map(x=>x.value),addons=[...form.querySelectorAll('input[name="a_addons"]:checked')].map(x=>({name:x.value,price:Number(x.dataset.price)||0}));
+ const count=Math.max(1,Math.min(10,Number(group?.value)||1)),m=Number(men?.value)||0,w=Number(women?.value)||0,u=Number(unspecified?.value)||0;
+ const all=areas.length>0&&selected.length===areas.length;
+ const areaExtra=selected.reduce((sum,name)=>sum+(prices[name]||0),0);
+ const levelExtra=({basic:0,extended:500,advanced:1000})[level?.value]||0;
+ const addonExtra=addons.reduce((sum,x)=>sum+x.price,0);
+ const raw=1999+areaExtra+levelExtra+addonExtra;
+ const packagePrice=all?3499:Math.min(3499,raw);
+ const capped=raw-packagePrice;
+ const discount=count===1?0:Math.min(Math.floor((count-1)*35),Math.floor(packagePrice*.12));
+ const perPerson=packagePrice-discount,total=perPerson*count,advance=Math.ceil(total/2),balance=total-advance;
+ const validGender=(m+w+u)===count;
+ const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
+ if(breakdown){
+ const lines=[{name:"Basic Care",price:1999},...selected.map(name=>({name:"Additional area · "+name,price:prices[name]||0})),{name:"Care level · "+(level?.selectedOptions[0]?.textContent||"Basic"),price:levelExtra},...addons.map(x=>x)];
+ breakdown.innerHTML='<div class="price-item-list">'+lines.map(x=>'<div class="price-item"><span>'+x.name+'</span><strong>'+money(x.price)+'</strong></div>').join("")+'</div>'+
+ (capped?'<div class="price-discount"><span>Full Body package limit adjustment</span><strong>− '+money(capped)+'</strong></div>':'')+
+ '<div class="price-subtotal"><span>Selected care · one person</span><strong>'+money(packagePrice)+'</strong></div>'+
+ '<div class="price-discount"><span>Group benefit · one person</span><strong>− '+money(discount)+'</strong></div>'+
+ '<div class="price-per-person"><span>Final price · one person</span><strong>'+money(perPerson)+'</strong></div>'+
+ '<div class="price-group-count"><span>Group composition</span><strong>'+m+' men · '+w+' women · '+u+' not specified</strong></div>'+
+ '<p class="booking-price-note">Basic Care starts at ₹1,999. Selected additional areas and care levels increase the estimate step by step, up to ₹3,499 per person. Gender count is used only for visit planning and never changes price. Health diagnosis alone does not create a surcharge.</p>';
  }
- function syncFull(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
- window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
- form.addEventListener("change",e=>{
-  if(e.target.matches('input[name="a_areas"]')){if(e.target===full)areas.forEach(x=>x.checked=full.checked);else syncFull();}
-  if(e.target.matches('input[name="a_areas"],input[name="a_addons"],#a_group_size'))calculate();
- });
- syncFull();calculate();window.addEventListener("pageshow",()=>{syncFull();calculate();});
+ if(totalEl)totalEl.textContent=(selected.length||addons.length)?money(total):"—";
+ const summary=form.querySelector(".service-selection-summary");
+ if(summary){let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
+ pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(perPerson)+' per person · '+count+' people. Gender count '+(validGender?'matches group size':'must total '+count)+'. Travel, if applicable, is separate.</small>';
+ }
+ return {areas:selected,addons,perPerson,people:count,total,advance,balance,packagePrice,discountPerPerson:discount,men:m,women:w,unspecified:u,genderValid:validGender,careLevel:level?.value||"basic"};
+}
+function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
+window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
+form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],input[name="a_addons"],#a_group_size,#a_men_count,#a_women_count,#a_unspecified_count,#a_care_level'))calculate();});
+sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
 })();
 </script>
