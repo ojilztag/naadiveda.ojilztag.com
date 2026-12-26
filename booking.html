@@ -1729,7 +1729,7 @@ function submitAppointment(event){
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
  if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}\n if(!care.genderValid){alert("Men + Women must equal the selected group size.");return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name+": "+(x.included?"Included in Full Body package":moneyForMessage(x.price))).join("\n");
+ const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name).join("\n");
  const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
 *Coordinator:* ${val("a_name")}
 *Location:* ${val("a_location")}
@@ -1739,9 +1739,7 @@ function submitAppointment(event){
 *Under-18 enquiries:* Separate process with parent / legal guardian permission required
 *Selected services per person:*
 ${itemLines}
-*Selected services estimate per person:* ${moneyForMessage(care.packagePrice)}
-*Group benefit per person:* ${moneyForMessage(care.discountPerPerson)}
-*Estimated per-person amount:* ${moneyForMessage(care.perPerson)}
+*Estimated amount per person:* ${moneyForMessage(care.perPerson)}
 *Group Service Total:* ${moneyForMessage(care.total)}
 *Advance payable after confirmation (50%):* ${moneyForMessage(care.advance)}
 *Balance after service (50%):* ${moneyForMessage(care.balance)}
