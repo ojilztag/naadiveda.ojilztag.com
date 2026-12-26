@@ -1421,6 +1421,47 @@ body{padding-top:82px!important}
 #appointmentBookingForm .booking-choice>span{min-width:0}
 #appointmentBookingForm .booking-choice strong,#appointmentBookingForm .booking-choice small{overflow-wrap:anywhere}
 @media(max-width:600px){#appointmentBookingForm .booking-choice-grid{grid-template-columns:1fr}#appointmentBookingForm .service-total-line,#appointmentBookingForm .service-advance-line,#appointmentBookingForm .service-balance-line{gap:6px}#appointmentBookingForm .service-total-line span,#appointmentBookingForm .service-advance-line span,#appointmentBookingForm .service-balance-line span{font-size:12px}#appointmentBookingForm .service-advance-line strong,#appointmentBookingForm .service-balance-line strong{font-size:14px}}
+</style><style id="naadiveda-selected-care-mobile-redesign">
+/* Clean, responsive selected-care summary */
+#appointmentBookingForm .service-selection-summary{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
+ width:100%!important;min-width:0!important;padding:clamp(14px,3.5vw,22px)!important;
+ border:1px solid #d8e5d5!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#f4f8f0 0%,#eaf2e6 100%)!important;
+ box-shadow:0 7px 20px rgba(23,75,48,.055)!important;overflow:hidden!important
+}
+#appointmentBookingForm .selected-area-price-breakdown{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important;
+ width:100%!important;min-width:0!important;overflow:visible!important
+}
+#appointmentBookingForm .selected-care-type,
+#appointmentBookingForm .selected-care-areas{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important}
+#appointmentBookingForm .selected-care-type>span,
+#appointmentBookingForm .selected-care-areas>span{font-size:10px!important;letter-spacing:.09em!important;font-weight:850!important;color:#738173!important}
+#appointmentBookingForm .selected-care-type>strong{font-size:clamp(17px,4.4vw,21px)!important;line-height:1.3!important;color:#16452f!important;overflow-wrap:anywhere!important}
+#appointmentBookingForm .selected-area-chips{display:flex!important;flex-flow:row wrap!important;align-items:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important}
+#appointmentBookingForm .selected-area-chip{
+ display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;width:auto!important;max-width:100%!important;
+ min-height:34px!important;padding:7px 11px!important;border:1px solid #d5e1d1!important;border-radius:999px!important;
+ background:#fff!important;color:#31533d!important;font-size:12px!important;line-height:1.35!important;
+ white-space:normal!important;overflow-wrap:anywhere!important
+}
+#appointmentBookingForm .selected-full-body-note{margin:0!important;padding:11px 13px!important;border:1px solid #d5e1d1!important;border-radius:12px!important;background:#fff!important;color:#45604b!important;font-size:13px!important;line-height:1.55!important}
+#appointmentBookingForm .service-total-line{
+ display:flex!important;grid-column:1/-1!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;width:100%!important;min-width:0!important;margin:0!important;padding:13px 0 0!important;
+ border-top:1px solid #cbdac8!important
+}
+#appointmentBookingForm .service-total-line span{font-size:13px!important;font-weight:800!important;color:#536458!important}
+#appointmentBookingForm .service-total-line strong{font-size:clamp(26px,7vw,34px)!important;line-height:1.1!important;color:#145335!important;white-space:nowrap!important}
+#appointmentBookingForm .service-selection-summary>small{display:block!important;width:100%!important;margin:0!important;color:#667568!important;font-size:11px!important;line-height:1.6!important}
+@media(max-width:600px){
+ #appointmentBookingForm .service-selection-summary{padding:15px!important;border-radius:17px!important;gap:12px!important}
+ #appointmentBookingForm .selected-area-price-breakdown{gap:12px!important}
+ #appointmentBookingForm .selected-area-chip{font-size:12px!important;padding:7px 10px!important}
+ #appointmentBookingForm .service-total-line{align-items:center!important}
+ #appointmentBookingForm .service-total-line span{font-size:12px!important}
+}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
 <p class="lead">Complete this form to discuss your preferred Mudra Therapy, acupressure or traditional oil-care session with NAADIVEDA. Review the current service rates on the Pricing page before sending your request. All appointment requests are submitted online through WhatsApp. Each person must submit a separate booking request. This ensures that individual consent and health information are recorded correctly.</p>
@@ -2009,7 +2050,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const careType=fullSelected?"Full Body Oil Care":"Partial / Selected Body Oil Care";
   const chips=areas.map(name=>'<span class="selected-area-chip">'+name+'</span>').join("");
   if(breakdown){
-   breakdown.innerHTML='<div class="selected-care-type"><span>Selected Care</span><strong>'+careType+'</strong></div><div class="selected-care-areas"><span>Included Body Areas</span><div class="selected-area-chips">'+chips+'</div></div>';
+   breakdown.innerHTML='<div class="selected-care-type"><span>CARE SELECTED</span><strong>'+careType+'</strong></div><div class="selected-care-areas"><span>AREAS INCLUDED</span>'+(fullSelected?'<p class="selected-full-body-note">All listed body areas are included in this Full Body selection.</p>':'<div class="selected-area-chips">'+chips+'</div>')+'</div>';
   }
   if(totalEl)totalEl.textContent=money(total);
   return {plan:careType,areas,total,fullBody:fullSelected};
