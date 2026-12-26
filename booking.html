@@ -2103,8 +2103,12 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const selected=chosenAreas(), addons=chosenAddons(), count=Math.max(1,Math.min(10,Number(people?.value)||1));
   const allAreas=selected.length===areas.length;
   const areaLineItems=selected.map(name=>({name,price:areaPrices[name]?.[allAreas?"complete":"essential"]||0}));
-  const areaTotal=areaLineItems.reduce((a,x)=>a+x.price,0);
-  const addonTotal=addons.reduce((a,x)=>a+x.price,0);
+  // Complete Full Body is a fixed inclusive price of ₹3,499.
+  // Nadi, Mudra and Acupressure are included in this combined care and must not be added again.
+  const areaTotal=allAreas?3499:areaLineItems.reduce((a,x)=>a+x.price,0);
+  const includedInFullBody=["Traditional Nadi Care","Mudra Therapy","Acupressure Care"];
+  const billableAddons=allAreas?addons.filter(x=>!includedInFullBody.includes(x.name)):addons;
+  const addonTotal=billableAddons.reduce((a,x)=>a+x.price,0);
   const beforeDiscount=areaTotal+addonTotal;
   // Group discount: ₹49 per additional participant, capped at 25% of each person's selected subtotal.
   const discountPerPerson=count===1?0:Math.min(49*(count-1),Math.floor(beforeDiscount*.25));
@@ -2114,9 +2118,9 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const breakdown=document.getElementById("selectedAreaPriceBreakdown");
   const totalEl=document.getElementById("serviceTotal");
   if(breakdown){
-   const lines=[...areaLineItems,...addons.map(x=>x)];
+   const lines=allAreas?[{name:"Complete Full Body Care (all 12 areas + included core therapies)",price:3499},...billableAddons]:[...areaLineItems,...billableAddons];
    breakdown.innerHTML=
-    '<div class="price-summary-head"><span>SELECTED CARE</span><strong>'+(allAreas?'Complete Full Body Care':(selected.length?'Selected Body Care':'Choose body areas'))+'</strong></div>'+
+    '<div class="price-summary-head"><span>SELECTED CARE</span><strong>'+(allAreas?'Complete Full Body Care · Inclusive price':(selected.length?'Selected Body Care':'Choose body areas'))+'</strong></div>'+
     (lines.length?'<div class="price-item-list">'+lines.map(x=>'<div class="price-item"><span>'+x.name+'</span><strong>'+money(x.price)+'</strong></div>').join('')+'</div>':'<p>Select body areas or additional services to view the estimate.</p>')+
     '<div class="price-subtotal"><span>Care subtotal · one person</span><strong>'+money(beforeDiscount)+'</strong></div>'+
     '<div class="price-discount"><span>Group benefit · one person</span><strong>− '+money(discountPerPerson)+'</strong></div>'+
@@ -2130,7 +2134,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
    if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
    pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(groupTotal)+'</strong></div><div class="service-advance-line"><span>Advance payable after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(perPerson)+' per person · '+count+' '+(count===1?'person':'people')+'. Advance is a payment amount, not a discount. Travel, if applicable, is separate.</small>';
   }
-  return {areas:selected,areaItems:areaLineItems,addons,subtotalPerPerson:beforeDiscount,discountPerPerson,perPerson,people:count,total:groupTotal,advance,balance,fullBody:allAreas};
+  return {areas:selected,areaItems:areaLineItems,addons:billableAddons,subtotalPerPerson:beforeDiscount,discountPerPerson,perPerson,people:count,total:groupTotal,advance,balance,fullBody:allAreas};
  }
  function syncFull(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
  window.naadivedaCalculateCarePrice=calculate;
