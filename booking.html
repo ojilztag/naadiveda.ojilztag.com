@@ -1528,8 +1528,10 @@ body{padding-top:82px!important}
 <div class="field"><label>Group Gender Count *</label><div class="gender-count-grid">
 <label for="a_men_count">Men / പുരുഷന്മാർ<select id="a_men_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
 <label for="a_women_count">Women / സ്ത്രീകൾ<select id="a_women_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-<label for="a_unspecified_count">Not specified / വ്യക്തമല്ല<select id="a_unspecified_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-</div><small>Men + Women + Not specified must equal the total group size. Gender count is for visit planning only; it does not change the service price.</small></div>
+</div><small>Men + Women must equal the total group size. Gender count is for visit planning only; it does not change the service price.</small></div>
+<div class="field"><label for="a_under18_count">Participants below 18 years / 18 വയസ്സിൽ താഴെയുള്ളവർ</label><select id="a_under18_count"><option value="0" selected>None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+<div class="booking-form-consent" id="minorPermissionWrap" hidden><label><input type="checkbox" id="a_guardian_permission"><span><strong>Parent / Legal Guardian Permission *</strong><br>I confirm that every participant below 18 has the explicit permission of their parent or legal guardian for this enquiry and any service suitability discussion. Final consent and age verification will be completed before any session.</span></label></div>
+<small>Participants under 18 will only be considered with explicit parent/legal guardian permission and prior suitability review. No session will be provided without verified consent.</small></div>
 <div class="field"><label for="a_care_level">Care Level / പരിചരണ ഘട്ടം *</label><select id="a_care_level" required><option value="basic" selected>Basic Care · included in ₹1,999</option><option value="extended">Extended Care · +₹500</option><option value="advanced">Advanced Care · +₹1,000</option></select><small>Choose based on additional session time and selected care needs. Health conditions are reviewed for suitability; diagnosis alone does not add a charge.</small></div><h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
 <details class="booking-options" open><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
@@ -1703,7 +1705,8 @@ function submitAppointment(event){
  const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const concerns=selectedValues("a_concerns");
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}\n if(!care.genderValid){alert("Men + Women + Not specified must equal the selected group size.");return;}
+ if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}\n if(!care.genderValid){alert("Men + Women must equal the selected group size.");return;}
+ if(!care.minorValid){alert("Explicit parent/legal guardian permission is required for every participant below 18. Please confirm permission and ensure the count does not exceed group size.");return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
  const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name+": "+(x.included?"Included in Full Body package":moneyForMessage(x.price))).join("\n");
  const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
@@ -1711,7 +1714,9 @@ function submitAppointment(event){
 *Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *People:* ${care.people}
-*Group composition:* ${care.men} men, ${care.women} women, ${care.unspecified} not specified
+*Group composition:* ${care.men} men, ${care.women} women
+*Participants below 18:* ${care.under18}
+*Parent / guardian permission:* ${care.under18? "Confirmed for enquiry; verify before session":"Not applicable"}
 *Care level:* ${care.careLevel}
 *Selected services per person:*
 ${itemLines}
@@ -2095,12 +2100,13 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 const form=document.getElementById("appointmentBookingForm");if(!form)return;
 const areas=[...form.querySelectorAll('input[name="a_areas"]')].filter(x=>x.value!=="Full Body");
 const full=form.querySelector('input[name="a_areas"][value="Full Body"]');
-const group=document.getElementById("a_group_size"),men=document.getElementById("a_men_count"),women=document.getElementById("a_women_count"),unspecified=document.getElementById("a_unspecified_count"),level=document.getElementById("a_care_level");
+const group=document.getElementById("a_group_size"),men=document.getElementById("a_men_count"),women=document.getElementById("a_women_count"),under18=document.getElementById("a_under18_count"),guardian=document.getElementById("a_guardian_permission"),minorWrap=document.getElementById("minorPermissionWrap"),level=document.getElementById("a_care_level");
 const prices={"Head / Scalp":146,"Neck":110,"Shoulders":110,"Upper Back":111,"Lower Back / Waist":110,"Arms / Hands":146,"Abdomen":146,"Hips":146,"Thighs":146,"Knees":146,"Legs / Calves":92,"Feet":91};
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 function calculate(){
  const selected=areas.filter(x=>x.checked).map(x=>x.value),addons=[...form.querySelectorAll('input[name="a_addons"]:checked')].map(x=>({name:x.value,price:Number(x.dataset.price)||0}));
- const count=Math.max(1,Math.min(10,Number(group?.value)||1)),m=Number(men?.value)||0,w=Number(women?.value)||0,u=Number(unspecified?.value)||0;
+ const count=Math.max(1,Math.min(10,Number(group?.value)||1)),m=Number(men?.value)||0,w=Number(women?.value)||0,minors=Number(under18?.value)||0;
+ if(minorWrap)minorWrap.hidden=minors===0;
  const all=areas.length>0&&selected.length===areas.length;
  const areaExtra=selected.reduce((sum,name)=>sum+(prices[name]||0),0);
  const levelExtra=({basic:0,extended:500,advanced:1000})[level?.value]||0;
@@ -2110,7 +2116,7 @@ function calculate(){
  const capped=raw-packagePrice;
  const discount=count===1?0:Math.min(Math.floor((count-1)*35),Math.floor(packagePrice*.12));
  const perPerson=packagePrice-discount,total=perPerson*count,advance=Math.ceil(total/2),balance=total-advance;
- const validGender=(m+w+u)===count;
+ const validGender=(m+w)===count,validMinor=(minors===0||!!guardian?.checked)&&minors<=count;
  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
  if(breakdown){
  const lines=[{name:"Basic Care",price:1999},...selected.map(name=>({name:"Additional area · "+name,price:prices[name]||0})),{name:"Care level · "+(level?.selectedOptions[0]?.textContent||"Basic"),price:levelExtra},...addons.map(x=>x)];
@@ -2119,7 +2125,8 @@ function calculate(){
  '<div class="price-subtotal"><span>Selected care · one person</span><strong>'+money(packagePrice)+'</strong></div>'+
  '<div class="price-discount"><span>Group benefit · one person</span><strong>− '+money(discount)+'</strong></div>'+
  '<div class="price-per-person"><span>Final price · one person</span><strong>'+money(perPerson)+'</strong></div>'+
- '<div class="price-group-count"><span>Group composition</span><strong>'+m+' men · '+w+' women · '+u+' not specified</strong></div>'+
+ '<div class="price-group-count"><span>Group composition</span><strong>'+m+' men · '+w+' women</strong></div>'+
+ '<div class="price-group-count"><span>Under 18</span><strong>'+minors+' participant(s)'+(minors?' · Guardian permission required':'')+'</strong></div>'+
  '<p class="booking-price-note">Basic Care starts at ₹1,999. Selected additional areas and care levels increase the estimate step by step, up to ₹3,499 per person. Gender count is used only for visit planning and never changes price. Health diagnosis alone does not create a surcharge.</p>';
  }
  if(totalEl)totalEl.textContent=(selected.length||addons.length)?money(total):"—";
@@ -2127,11 +2134,11 @@ function calculate(){
  if(summary){let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
  pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(perPerson)+' per person · '+count+' people. Gender count '+(validGender?'matches group size':'must total '+count)+'. Travel, if applicable, is separate.</small>';
  }
- return {areas:selected,addons,perPerson,people:count,total,advance,balance,packagePrice,discountPerPerson:discount,men:m,women:w,unspecified:u,genderValid:validGender,careLevel:level?.value||"basic"};
+ return {areas:selected,addons,perPerson,people:count,total,advance,balance,packagePrice,discountPerPerson:discount,men:m,women:w,under18:minors,guardianPermission:!!guardian?.checked,genderValid:validGender,minorValid:validMinor,careLevel:level?.value||"basic"};
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
-form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],input[name="a_addons"],#a_group_size,#a_men_count,#a_women_count,#a_unspecified_count,#a_care_level'))calculate();});
+form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],input[name="a_addons"],#a_group_size,#a_men_count,#a_women_count,#a_under18_count,#a_guardian_permission,#a_care_level'))calculate();});
 sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
 })();
 </script>
