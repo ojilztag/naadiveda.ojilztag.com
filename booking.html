@@ -1735,7 +1735,7 @@ function submitAppointment(event){
 *Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *People:* ${care.people}
-${care.people>1?`*Group composition:* ${care.men} men, ${care.women} women\\n`:``}
+${care.people>1?`*Group composition:* ${care.men} men, ${care.women} women\n`:``}
 *Under-18 enquiries:* Separate process with parent / legal guardian permission required
 *Selected services per person:*
 ${itemLines}
@@ -2142,7 +2142,8 @@ function calculate(){
  const fullBodyGroupRate=basicGroupRate+(count===1?0:501*(count-1)/9);
  const perPerson=basicGroupRate+(packagePrice-1999)*(fullBodyGroupRate-basicGroupRate)/1500;
  const roundedPerPerson=Math.round(perPerson),total=roundedPerPerson*count,advance=Math.ceil(total/2),balance=total-advance;
- const genderField=document.getElementById("groupGenderField");\n const validGender=count===1||(m+w)===count;\n if(genderField)genderField.hidden=count===1;\n if(men)men.required=count>1;\n if(women)women.required=count>1;\n if(count===1){if(men)men.value="0";if(women)women.value="0";}
+ const genderField=document.getElementById("groupGenderField");
+ const validGender=count===1||(m+w)===count;\n if(genderField)genderField.hidden=count===1;\n if(men)men.required=count>1;\n if(women)women.required=count>1;\n if(count===1){if(men)men.value="0";if(women)women.value="0";}
  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
  if(breakdown){
   const picked=selected.length||addons.length;
