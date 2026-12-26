@@ -1549,10 +1549,6 @@ body{padding-top:82px!important}
 <h3>02 · Group Booking Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_group_size">Number of People *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One coordinator · Same location · Same visit. Single-person bookings retain standard rates.</small></div>
-<div class="field" id="groupGenderField" hidden><label>Group Gender Count *</label><div class="gender-count-grid">
-<label for="a_men_count">Men / പുരുഷന്മാർ<select id="a_men_count"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-<label for="a_women_count">Women / സ്ത്രീകൾ<select id="a_women_count"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-</div><small>Men + Women must equal the total group size. Gender count is for visit planning only; it does not change the service price.</small></div>
 <div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Minors are not included in this standard online booking form. Enquiries involving anyone below 18 can be considered only through a separate process with explicit parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്കുള്ള അപേക്ഷകൾ രക്ഷിതാവിന്റെ വ്യക്തമായ അനുമതിയോടെയും പ്രത്യേക നടപടിക്രമത്തിലൂടെയും മാത്രമേ പരിഗണിക്കൂ.</div></div>
 <div class="field booking-category-field"><label for="a_booking_category">Booking Category / ബുക്കിംഗ് വിഭാഗം *</label><select id="a_booking_category" required><option value="general" selected>General Group Booking / സാധാരണ ഗ്രൂപ്പ്</option><option value="household">Same Household Full Body Offer / ഒരേ വീട്ടിലെ കുടുംബം</option></select><small>Family Offer applies only to genuine family members sharing one household, one service address and one visit. Other groups use General Group Pricing.</small></div>
 <div class="field" id="householdConfirmField" hidden><label><input id="a_household_confirm" type="checkbox"> I confirm all participants are members of the same family household and share this service address. / എല്ലാവരും ഒരേ കുടുംബവീട്ടിലെ അംഗങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുന്നു.</label></div>
@@ -1733,7 +1729,7 @@ function submitAppointment(event){
  const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const concerns=selectedValues("a_concerns");
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||!care.areas.length){alert("Please select at least one body area or additional care service.");return;}\n if(care.people>1&&!care.genderValid){alert("Men + Women must equal the selected group size.");return;}
+ if(!care||!care.areas.length){alert("Please select at least one body area or additional care service.");return;}\n 
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
  const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name).join("\n");
  const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
@@ -1742,7 +1738,7 @@ function submitAppointment(event){
 *PIN Code:* ${val("a_pin")}
 *People:* ${care.people}
 *Booking category:* ${care.familyEligible?"Same Household Full Body Offer":"General Group Booking"}
-${care.people>1?`*Group composition:* ${care.men} men, ${care.women} women\n`:``}
+
 *Under-18 enquiries:* Separate process with parent / legal guardian permission required
 *Selected services per person:*
 ${itemLines}
