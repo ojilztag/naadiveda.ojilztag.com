@@ -2132,7 +2132,7 @@ function calculate(){
  const familyEligible=category==="household"&&fullBody&&householdConfirmed;
  const perPerson=fullBody?3499:1999;
  // Household offer: one paid booking at ₹1,999 covers up to four people (one + three free); each additional person is ₹499.
- const total=familyEligible?1999+Math.max(0,count-4)*499:perPerson*count;
+ const total=selected.length?(familyEligible?1999+Math.max(0,count-4)*499:perPerson*count):0;
  const advance=Math.ceil(total/2),balance=total-advance;
  const householdField=document.getElementById("householdConfirmField");
  const householdInput=document.getElementById("a_household_confirm");
