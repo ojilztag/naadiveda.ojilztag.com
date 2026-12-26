@@ -1711,6 +1711,8 @@ function submitAppointment(event){
 *Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *People:* ${care.people}
+*Group composition:* ${care.men} men, ${care.women} women, ${care.unspecified} not specified
+*Care level:* ${care.careLevel}
 *Selected services per person:*
 ${itemLines}
 *Package estimate per person:* ${moneyForMessage(care.packagePrice)}
