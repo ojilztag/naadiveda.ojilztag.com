@@ -1509,7 +1509,7 @@ body{padding-top:82px!important}
 #appointmentBookingForm .gender-count-grid label{display:grid;gap:7px;padding:12px;border:1px solid #dce6d9;border-radius:13px;background:#f7faf5;color:#244c34;font-weight:750;font-size:13px}
 #appointmentBookingForm .gender-count-grid select{width:100%;min-width:0}
 @media(max-width:560px){#appointmentBookingForm .gender-count-grid{grid-template-columns:1fr 1fr}}
-</style><style id="naadiveda-clean-price-ui-v6">
+</style><style id="naadiveda-clean-price-ui-v6">\n#appointmentBookingForm #groupGenderField[hidden]{display:none!important}\n#appointmentBookingForm .booking-choice small{display:none!important}\n#appointmentBookingForm .price-per-person{order:-1}\n
 #appointmentBookingForm .service-picker-heading{background:#f5f7f4!important;color:#233b2c!important;border:1px solid #e2e9e2!important;border-radius:12px 12px 0 0!important;padding:11px 13px!important}
 #appointmentBookingForm .service-picker-heading strong{font-size:14px!important;font-weight:750!important;letter-spacing:.01em!important}
 #appointmentBookingForm .service-picker-heading span[lang="ml"]{display:none!important}
@@ -1549,9 +1549,9 @@ body{padding-top:82px!important}
 <h3>02 · Group Booking Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_group_size">Number of People *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One coordinator · Same location · Same visit. Single-person bookings retain standard rates.</small></div>
-<div class="field"><label>Group Gender Count *</label><div class="gender-count-grid">
-<label for="a_men_count">Men / പുരുഷന്മാർ<select id="a_men_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-<label for="a_women_count">Women / സ്ത്രീകൾ<select id="a_women_count" required><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+<div class="field" id="groupGenderField" hidden><label>Group Gender Count *</label><div class="gender-count-grid">
+<label for="a_men_count">Men / പുരുഷന്മാർ<select id="a_men_count"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+<label for="a_women_count">Women / സ്ത്രീകൾ<select id="a_women_count"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
 </div><small>Men + Women must equal the total group size. Gender count is for visit planning only; it does not change the service price.</small></div>
 <div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Minors are not included in this standard online booking form. Enquiries involving anyone below 18 can be considered only through a separate process with explicit parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്കുള്ള അപേക്ഷകൾ രക്ഷിതാവിന്റെ വ്യക്തമായ അനുമതിയോടെയും പ്രത്യേക നടപടിക്രമത്തിലൂടെയും മാത്രമേ പരിഗണിക്കൂ.</div></div>
 <h3>03 · Body Areas of Interest</h3>
@@ -1583,7 +1583,7 @@ body{padding-top:82px!important}
  <div class="service-picker-heading"><strong>Selected Care &amp; Price</strong></div>
  <div class="service-selection-summary" aria-live="polite">
   <div id="selectedAreaPriceBreakdown" class="selected-area-price-breakdown"><p>Select body areas to view your care type and price.</p></div>
-  <div class="service-total-line"><span>Service Total</span><strong id="serviceTotal">—</strong></div>
+  <div class="service-total-line"><span>Group Total</span><strong id="serviceTotal">—</strong></div>
   <small>Travel charges, if applicable, are assessed separately and confirmed before the appointment. / ബാധകമായ യാത്രാചെലവ് പ്രത്യേകം മുൻകൂട്ടി അറിയിക്കും.</small>
  </div>
 </div>
@@ -1727,7 +1727,7 @@ function submitAppointment(event){
  const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const concerns=selectedValues("a_concerns");
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}\n if(!care.genderValid){alert("Men + Women must equal the selected group size.");return;}
+ if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}\n if(care.people>1&&!care.genderValid){alert("Men + Women must equal the selected group size.");return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
  const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name).join("\n");
  const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
@@ -1735,7 +1735,7 @@ function submitAppointment(event){
 *Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *People:* ${care.people}
-*Group composition:* ${care.men} men, ${care.women} women
+${care.people>1?`*Group composition:* ${care.men} men, ${care.women} women\\n`:``}
 *Under-18 enquiries:* Separate process with parent / legal guardian permission required
 *Selected services per person:*
 ${itemLines}
@@ -2129,11 +2129,20 @@ function calculate(){
  const areaExtra=areaItems.reduce((sum,x)=>sum+x.price,0),addonExtra=addons.reduce((sum,x)=>sum+x.price,0);
  const raw=1999+areaExtra+addonExtra;
  const packagePrice=all?3499:Math.min(3499,Math.max(1999,raw));
- // Group pricing interpolates progressively from the single-person rate to a published 10-person group rate.
- const groupFloor=499+(packagePrice-1999)*(501/1500);
- const perPerson=count===1?packagePrice:Math.max(groupFloor,packagePrice-((packagePrice-groupFloor)*(count-1)/9));
+ // Volume pricing prioritises Basic Care group bookings. Anchor rates are set for 1, 2, 3, 5 and 10 people; other group sizes are interpolated.
+ const basicAnchors=[{n:1,p:1999},{n:2,p:1799},{n:3,p:1499},{n:5,p:999},{n:10,p:499}];
+ function basicRate(n){
+  for(let i=1;i<basicAnchors.length;i++){
+   const a=basicAnchors[i-1],b=basicAnchors[i];
+   if(n<=b.n)return a.p+(b.p-a.p)*(n-a.n)/(b.n-a.n);
+  }
+  return 499;
+ }
+ const basicGroupRate=basicRate(count);
+ const fullBodyGroupRate=basicGroupRate+(count===1?0:501*(count-1)/9);
+ const perPerson=basicGroupRate+(packagePrice-1999)*(fullBodyGroupRate-basicGroupRate)/1500;
  const roundedPerPerson=Math.round(perPerson),total=roundedPerPerson*count,advance=Math.ceil(total/2),balance=total-advance;
- const validGender=(m+w)===count;
+ const genderField=document.getElementById("groupGenderField");\n const validGender=count===1||(m+w)===count;\n if(genderField)genderField.hidden=count===1;\n if(men)men.required=count>1;\n if(women)women.required=count>1;\n if(count===1){if(men)men.value="0";if(women)women.value="0";}
  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
  if(breakdown){
   const picked=selected.length||addons.length;
