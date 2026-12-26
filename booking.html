@@ -1695,7 +1695,7 @@ function submitAppointment(event){
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
  if(!care||(!care.areas.length&&!care.addons.length)){alert("Please select at least one body area or additional care service.");return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name+": "+moneyForMessage(x.price)).join("\n");
+ const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name+": "+(x.included?"Included in Full Body package":moneyForMessage(x.price))).join("\n");
  const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
 *Coordinator:* ${val("a_name")}
 *Location:* ${val("a_location")}
@@ -2133,7 +2133,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
    if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
    pay.innerHTML='<div class="service-advance-line"><span>Group Total</span><strong>'+money(groupTotal)+'</strong></div><div class="service-advance-line"><span>Advance payable after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(perPerson)+' per person · '+count+' '+(count===1?'person':'people')+'. Advance is a payment amount, not a discount. Travel, if applicable, is separate.</small>';
   }
-  return {areas:selected,areaItems:areaLineItems,addons,subtotalPerPerson:selectedSubtotal,packageAdjustment,packagePrice,discountPerPerson,perPerson,people:count,total:groupTotal,advance,balance,fullBody:isFullPackage};
+  return {areas:selected,areaItems:areaLineItems,addons:displayedAddons,subtotalPerPerson:selectedSubtotal,packageAdjustment,packagePrice,discountPerPerson,perPerson,people:count,total:groupTotal,advance,balance,fullBody:isFullPackage};
  }
  function syncFull(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
  window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
