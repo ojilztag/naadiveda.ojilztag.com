@@ -1314,6 +1314,22 @@ body{padding-top:82px!important}
 #appointmentBookingForm .service-total-line strong{font-size:22px}
 #appointmentBookingForm .service-selection-summary>small{display:block;margin-top:5px;color:#68766b;font-size:11px;line-height:1.5}
 #appointmentBookingForm .service-pick-item:focus-within{outline:3px solid #c8a45f55;outline-offset:2px}
+</style><style id="naadiveda-care-plan-polish-20261226">
+#appointmentBookingForm .service-picker{border:1px solid #dce5d9;border-radius:20px;padding:14px;background:linear-gradient(145deg,#fffefa,#f4f7ef)}
+#appointmentBookingForm .service-picker-list{display:grid;grid-template-columns:1fr;gap:10px}
+#appointmentBookingForm .service-pick-item{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:76px;margin:0;padding:14px;border:1px solid #e1e7dc;border-radius:15px;background:#fff;cursor:pointer}
+#appointmentBookingForm .service-pick-item:has(input:checked){border-color:#6d9c72;background:#f0f7ed;box-shadow:0 0 0 2px #6d9c7220}
+#appointmentBookingForm .service-pick-item span{display:block;min-width:0}
+#appointmentBookingForm .service-pick-item strong{display:block;color:#174b30;font-size:15px;line-height:1.4}
+#appointmentBookingForm .service-pick-item small{display:block;margin-top:5px;color:#657469;font-size:12px;font-weight:700;line-height:1.45}
+#appointmentBookingForm .service-pick-item input[type=radio]{appearance:none;flex:0 0 28px;width:28px;height:28px;min-height:28px;margin:0;border:1.5px solid #b9cbb8;border-radius:50%;background:#f4f8f0;cursor:pointer;position:relative}
+#appointmentBookingForm .service-pick-item input[type=radio]:checked{border:8px solid #174b30;background:#fff}
+#appointmentBookingForm .service-selection-summary{margin-top:14px;padding:15px;border:1px solid #d9e2d4;border-radius:15px;background:#eef4e9}
+#appointmentBookingForm .service-selection-summary>strong{display:block;color:#174b30}
+#appointmentBookingForm #selectedPlanName{margin:8px 0;color:#526557;font-size:13px}
+#appointmentBookingForm .service-total-line{display:flex;justify-content:space-between;gap:12px;padding-top:11px;border-top:1px solid #d3ddcd;color:#174b30}
+#appointmentBookingForm .service-total-line strong{font-size:22px}
+#appointmentBookingForm .service-selection-summary>small{display:block;margin-top:6px;color:#68766b;font-size:11px;line-height:1.5}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
@@ -1327,47 +1343,21 @@ body{padding-top:82px!important}
 <div class="field"><label for="a_location">Home Service Address / Location *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
-<h3>02 · Individual Booking & Service Interest</h3>
-<div class="booking-form-grid">
-<div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
-<input type="hidden" id="a_people" value="1 person">
-
-
-
-<div class="field service-picker-field">
-  <label>Choose Services &amp; Packages * <small lang="ml">ആവശ്യമായ സേവനങ്ങളും പാക്കേജുകളും തിരഞ്ഞെടുക്കുക</small></label>
-  <p class="booking-form-note">Tap + to add one or more services or packages. Prices and duration are shown on every item.</p>
-  <div id="servicePicker" class="service-picker" aria-label="Available services and packages">
-    <div class="service-picker-heading"><strong>Available Services</strong><span lang="ml">സേവനങ്ങൾ</span></div>
-    <div class="service-picker-list" id="servicePickerList">
-      <label class="service-pick-item"><span><strong>Traditional Nadi Wellness Orientation</strong><small>20 min · ₹299</small></span><input type="checkbox" name="a_services" value="Traditional Nadi Wellness Orientation" data-price="299" data-duration="20 min"></label>
-      <label class="service-pick-item"><span><strong>Focused Oil Care – One Area</strong><small>20 min · ₹399</small></span><input type="checkbox" name="a_services" value="Focused Oil Care – One Area" data-price="399" data-duration="20 min"></label>
-      <label class="service-pick-item"><span><strong>Head Oil Care</strong><small>20 min · ₹399</small></span><input type="checkbox" name="a_services" value="Head Oil Care" data-price="399" data-duration="20 min"></label>
-      <label class="service-pick-item"><span><strong>Neck &amp; Shoulder Oil Care</strong><small>30 min · ₹599</small></span><input type="checkbox" name="a_services" value="Neck &amp; Shoulder Oil Care" data-price="599" data-duration="30 min"></label>
-      <label class="service-pick-item"><span><strong>Back Care – Gentle Oil Massage</strong><small>30 min · ₹599</small></span><input type="checkbox" name="a_services" value="Back Care – Gentle Oil Massage" data-price="599" data-duration="30 min"></label>
-      <label class="service-pick-item"><span><strong>Foot &amp; Leg Oil Care</strong><small>30 min · ₹499</small></span><input type="checkbox" name="a_services" value="Foot &amp; Leg Oil Care" data-price="499" data-duration="30 min"></label>
-      <label class="service-pick-item"><span><strong>Half-Body Oil Massage</strong><small>45 min · ₹899</small></span><input type="checkbox" name="a_services" value="Half-Body Oil Massage" data-price="899" data-duration="45 min"></label>
-      <label class="service-pick-item"><span><strong>Full-Body Gentle Oil Massage</strong><small>60 min · ₹1,299</small></span><input type="checkbox" name="a_services" value="Full-Body Gentle Oil Massage" data-price="1299" data-duration="60 min"></label>
-      <label class="service-pick-item"><span><strong>Mudra Wellness Session</strong><small>30 min · ₹399</small></span><input type="checkbox" name="a_services" value="Mudra Wellness Session" data-price="399" data-duration="30 min"></label>
-      <label class="service-pick-item"><span><strong>Acupressure Awareness Session</strong><small>30 min · ₹499</small></span><input type="checkbox" name="a_services" value="Acupressure Awareness Session" data-price="499" data-duration="30 min"></label>
-      <label class="service-pick-item"><span><strong>Mudra + Traditional Oil Care</strong><small>60 min · ₹999</small></span><input type="checkbox" name="a_services" value="Mudra + Traditional Oil Care" data-price="999" data-duration="60 min"></label>
-      <label class="service-pick-item"><span><strong>Acupressure Awareness + Oil Care</strong><small>60 min · ₹1,099</small></span><input type="checkbox" name="a_services" value="Acupressure Awareness + Oil Care" data-price="1099" data-duration="60 min"></label>
-      <label class="service-pick-item"><span><strong>Personalised Integrated Wellness Session</strong><small>75 min · ₹1,499</small></span><input type="checkbox" name="a_services" value="Personalised Integrated Wellness Session" data-price="1499" data-duration="75 min"></label>
-    </div>
-    <div class="service-picker-heading package-picker-heading"><strong>Multi-Session Packages</strong><span lang="ml">പാക്കേജുകൾ</span></div>
-    <div class="service-picker-list">
-      <label class="service-pick-item package-pick-item"><span><strong>Focused Care Package</strong><small>5 sessions · 30 min each · ₹2,250</small></span><input type="checkbox" name="a_services" value="Focused Care Package (5 sessions)" data-price="2250" data-duration="5 × 30 min"></label>
-      <label class="service-pick-item package-pick-item"><span><strong>Full-Body Oil Care Package</strong><small>5 sessions · 60 min each · ₹5,999</small></span><input type="checkbox" name="a_services" value="Full-Body Oil Care Package (5 sessions)" data-price="5999" data-duration="5 × 60 min"></label>
-    </div>
-    <div class="service-selection-summary" aria-live="polite">
-      <strong>Selected Items <span lang="ml">തിരഞ്ഞെടുത്തവ</span></strong>
-      <ul id="selectedServiceList"><li>No service selected yet.</li></ul>
-      <div class="service-total-line"><span>Estimated Service Total</span><strong id="serviceTotal">₹0</strong></div>
-      <small>Travel charges, if applicable, are calculated separately and confirmed before appointment confirmation.</small>
-    </div>
-  </div>
+<h3>02 · Choose Your Oil Care Plan</h3>
+<p class="booking-form-note">തിരഞ്ഞെടുക്കുന്ന care plan അനുസരിച്ച് വില കണക്കാക്കും. ഒരു plan മാത്രം തിരഞ്ഞെടുക്കുക.</p>
+<div class="service-picker" id="servicePicker">
+ <div class="service-picker-list">
+  <label class="service-pick-item"><span><strong>Customised Oil Care</strong><small>Choose body areas below · Proportionate pricing up to ₹3,500</small></span><input type="radio" name="a_plan" value="Customised Oil Care" data-price="0"></label>
+  <label class="service-pick-item"><span><strong>Essential Oil Care Package</strong><small>Selected body areas · Fixed package price ₹1,999</small></span><input type="radio" name="a_plan" value="Essential Oil Care Package" data-price="1999"></label>
+  <label class="service-pick-item"><span><strong>Complete Full Body Oil Care Package</strong><small>Full-body care plan · Fixed package price ₹3,499</small></span><input type="radio" name="a_plan" value="Complete Full Body Oil Care Package" data-price="3499"></label>
+ </div>
+ <div class="service-selection-summary" aria-live="polite">
+  <strong>Selected Care Plan <span lang="ml">തിരഞ്ഞെടുത്ത പദ്ധതി</span></strong>
+  <p id="selectedPlanName">Please select one care plan.</p>
+  <div class="service-total-line"><span>Estimated Service Total</span><strong id="serviceTotal">₹0</strong></div>
+  <small>One care plan only. Travel charges, if applicable, are calculated separately and confirmed before appointment confirmation.</small>
+ </div>
 </div>
-
 
 <h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Select the body areas you want to include.</p>
@@ -1522,26 +1512,23 @@ function submitAppointment(event){
  const bookingConsent=getBookingConsent();
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
  const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
- const services=window.naadivedaSelectedServices?window.naadivedaSelectedServices():[];
- if(!services.length){alert("Please select at least one service or package.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ const plan=document.querySelector('input[name="a_plan"]:checked');
+ if(!plan){alert("Please select one Oil Care Plan.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
  if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const serviceLines=services.map(item=>"- "+item.name+" ("+item.duration+"): "+moneyForMessage(item.price)).join("\n");
- const serviceTotal=services.reduce((sum,item)=>sum+item.price,0);
+ const total=window.naadivedaCalculateCarePrice?window.naadivedaCalculateCarePrice():Number(plan.dataset.price||0);
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
 *Home Visit Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
 *Booking Method:* Online request via website
 
-*Selected Services / Packages:*
-${serviceLines}
-*Estimated Service Total:* ${moneyForMessage(serviceTotal)}
-*Booking Type:* Individual – One person per booking
-*Body Areas:* ${areas.join(", ")}
-*Requirements / Concerns:* ${concerns.join(", ")}
+*Selected Care Plan:* ${plan.value}
+*Selected Body Areas:* ${areas.join(", ")}
+*Estimated Service Total:* ${moneyForMessage(total)}
+*Wellness Preferences / Requirements:* ${concerns.join(", ")}
 
-*Duration:* ${val("a_duration")}
+*Duration / History:* ${val("a_duration")}
 *Recent Injury / Surgery:* ${val("a_injury")}
 *Tingling / Numbness / Weakness:* ${val("a_sensation")}
 *Oil / Skin Sensitivity:* ${val("a_allergy")}
@@ -1908,24 +1895,37 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
 }
 </style>
-<script id="naadiveda-service-picker-logic-20261226">
+<script id="naadiveda-care-pricing-20261226">
 (function(){
- const form=document.getElementById("appointmentBookingForm");
- if(!form)return;
+ const form=document.getElementById("appointmentBookingForm");if(!form)return;
+ const weights={"Head / Scalp":7,"Neck":5,"Shoulders":7,"Upper Back":12,"Lower Back / Waist":12,"Arms / Hands":10,"Abdomen":7,"Hips":8,"Thighs":10,"Knees":5,"Legs / Calves":11,"Feet":6};
  const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
- function updateServicePicker(){
-  const chosen=[...form.querySelectorAll('input[name="a_services"]:checked')];
-  const total=chosen.reduce((sum,input)=>sum+Number(input.dataset.price||0),0);
-  const list=document.getElementById("selectedServiceList");
-  const totalNode=document.getElementById("serviceTotal");
-  if(list)list.innerHTML=chosen.length?chosen.map(input=>"<li>"+input.value+" — "+money(input.dataset.price)+"</li>").join(""):"<li>No service selected yet.</li>";
-  if(totalNode)totalNode.textContent=money(total);
+ const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')];
+ const full=areaInputs.find(x=>x.value==="Full Body");
+ function selectedAreas(){return areaInputs.filter(x=>x.checked).map(x=>x.value);}
+ function customPrice(){
+  const chosen=selectedAreas();
+  if(chosen.includes("Full Body"))return 3500;
+  const points=chosen.reduce((sum,name)=>sum+(weights[name]||0),0);
+  return Math.round(3500*points/100);
  }
- form.addEventListener("change",e=>{if(e.target.matches('input[name="a_services"]'))updateServicePicker();});
- window.naadivedaSelectedServices=function(){
-  return [...form.querySelectorAll('input[name="a_services"]:checked')].map(input=>({name:input.value,price:Number(input.dataset.price||0),duration:input.dataset.duration||""}));
- };
- updateServicePicker();
- window.addEventListener("pageshow",updateServicePicker);
+ function calculate(){
+  const plan=form.querySelector('input[name="a_plan"]:checked');
+  const total=!plan?0:plan.value==="Customised Oil Care"?customPrice():Number(plan.dataset.price||0);
+  const name=document.getElementById("selectedPlanName"),price=document.getElementById("serviceTotal");
+  if(name)name.textContent=plan?(plan.value==="Customised Oil Care"?plan.value+" · "+selectedAreas().length+" area(s)":plan.value):"Please select one care plan.";
+  if(price)price.textContent=money(total);
+  return total;
+ }
+ window.naadivedaCalculateCarePrice=calculate;
+ form.addEventListener("change",e=>{
+  if(e.target.matches('input[name="a_plan"]')||e.target.matches('input[name="a_areas"]')){
+   if(e.target===full&&full.checked){areaInputs.forEach(x=>{if(x!==full)x.checked=false;});}
+   else if(e.target.name==="a_areas"&&e.target!==full&&e.target.checked&&full)full.checked=false;
+   calculate();
+  }
+ });
+ calculate();
+ window.addEventListener("pageshow",calculate);
 })();
 </script></body></html>
