@@ -1346,9 +1346,8 @@ body{padding-top:82px!important}
 <p class="booking-form-note">തിരഞ്ഞെടുക്കുന്ന care plan അനുസരിച്ച് വില കണക്കാക്കും. ഒരു plan മാത്രം തിരഞ്ഞെടുക്കുക.</p>
 <div class="service-picker" id="servicePicker">
  <div class="service-picker-list">
-  <label class="service-pick-item"><span><strong>Customised Oil Care</strong><small>Choose body areas below · Proportionate pricing up to ₹3,500</small></span><input type="radio" name="a_plan" value="Customised Oil Care" data-price="0"></label>
-  <label class="service-pick-item"><span><strong>Essential Oil Care Package</strong><small>Selected body areas · Fixed package price ₹1,999</small></span><input type="radio" name="a_plan" value="Essential Oil Care Package" data-price="1999"></label>
-  <label class="service-pick-item"><span><strong>Complete Full Body Oil Care Package</strong><small>Full-body care plan · Fixed package price ₹3,499</small></span><input type="radio" name="a_plan" value="Complete Full Body Oil Care Package" data-price="3499"></label>
+  <label class="service-pick-item"><span><strong>Essential Oil Care Package</strong><small>Focused care · Fixed package price ₹1,999</small></span><input type="radio" name="a_plan" value="Essential Oil Care Package" data-price="1999"></label>
+  <label class="service-pick-item"><span><strong>Complete / Customised Oil Care Package</strong><small>Select body areas below · Proportionate pricing up to ₹3,499 for full body</small></span><input type="radio" name="a_plan" value="Complete / Customised Oil Care Package" data-price="0"></label>
  </div>
  <div class="service-selection-summary" aria-live="polite">
   <strong>Selected Care Plan <span lang="ml">തിരഞ്ഞെടുത്ത പദ്ധതി</span></strong>
@@ -1904,15 +1903,15 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  function selectedAreas(){return areaInputs.filter(x=>x.checked).map(x=>x.value);}
  function customPrice(){
   const chosen=selectedAreas();
-  if(chosen.includes("Full Body"))return 3500;
+  if(chosen.includes("Full Body"))return 3499;
   const points=chosen.reduce((sum,name)=>sum+(weights[name]||0),0);
-  return Math.round(3500*points/100);
+  return Math.round(3499*points/100);
  }
  function calculate(){
   const plan=form.querySelector('input[name="a_plan"]:checked');
-  const total=!plan?0:plan.value==="Customised Oil Care"?customPrice():Number(plan.dataset.price||0);
+  const total=!plan?0:plan.value==="Complete / Customised Oil Care Package"?customPrice():Number(plan.dataset.price||0);
   const name=document.getElementById("selectedPlanName"),price=document.getElementById("serviceTotal");
-  if(name)name.textContent=plan?(plan.value==="Customised Oil Care"?plan.value+" · "+selectedAreas().length+" area(s)":plan.value):"Please select one care plan.";
+  if(name)name.textContent=plan?(plan.value==="Complete / Customised Oil Care Package"?plan.value+" · "+selectedAreas().length+" area(s)":plan.value):"Please select one care plan.";
   if(price)price.textContent=money(total);
   return total;
  }
