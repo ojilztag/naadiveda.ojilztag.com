@@ -64,26 +64,18 @@
 <div class="payment-line"><span>Advance after confirmation (50%)</span><strong id="advanceAmount">—</strong></div>
 <div class="payment-line"><span>Balance after service (50%)</span><strong id="balanceAmount">—</strong></div>
 <p class="hint" style="margin:8px 0 0">Travel charges, if applicable, are assessed separately and confirmed before the appointment.</p>
-<div class="referral-box" id="referralCalculator">
-<h4>Referral Discount Calculator</h4>
-<p>Refer people to NAADIVEDA and see your estimated discount. This referral benefit applies to your personal booking.</p>
-<div class="referral-row">
-<div><label for="referralCount">Number of referrals</label><select id="referralCount"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select></div>
-<button type="button" id="calculateReferral">Calculate Discount</button>
-</div>
-<div class="referral-results">
-<div class="result"><span>Discount on your booking</span><strong id="referralDiscount">₹0</strong></div>
-<div class="result highlight"><span>Estimated amount you pay</span><strong id="referralPayable">—</strong></div>
-</div>
-<small class="referral-note" id="referralNote">Select your care and referral count, then calculate. Benefit is confirmed after referral verification.</small>
-<div class="referral-id-line"><span>Your 6-digit Referral ID</span><strong id="myReferralId">------</strong></div>
-<details class="referral-fields">
-<summary>Were you referred by someone? (Optional)</summary>
+<div class="referral-box" id="referralSystemInfo">
+<h4>Referral Programme</h4>
+<p>Your Referral ID is issued by NAADIVEDA's central registration system after your first booking enquiry is saved. Share that ID or your personal referral link with a new participant. Their booking must be submitted with your ID to be linked.</p>
+<div class="referral-id-line"><span>Your registered Referral ID</span><strong id="myReferralId">Issued after registration</strong></div>
+<div class="referral-fields">
 <div class="grid">
-<div class="field"><label for="referredByName">Referrer's name</label><input id="referredByName" name="referred_by_name" placeholder="Enter name"></div>
-<div class="field"><label for="referredById">Referrer's 6-digit ID</label><input id="referredById" name="referred_by_id" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit ID"></div>
+<div class="field"><label for="referredByName">Referrer's name (optional)</label><input id="referredByName" name="referred_by_name" placeholder="Enter name"></div>
+<div class="field"><label for="referredById">Referrer's 6-digit ID</label><input id="referredById" name="referred_by_id" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Enter Referral ID"></div>
 </div>
-</details>
+<small class="referral-note">Referral count and any benefit are calculated from verified, distinct people registered in the system — not from a manually selected calculator value. Benefits remain subject to Admin review and approval.</small>
+</div>
+</div>
 </div>
 </div>
 </section>
