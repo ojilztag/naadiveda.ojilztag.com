@@ -1554,8 +1554,8 @@ body{padding-top:82px!important}
 <h3>02 · Booking Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_group_size">Number of People / ആളുകളുടെ എണ്ണം *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One booking coordinator · One location · One visit.</small></div>
-<div class="field"><label for="a_male_count">Male / പുരുഷൻ *</label><select id="a_male_count" required><option value="0">0</option><option value="1">1</option></select></div>
-<div class="field"><label for="a_female_count">Female / സ്ത്രീ (Automatic)</label><input id="a_female_count" type="number" value="1" min="0" max="10" readonly aria-readonly="true"><small>Remaining number is calculated automatically.</small></div>
+<div class="field"><label for="a_male_count">Male / പുരുഷൻ *</label><select id="a_male_count" required><option value="1" selected>1</option></select><small>പുരുഷന്മാരുടെ എണ്ണം തിരഞ്ഞെടുക്കുക.</small></div>
+<div class="field"><label for="a_female_count">Female / സ്ത്രീ *</label><select id="a_female_count" required><option value="0" selected>0</option></select><small>സ്ത്രീകളുടെ എണ്ണം തിരഞ്ഞെടുക്കുമ്പോൾ പുരുഷന്മാരുടെ എണ്ണം സ്വയം ക്രമീകരിക്കും.</small></div>
 <div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Anyone below 18 requires a separate enquiry with parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്ക് രക്ഷിതാവിന്റെ അനുമതിയോടെയുള്ള പ്രത്യേക enquiry ആവശ്യമാണ്.</div></div>
 </div><h3>03 · Body Areas of Interest</h3><h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
@@ -2119,30 +2119,37 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
 }
 </style>
-<script id="naadiveda-care-pricing-engine-v6">
+<script id="naadiveda-care-pricing-engine-v7">
 (function(){
 "use strict";
 const form=document.getElementById("appointmentBookingForm");if(!form)return;
 const areas=[...form.querySelectorAll('input[name="a_areas"]')].filter(x=>x.value!=="Full Body");
 const full=form.querySelector('input[name="a_areas"][value="Full Body"]');
 const group=document.getElementById("a_group_size");
-const areaPrices={"Head / Scalp":146,"Neck":110,"Shoulders":110,"Upper Back":111,"Lower Back / Waist":110,"Arms / Hands":146,"Abdomen":146,"Hips":146,"Thighs":146,"Knees":146,"Legs / Calves":92,"Feet":91};
+const maleSelect=document.getElementById("a_male_count");
+const femaleSelect=document.getElementById("a_female_count");
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-function calculate(){
+function setOptions(select,count,value){
+ if(!select)return;
+ select.innerHTML=Array.from({length:count+1},(_,i)=>'<option value="'+i+'">'+i+'</option>').join("");
+ select.value=String(Math.max(0,Math.min(count,Number(value)||0)));
+}
+function calculate(changed){
  const selected=areas.filter(x=>x.checked).map(x=>x.value);
  const fullBody=areas.length>0&&selected.length===areas.length;
  const count=Math.max(1,Math.min(10,Number(group?.value)||1));
- const maleSelect=document.getElementById("a_male_count");
- const femaleInput=document.getElementById("a_female_count");
- if(maleSelect){const previous=Math.min(count,Math.max(0,Number(maleSelect.value)||0));maleSelect.innerHTML=Array.from({length:count+1},(_,i)=>'<option value="'+i+'">'+i+'</option>').join("");maleSelect.value=String(previous);}
- const maleCount=Math.min(count,Math.max(0,Number(maleSelect?.value)||0));
- if(femaleInput)femaleInput.value=String(count-maleCount);
+ let male=Math.min(count,Math.max(0,Number(maleSelect?.value)||0));
+ let female=Math.min(count,Math.max(0,Number(femaleSelect?.value)||0));
+ if(changed==="female")male=count-female;
+ else female=count-male;
+ setOptions(maleSelect,count,male);
+ setOptions(femaleSelect,count,female);
  const basePerPerson=fullBody?3499:1999;
  const maxDiscount=fullBody?2500:1000;
  const discountPerPerson=count<3?0:count>=6?maxDiscount:Math.round(maxDiscount*(count-2)/4);
  const perPerson=basePerPerson-discountPerPerson;
  const total=perPerson*count;
- const advance=Math.ceil(total/2),balance=total-advance; const advance=Math.ceil(total/2),balance=total-advance;
+ const advance=Math.ceil(total/2),balance=total-advance;
  const breakdown=document.getElementById("selectedAreaPriceBreakdown");
  const totalEl=document.getElementById("serviceTotal");
  if(breakdown){
@@ -2163,11 +2170,17 @@ function calculate(){
    '<div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div>'+
    '<div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div>';
  }
- return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson,people:count,male:maleCount,female:count-maleCount,total,advance,balance,packagePrice:perPerson,fullBody};
+ return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson,people:count,male,female,total,advance,balance,packagePrice:perPerson,fullBody};
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
-form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],#a_group_size,#a_male_count'))calculate();});
-sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
+form.addEventListener("change",e=>{
+ if(e.target===full)areas.forEach(x=>x.checked=full.checked);
+ else if(areas.includes(e.target))sync();
+ if(e.target.matches('input[name="a_areas"],#a_group_size,#a_male_count,#a_female_count')){
+  calculate(e.target.id==="a_female_count"?"female":e.target.id==="a_male_count"?"male":"group");
+ }
+});
+sync();calculate("group");window.addEventListener("pageshow",()=>{sync();calculate("group");});
 })();
 </script>
