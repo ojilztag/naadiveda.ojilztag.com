@@ -1534,20 +1534,11 @@ body{padding-top:82px!important}
  #appointmentBookingForm .group-payment-summary>div{gap:8px!important}
  #appointmentBookingForm .group-payment-summary strong{font-size:14px!important}
 }
-</style><style id="naadiveda-group-discount-ui-v1">
-#appointmentBookingForm .group-discount-guide{grid-column:1/-1;padding:16px 18px;border:1px solid #d6e3d5;border-radius:15px;background:linear-gradient(135deg,#f1f7ed,#fffdf7);color:#173e29}
-#appointmentBookingForm .group-discount-guide>strong{display:block;margin-bottom:10px;font-size:15px}
-#appointmentBookingForm .group-discount-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#appointmentBookingForm .group-discount-grid span{padding:8px 9px;border-radius:9px;background:#fff;border:1px solid #e1e9dc;font-size:12px;font-weight:800;text-align:center;color:#24543a}
-#appointmentBookingForm .group-discount-guide small{display:block;margin-top:10px;color:#5b6d5f;line-height:1.55}
-#appointmentBookingForm .group-payment-summary .service-advance-line:nth-child(2){color:#1d7548}
-@media(max-width:560px){#appointmentBookingForm .group-discount-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#appointmentBookingForm .group-discount-guide{padding:13px}}
-</style>
-</head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking</h1><p>NAADIVEDA · Traditional Nadi & Oil Care</p></header><section class="section" id="appointment-form">
+</style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Booking</h2>
-<p class="lead">Select the number of participants, enter each person’s details and choose the required care. Each participant’s consent is recorded separately. / പങ്കെടുക്കുന്നവരുടെ എണ്ണം തിരഞ്ഞെടുത്ത് ഓരോരുത്തരുടെയും വിവരങ്ങൾ നൽകുക.</p>
+<p class="lead">Select the service, number of people and visit details to view the estimated price.</p>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
-<p class="booking-form-note booking-simple-note">One booking can include up to 10 participants for the same location and visit. / ഒരു ബുക്കിംഗിൽ പരമാവധി 10 പേരെ ഉൾപ്പെടുത്താം.</p>
+
 <h3>01 · Contact & Visit Details</h3>
 <div class="booking-form-grid">
 <div class="field"><label for="a_name">Full Name *</label><input id="a_name" autocomplete="name" required maxlength="100" placeholder="Your full name"></div>
@@ -1555,16 +1546,18 @@ body{padding-top:82px!important}
 <div class="field"><label for="a_location">Home Service Address / Location *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
-<h3>02 · Participant Details</h3>
+<h3>02 · Group Booking Details</h3>
 <div class="booking-form-grid">
-<div class="field"><label for="a_group_size">Number of Participants *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>Same location · Same visit. Enter each participant’s details below.</small></div>
-<div class="field"><div class="booking-form-note">Each participant must agree to be included and complete their own consent checklist. / ഓരോ വ്യക്തിയുടെയും സമ്മതം പ്രത്യേകം രേഖപ്പെടുത്തണം.</div></div>
-<div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Minors are not included in this standard online booking form. Enquiries involving anyone below 18 can be considered only through a separate process with explicit parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്കുള്ള അപേക്ഷകൾ രക്ഷിതാവിന്റെ വ്യക്തമായ അനുമതിയോടെയും പ്രത്യേക നടപടിക്രമത്തിലൂടെയും മാത്രമേ പരിഗണിക്കൂ.</div></div>
-<div class="field group-discount-guide"><strong>Participant Discount / ഓരോരുത്തർക്കുമുള്ള ഇളവ്</strong><div class="group-discount-grid" id="bookingDiscountGuide"><span>2 people · No group discount</span><span>3 people · ₹250 / ₹625</span><span>4 people · ₹500 / ₹1,250</span><span>5 people · ₹750 / ₹1,875</span><span>6–10 people · ₹1,000 / ₹2,500</span></div><small>Per-person discount: Selected Body Care / Full Body Care. 6–10 participants receive the maximum discount; 3–5 receive a proportionate discount. Two participants: no group discount.</small></div>
-<div id="participantRoster" class="participant-roster" aria-live="polite"></div>
+<div class="field"><label for="a_group_size">Number of People *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One coordinator · Same location · Same visit. Single-person bookings retain standard rates.</small></div>
+
+<div class="field"><label for="a_male_count">Male / പുരുഷൻ</label><select id="a_male_count" required><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
+<div class="field"><label for="a_female_count">Female / സ്ത്രീ</label><select id="a_female_count" required><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div><div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Minors are not included in this standard online booking form. Enquiries involving anyone below 18 can be considered only through a separate process with explicit parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്കുള്ള അപേക്ഷകൾ രക്ഷിതാവിന്റെ വ്യക്തമായ അനുമതിയോടെയും പ്രത്യേക നടപടിക്രമത്തിലൂടെയും മാത്രമേ പരിഗണിക്കൂ.</div></div>
+<div class="field booking-category-field"><label for="a_booking_category">Booking Category / ബുക്കിംഗ് വിഭാഗം *</label><select id="a_booking_category" required><option value="general" selected>General Group Booking / സാധാരണ ഗ്രൂപ്പ്</option><option value="household">Same Household Full Body Offer / ഒരേ വീട്ടിലെ കുടുംബം</option></select><small>Family Offer applies only to genuine family members sharing one household, one service address and one visit. Other groups use General Group Pricing.</small></div>
+<div class="field" id="householdConfirmField" hidden><label><input id="a_household_confirm" type="checkbox"> I confirm all participants are members of the same family household and share this service address. / എല്ലാവരും ഒരേ കുടുംബവീട്ടിലെ അംഗങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുന്നു.</label></div>
+<div class="notice" id="familyOfferNotice" hidden><strong>Same Household Full Body Offer</strong><p>Up to 4 family members: ₹1,999 total (1 paid + 3 free). Each additional member: ₹499. Full Body Care only.</p></div>
 <h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
-<details class="booking-options"><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
+<details class="booking-options" open><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice booking-full-body"><input type="checkbox" name="a_areas" value="Full Body"><span><strong>Full Body</strong><small>Includes all listed body areas · Full Body Care</small></span></label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"><span><strong>Head / Scalp</strong><small>Head Oil Care</small></span></label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"><span><strong>Neck</strong><small>Neck Oil Care</small></span></label>
@@ -1651,8 +1644,8 @@ body{padding-top:82px!important}
 <section class="section" id="booking-terms">
 <h2>Booking, Advance Payment &amp; Home Visit Policy</h2>
 <div class="grid booking-policy-grid">
-<div class="card"><h3>01 · Service Rates &amp; Participant Discount</h3><p>Partial / Selected Body Care is ₹1,999 per person and Full Body Care is ₹3,499 per person before discount. For 6–10 participants, the maximum discount is ₹1,000 per person for Selected Body Care and ₹2,500 per person for Full Body Care. Discounts for 3–5 participants are proportionately lower; 2 participants receive no group discount. The booking form displays the exact discount and final price for each participant count.</p><p lang="ml">6 മുതൽ 10 പേർ വരെ ബുക്ക് ചെയ്യുമ്പോൾ Selected Body Care-യ്ക്ക് ഒരാൾക്ക് ₹1,000 വരെയും Full Body Care-യ്ക്ക് ഒരാൾക്ക് ₹2,500 വരെയും പരമാവധി ഇളവ് ലഭിക്കും. 3–5 പേർക്ക് ആനുപാതികമായി കുറഞ്ഞ ഇളവും 2 പേർക്ക് ഗ്രൂപ്പ് ഇളവില്ല. കൃത്യമായ തുക ഫോമിൽ കാണിക്കും.</p></div>
-<div class="card"><h3>02 · Participant Details &amp; Individual Consent</h3><p>Each participant’s full name, age and gender must be entered accurately. Every participant must complete their own consent checklist before the booking request is sent. Participants under 18 are not accepted through this standard form.</p><p lang="ml">ഓരോ വ്യക്തിയുടെയും പൂർണ്ണ പേര്, വയസ്സ്, ലിംഗം എന്നിവ കൃത്യമായി നൽകണം. ഓരോരുത്തരും സ്വന്തം സമ്മത ചെക്ക്‌ലിസ്റ്റ് പ്രത്യേകം പൂർത്തിയാക്കണം. 18 വയസ്സിൽ താഴെയുള്ളവർക്ക് ഈ സാധാരണ ഫോം ഉപയോഗിച്ച് ബുക്ക് ചെയ്യാനാവില്ല.</p></div>
+<div class="card"><h3>01 · Automatic Service Pricing</h3><p>Partial / Selected Body Care starts at ₹1,999 per person and Full Body Care is ₹3,499 per person. General bookings use the selected care price per person multiplied by the number of people. A separate Same Household Full Body Offer is available only to genuine family members sharing one household, one service address and one visit: up to 4 members ₹1,999 total (1 paid + 3 free); each additional member ₹499. Full Body Care only.</p><p lang="ml">Partial / Selected Body Care ഒരാൾക്ക് ₹1,999 മുതൽ, Full Body Care ഒരാൾക്ക് ₹3,499 ആണ്. സാധാരണ ഗ്രൂപ്പുകൾക്ക് ഒരാൾക്കുള്ള നിരക്ക് × ആളുകളുടെ എണ്ണം എന്ന ലളിതമായ കണക്കാണ് ബാധകം. ഒരേ കുടുംബവീട്ടിലെ 4 പേർക്ക് Full Body Care ആകെ ₹1,999 (ഒരാൾക്ക് പണം, 3 പേർക്ക് സൗജന്യം); നാലുപേർക്കു മുകളിൽ ഓരോരുത്തർക്കും ₹499. ഒരേ വിലാസവും ഒരേ സന്ദർശനവും നിർബന്ധമാണ്.</p></div>
+<div class="card"><h3>02 · Group Booking &amp; Individual Consent</h3><p>General Group Pricing is the selected care price per person multiplied by the number of people booking together. The separate Same Household Full Body Offer requires genuine family members sharing one household and service address, and applies to Full Body Care only. Friends, neighbours, colleagues and people from different homes must select General Group Booking. NAADIVEDA may review eligibility before confirming the price. Each participant’s suitability and consent are reviewed individually.</p><p lang="ml">ഒരേ coordinator-ന്റെ പേരിൽ ഒരേ സ്ഥലത്തും സന്ദർശനത്തിലും വരുന്നവർക്കായി ഒരാൾക്കുള്ള തിരഞ്ഞെടുത്ത സേവനനിരക്ക് × ആളുകളുടെ എണ്ണം എന്ന കണക്കാണ് ബാധകം. Same Household Offer ഒരേ കുടുംബവീട്ടിൽ താമസിക്കുന്നവർക്കും ഒരേ വിലാസത്തിലുള്ള Full Body Care-നും മാത്രമാണ്. സുഹൃത്തുക്കൾ, അയൽവാസികൾ, സഹപ്രവർത്തകർ, വ്യത്യസ്ത വീടുകളിൽ നിന്നുള്ളവർ എന്നിവർ General Group Booking തിരഞ്ഞെടുക്കണം. ഓഫറിന്റെ അർഹത NAADIVEDA സ്ഥിരീകരിക്കും.</p></div>
 <div class="card"><h3>03 · 50% Advance Booking</h3><p>A 50% advance is required to confirm the appointment after the date, availability, service price and any applicable travel charge are agreed. NAADIVEDA will share payment instructions after confirming availability. The remaining 50% is payable after the service. A WhatsApp enquiry alone is not a confirmed appointment.</p><p lang="ml">തീയതി, ലഭ്യത, സേവനനിരക്ക്, ബാധകമായ യാത്രാചെലവ് എന്നിവ സമ്മതിച്ചശേഷം 50% അഡ്വാൻസ് നൽകി ബുക്കിംഗ് ഉറപ്പാക്കാം. ലഭ്യത സ്ഥിരീകരിച്ചശേഷം പേയ്മെന്റ് വിവരങ്ങൾ നൽകും. ബാക്കി 50% സേവനത്തിനുശേഷം നൽകാം. WhatsApp enquiry മാത്രം booking confirmation അല്ല.</p></div>
 <div class="card"><h3>04 · Home Visit &amp; Travel</h3><p>Below 60 km by road from the NAADIVEDA centre: no separate travel charge; regular service rates apply. At 60 km and above: actual travel charges are assessed and agreed before booking confirmation. All visits are subject to availability and route feasibility.</p><p lang="ml">NAADIVEDA കേന്ദ്രത്തിൽ നിന്ന് റോഡ് മാർഗം 60 km-ൽ താഴെ: പ്രത്യേക യാത്രാചെലവില്ല. 60 km-വും അതിൽ കൂടുതലും: യഥാർത്ഥ യാത്രാചെലവ് മുൻകൂട്ടി അറിയിച്ച് സമ്മതം വാങ്ങും. ലഭ്യതയ്ക്കും യാത്രാസൗകര്യത്തിനും വിധേയമാണ് Home Visit.</p></div>
 <div class="card"><h3>05 · Privacy &amp; Confidentiality</h3><p>Information submitted through the booking form or WhatsApp is used to respond to your enquiry, discuss service suitability, coordinate the visit and maintain necessary booking records. Please share only information relevant to your request. Access should be limited to authorised NAADIVEDA personnel. Read the <a href="privacy.html">Privacy &amp; Confidentiality Notice</a> for further details.</p><p lang="ml">Booking form / WhatsApp വഴി നൽകുന്ന വിവരങ്ങൾ enquiry മറുപടി, സേവനത്തിന്റെ അനുയോജ്യത ചർച്ച, സന്ദർശന ക്രമീകരണം, ആവശ്യമായ booking രേഖകൾ എന്നിവയ്ക്കായി മാത്രം ഉപയോഗിക്കും. ആവശ്യത്തിന് പ്രസക്തമായ വിവരങ്ങൾ മാത്രം പങ്കിടുക. കൂടുതൽ വിവരങ്ങൾക്ക് <a href="privacy.html">Privacy Notice</a> കാണുക.</p></div>
@@ -1706,10 +1699,10 @@ function restoreBookingDraft(){
 }
 function refreshBookingConsent(){
  const consent=getBookingConsent(), name=document.getElementById("a_name")?.value.trim()||"";
- const roster=window.naadivedaCareSelection?window.naadivedaCareSelection().participants:[];const valid=!!(consent&&consent.completed===true&&consent.coordinatorName&&name&&consent.coordinatorName.toLowerCase()===name.toLowerCase()&&Array.isArray(consent.participants)&&consent.participants.length===roster.length&&roster.every((p,i)=>consent.participants[i]&&consent.participants[i].name===p.name&&Number(consent.participants[i].age)===p.age&&consent.participants[i].gender===p.gender));
+ const valid=!!(consent&&consent.completed===true&&consent.clientName&&name&&consent.clientName.toLowerCase()===name.toLowerCase());
  const status=document.getElementById("bookingConsentStatus"), checkbox=document.getElementById("a_consent"), link=document.getElementById("openConsentChecklist");
  if(status){
-  status.textContent=valid?"✓ CONSENT COMPLETED — സമ്മതം പൂർത്തിയായി — "+consent.participants.length+" participant(s) · "+consent.date+". You can continue with your booking. / ഇനി ബുക്കിംഗ് തുടരാം.":(consent&&consent.completed?"⚠ PARTICIPANT DETAILS MISMATCH — പേരും വയസ്സും ലിംഗവും വീണ്ടും പരിശോധിക്കുക.":"Please complete the consent checklist for every participant using the button below.");
+  status.textContent=valid?"✓ CONSENT COMPLETED — സമ്മതം പൂർത്തിയായി — "+consent.clientName+" · "+consent.date+". You can continue with your booking. / ഇനി ബുക്കിംഗ് തുടരാം.":(consent&&consent.completed?"⚠ CONSENT NAME MISMATCH — കൺസെന്റ് പേരും ബുക്കിംഗ് പേരും പൊരുത്തപ്പെടുന്നില്ല. Please enter the exact same client name in both places. / രണ്ട് സ്ഥലങ്ങളിലും ഒരേ ക്ലയന്റിന്റെ പേര് കൃത്യമായി നൽകുക.":"Please review and complete the consent checklist using the button below. / താഴെയുള്ള ബട്ടൺ ഉപയോഗിച്ച് സമ്മതപത്രം വായിച്ച് പൂർത്തിയാക്കുക. The name must match the booking name. / ബുക്കിംഗിലെ പേരും കൺസെന്റിലെ പേരും ഒരുപോലെ ആയിരിക്കണം.");
   status.style.color=valid?"#176b3b":(consent&&consent.completed?"#9b2c24":"");
   status.style.fontWeight=valid||consent&&consent.completed?"800":"";
   status.style.background=consent&&consent.completed&&!valid?"#fff1ef":"";
@@ -1727,7 +1720,7 @@ const bookingForm=document.getElementById("appointmentBookingForm");
 bookingForm?.addEventListener("input",saveBookingDraft);
 bookingForm?.addEventListener("change",saveBookingDraft);
 document.getElementById("a_name")?.addEventListener("input",refreshBookingConsent);
-document.getElementById("openConsentChecklist")?.addEventListener("click",event=>{const c=window.naadivedaCareSelection?.();const ps=c?.participants||[];if(!ps.length||ps.some(p=>!p.name||!Number.isInteger(p.age)||p.age<18||!["Male","Female"].includes(p.gender))){event.preventDefault();alert("Please enter every participant’s full name, age and gender before opening the consent checklist.");document.getElementById("participantRoster")?.scrollIntoView({behavior:"smooth",block:"center"});return;}saveBookingDraft();try{sessionStorage.setItem("naadiveda_booking_roster_v1",JSON.stringify({coordinatorName:document.getElementById("a_name")?.value.trim()||"",participants:ps}));}catch(e){event.preventDefault();alert("Please enable browser storage to complete the consent checklist.");}});
+document.getElementById("openConsentChecklist")?.addEventListener("click",saveBookingDraft);
 window.addEventListener("pageshow",()=>{restoreBookingDraft();refreshBookingConsent();});
 refreshBookingConsent();
 function submitAppointment(event){
@@ -1736,28 +1729,27 @@ function submitAppointment(event){
  if(!form.reportValidity())return;
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
  const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
+ const people=Number(document.getElementById("a_group_size")?.value||1),male=Number(document.getElementById("a_male_count")?.value||0),female=Number(document.getElementById("a_female_count")?.value||0);
+ if(male+female!==people){alert("Male and Female counts must add up to the total number of people.");document.getElementById("a_male_count")?.focus();return;}
  const concerns=selectedValues("a_concerns");
  const care=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
- if(!care||!care.areas.length){alert("Please select at least one body area or additional care service.");return;}
+ if(!care||!care.areas.length){alert("Please select at least one body area or additional care service.");return;}\n 
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const participants=care.participants;if(participants.length!==care.people||participants.some(p=>!p.name||!Number.isInteger(p.age)||p.age<18||!["Male","Female"].includes(p.gender))){alert("Please enter the full name, age (18 or above) and gender for every participant.");document.getElementById("participantRoster")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
  const itemLines=[...care.areaItems,...care.addons].map(x=>"- "+x.name).join("\n");
- const message=`*NAADIVEDA – ${care.bookingCategory.toUpperCase()}*
-*Booking Contact:* ${val("a_name")}
-*Participant Details:*
-${participants.map(p=>`${p.number}. ${p.name} · Age ${p.age} · ${p.gender}`).join("\n")}
+ const message=`*NAADIVEDA – GROUP HOME SERVICE ENQUIRY*
+*Coordinator:* ${val("a_name")}
 *Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
-*Confirmed participants requested:* ${care.people}
-*Selected care per participant:*
+*People:* ${care.people}
+*Male:* ${val("a_male_count")}
+*Female:* ${val("a_female_count")}
+
+*Under-18 enquiries:* Separate process with parent / legal guardian permission required
+*Selected services per person:*
 ${itemLines}
-*Standard rate per person:* ${moneyForMessage(care.basePerPerson)}
-*Discount per person:* ${moneyForMessage(care.discountPerPerson)}
-*Discounted rate per person:* ${moneyForMessage(care.perPerson)}
-*Standard group value:* ${moneyForMessage(care.baseTotal)}
-*Total group savings:* ${moneyForMessage(care.discountAmount)}
-*Estimated group total:* ${moneyForMessage(care.total)}
-*Advance after confirmation (50%):* ${moneyForMessage(care.advance)}
+*Estimated amount per person:* ${moneyForMessage(care.perPerson)}
+*Group Service Total:* ${moneyForMessage(care.total)}
+*Advance payable after confirmation (50%):* ${moneyForMessage(care.advance)}
 *Balance after service (50%):* ${moneyForMessage(care.balance)}
 *Wellness preferences / concerns:* ${concerns.join(", ")}
 *Duration:* ${val("a_duration")}
@@ -1766,11 +1758,10 @@ ${itemLines}
 *Oil / skin sensitivity:* ${val("a_allergy")}
 *Relevant health condition:* ${val("a_health_condition")}
 *Current medication:* ${val("a_medication")}
-*Individual consent:* Checklist completed separately for all ${participants.length} listed participant(s) on ${bookingConsent.date}.
+*Coordinator consent:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. This does not replace each participant’s individual consent.
 *Travel:* No separate charge below 60 km from the centre. At 60 km and above, actual travel charges are discussed and agreed before confirmation.
 
-*Maximum discount for 6–10 participants per person:* Selected Body Care ₹1,000 off; Full Body Care ₹2,500 off. Discounts for 3–5 participants are proportionately lower; 2 participants receive no group discount. Current per-person discount is shown above.
-*Important:* This is an enquiry and estimate, not a confirmed appointment. The discount is calculated separately for each participant based on the selected care and participant count. Each person’s suitability and consent are checked separately. Final price, availability and travel charges are confirmed before payment. A 50% advance is requested only after confirmation.`;
+*Important:* This is an enquiry and estimate, not a confirmed appointment. Final price, availability and travel charges are confirmed before payment. The 50% advance is calculated from the final booking total.`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your enquiry details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
@@ -1943,7 +1934,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  });
  const headingTranslations=[
   "ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും സന്ദർശന വിവരങ്ങളും",
-  "പങ്കെടുക്കുന്നവരുടെ വിവരങ്ങൾ",
+  "ഗ്രൂപ്പ് ബുക്കിംഗ് വിവരങ്ങൾ",
   "ശ്രദ്ധിക്കേണ്ട ശരീരഭാഗങ്ങൾ",
   "കൂടുതൽ പരിചരണ സേവനങ്ങൾ",
   "എന്ത് ആവശ്യത്തിനാണ് സേവനം വേണ്ടത്?",
@@ -1972,7 +1963,8 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   if(!ml||p.querySelector(".booking-ml"))return;
   const small=document.createElement("small");small.className="booking-ml booking-ml-block";small.lang="ml";small.textContent=ml;p.appendChild(small);
  });
- 
+ const banner=document.querySelector("#appointmentBookingForm .individual-booking-banner strong");
+ if(banner){const sm=banner.parentElement.querySelector(".booking-ml");if(sm)sm.textContent="ഒരാളുടെ നേതൃത്വത്തിൽ 1–10 പേരുടെ ഗ്രൂപ്പ് അപേക്ഷ";}
  const pricing=document.querySelector("#appointmentBookingForm .booking-pricing-link strong");
  if(pricing){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="സെഷൻ നിരക്കുകൾ കാണുക";pricing.parentElement.appendChild(sm);}
  const home=document.querySelector("#appointmentBookingForm .booking-visit-coordination strong");
@@ -2127,43 +2119,61 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
 }
 </style>
-<script id="naadiveda-care-pricing-engine-v8">
+<script id="naadiveda-care-pricing-engine-v6">
 (function(){
 "use strict";
 const form=document.getElementById("appointmentBookingForm");if(!form)return;
 const areas=[...form.querySelectorAll('input[name="a_areas"]')].filter(x=>x.value!=="Full Body");
 const full=form.querySelector('input[name="a_areas"][value="Full Body"]');
 const group=document.getElementById("a_group_size");
+const areaPrices={"Head / Scalp":146,"Neck":110,"Shoulders":110,"Upper Back":111,"Lower Back / Waist":110,"Arms / Hands":146,"Abdomen":146,"Hips":146,"Thighs":146,"Knees":146,"Legs / Calves":92,"Feet":91};
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
-const caps={1999:1000,3499:2500};
-const discount=(base,count)=>count<3?0:count>=6?caps[base]:Math.round(caps[base]*(count-2)/4);
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderRoster(){
- const count=Math.max(1,Math.min(10,Number(group?.value)||1)),holder=document.getElementById("participantRoster");if(!holder)return;
- const previous=[...holder.querySelectorAll(".participant-card")].map(c=>({name:c.querySelector('[data-person="name"]')?.value||"",age:c.querySelector('[data-person="age"]')?.value||"",gender:c.querySelector('[data-person="gender"]')?.value||""}));
- holder.innerHTML=Array.from({length:count},(_,i)=>{const p=previous[i]||{};return '<div class="participant-card"><strong>Participant '+(i+1)+'</strong><div class="participant-fields"><label>Full Name *<input data-person="name" maxlength="100" required value="'+esc(p.name)+'" placeholder="Full name"></label><label>Age *<input data-person="age" type="number" min="18" max="120" step="1" required value="'+esc(p.age)+'" placeholder="18 or above"></label><label>Gender *<select data-person="gender" required><option value="">Select</option><option value="Male" '+(p.gender==="Male"?"selected":"")+'>Male</option><option value="Female" '+(p.gender==="Female"?"selected":"")+'>Female</option></select></label></div></div>';}).join("");
-}
-function roster(){return [...document.querySelectorAll("#participantRoster .participant-card")].map((c,i)=>({number:i+1,name:c.querySelector('[data-person="name"]').value.trim(),age:Number(c.querySelector('[data-person="age"]').value),gender:c.querySelector('[data-person="gender"]').value}));}
 function calculate(){
- const selected=areas.filter(x=>x.checked).map(x=>x.value),fullBody=areas.length>0&&selected.length===areas.length;
- const count=Math.max(1,Math.min(10,Number(group?.value)||1)),base=fullBody?3499:1999,save=discount(base,count),per=base-save;
- const baseTotal=base*count,total=selected.length?per*count:0,savings=selected.length?save*count:0,advance=Math.ceil(total/2),balance=total-advance;
- const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
- if(breakdown)breakdown.innerHTML=selected.length?'<div class="selected-care-state"><strong>Selected care</strong><span>'+(fullBody?"Full Body Care":"Partial / Selected Body Care")+'</span></div><div class="price-per-person"><span>Standard price per person</span><strong>'+money(base)+'</strong></div><div class="price-per-person"><span>Discount per person</span><strong>−'+money(save)+'</strong></div><div class="price-per-person"><span>Final price per person</span><strong>'+money(per)+'</strong></div><div class="price-group-count"><span>Booking total · '+count+' participant'+(count===1?"":"s")+'</span><strong>'+money(total)+'</strong></div><small>'+(save?"Each participant saves "+money(save)+". Total savings: "+money(savings)+".":"One participant: standard service rate.")+'</small>':'<p>Select body areas to view your care price.</p>';
+ const selected=areas.filter(x=>x.checked).map(x=>x.value);
+ const fullBody=areas.length>0&&selected.length===areas.length;
+ const count=Math.max(1,Math.min(10,Number(group?.value)||1));
+ const category=document.getElementById("a_booking_category")?.value||"general";
+ const householdConfirmed=!!document.getElementById("a_household_confirm")?.checked;
+ const familyEligible=category==="household"&&fullBody&&householdConfirmed;
+ const basePerPerson=fullBody?3499:1999;
+ const maxDiscount=fullBody?2500:1000;
+ const discountPerPerson=count<3?0:count>=6?maxDiscount:Math.round(maxDiscount*(count-2)/4);
+ const discountedPerPerson=basePerPerson-discountPerPerson;
+ // The existing Same Household Full Body Offer remains separately subject to eligibility confirmation.
+ const total=familyEligible?1999+Math.max(0,count-4)*499:discountedPerPerson*count;
+ const perPerson=familyEligible?Math.round(total/count):discountedPerPerson;
+ const advance=Math.ceil(total/2),balance=total-advance;
+ const householdField=document.getElementById("householdConfirmField");
+ const householdInput=document.getElementById("a_household_confirm");
+ if(householdField)householdField.hidden=category!=="household";
+ if(householdInput)householdInput.required=category==="household";
+ const notice=document.getElementById("familyOfferNotice");
+ if(notice)notice.hidden=!(category==="household"&&fullBody);
+ const breakdown=document.getElementById("selectedAreaPriceBreakdown");
+ const totalEl=document.getElementById("serviceTotal");
+ if(breakdown){
+  const careLabel=fullBody?"Full Body Care":"Partial / Selected Body Care";
+  breakdown.innerHTML=selected.length?
+   '<div class="selected-care-state"><strong>Selected care</strong><span>'+careLabel+'</span></div>'+
+   '<div class="price-per-person"><span>Price per person</span><strong>'+money(perPerson)+'</strong></div>'+
+   '<div class="price-group-count"><span>Total · '+count+' people</span><strong>'+money(total)+'</strong></div>'
+   :'<p>Select body areas to view your care price.</p>';
+ }
  if(totalEl)totalEl.textContent=selected.length?money(total):"—";
- const summary=form.querySelector(".service-selection-summary");if(summary){let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}pay.innerHTML=selected.length?'<div class="service-advance-line"><span>Standard booking value</span><strong>'+money(baseTotal)+'</strong></div><div class="service-advance-line"><span>Total participant discounts</span><strong>−'+money(savings)+'</strong></div><div class="service-advance-line"><span>Final booking estimate</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><small>'+money(per)+' per person × '+count+' participant'+(count===1?"":"s")+'.</small>':'<small>Select body areas to calculate the estimate.</small>';}
- return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson:per,discountPerPerson:save,basePerPerson:base,people:count,total,advance,balance,packagePrice:base,fullBody,discountAmount:savings,baseTotal,bookingCategory:count>1?"Multi-person Booking":"Individual Booking",participants:roster()};
+ const summary=form.querySelector(".service-selection-summary");
+ if(summary){
+  let pay=summary.querySelector(".group-payment-summary");
+  if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
+  pay.innerHTML=
+   '<div class="service-advance-line"><span>Booking total</span><strong>'+money(total)+'</strong></div>'+
+   '<div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div>'+
+   '<div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div>';
+ }
+ return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson,people:count,total,advance,balance,packagePrice:perPerson,fullBody,familyEligible,bookingCategory:category};
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
-group?.addEventListener("change",()=>{renderRoster();calculate();});
-form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"]'))calculate();});
-sync();renderRoster();calculate();window.addEventListener("pageshow",()=>{sync();renderRoster();calculate();});
+form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],#a_group_size,#a_booking_category,#a_household_confirm'))calculate();});
+sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
 })();
 </script>
-<style id="booking-heading-compact-and-accordion-defaults-20261227">
-.page-masthead h1{font-size:22px!important;line-height:1.25!important;font-weight:700!important;margin:6px 0 3px!important;letter-spacing:0!important}
-#appointment-form>h2{font-size:21px!important;line-height:1.3!important;font-weight:750!important;letter-spacing:0!important;margin:0 0 10px!important}
-#appointmentBookingForm details.booking-options{ }
-#appointmentBookingForm details.booking-options:not([open])>.booking-choice-grid{display:none!important}
-</style>
