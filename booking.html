@@ -31,8 +31,8 @@
 <h2 class="section-head"><span>01</span> Your Details</h2>
 <div class="grid">
 <div class="field"><label for="a_name">Full Name *</label><input id="a_name" name="name" autocomplete="name" maxlength="100" required placeholder="Enter your full name"></div>
-<div class="field"><label for="a_age">Age *</label><input id="a_age" name="age" type="number" min="1" max="110" required placeholder="Age in years"><small class="hint">Under-18 enquiries require a separate process and parent / legal guardian permission.</small></div>
-<div class="field"><label for="a_gender">Gender *</label><select id="a_gender" name="gender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+<div class="field"><label for="a_age">Age *</label><input id="a_age" name="age" type="number" min="1" max="110" placeholder="Age in years"><small class="hint">Optional.</small></div>
+<div class="field"><label for="a_gender">Gender *</label><select id="a_gender" name="gender"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
 <div class="field"><label for="a_phone">WhatsApp / Contact Number *</label><input id="a_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ()-]{8,18}" placeholder="Your contact number"></div>
 <div class="field full"><label for="a_location">Home Service Address / Location *</label><input id="a_location" name="location" autocomplete="street-address" maxlength="180" required placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" name="pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
@@ -78,43 +78,6 @@
 </div>
 </div>
 </div>
-</section>
-<section class="form-section">
-<h2 class="section-head"><span>03</span> Your Requirements</h2>
-<p class="hint" style="margin:0 0 10px">Select the concerns or experiences you would like to discuss.</p>
-<div class="choices">
-<label class="choice"><input type="checkbox" name="a_concerns" value="General relaxation / wellness"><span>General relaxation / wellness</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Neck discomfort"><span>Neck discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Shoulder discomfort"><span>Shoulder discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Upper or lower back discomfort"><span>Upper or lower back discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Sciatica"><span>Sciatica</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Slipped disc / Herniated disc"><span>Slipped disc / Herniated disc</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Spondylosis / spinal concern"><span>Spondylosis / spinal concern</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Nerve compression"><span>Nerve compression</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Arthritis"><span>Arthritis</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Paralysis / Movement limitation"><span>Paralysis / Movement limitation</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Neuropathy"><span>Neuropathy</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Muscle tightness / stiffness"><span>Muscle tightness / stiffness</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Knee discomfort"><span>Knee discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Leg / calf discomfort"><span>Leg / calf discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Foot discomfort"><span>Foot discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Joint discomfort"><span>Joint discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Tingling / numbness"><span>Tingling / numbness</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Weakness / reduced strength"><span>Weakness / reduced strength</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Swelling"><span>Swelling</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Posture-related discomfort"><span>Posture-related discomfort</span></label>
-<label class="choice"><input type="checkbox" name="a_concerns" value="Other concern / discuss privately"><span>Other concern / discuss privately</span></label>
-</div>
-<div class="grid" style="margin-top:12px">
-<div class="field"><label for="a_duration">How long has this been present?</label><select id="a_duration" name="duration"><option value="">Choose if relevant</option><option>Recent / a few days</option><option>1–4 weeks</option><option>1–3 months</option><option>More than 3 months</option></select></div>
-<div class="field"><label for="a_injury">Recent injury or surgery?</label><select id="a_injury" name="injury"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Prefer to discuss privately</option></select></div>
-<div class="field"><label for="a_sensation">Tingling, numbness or weakness?</label><select id="a_sensation" name="sensation"><option value="">Choose an answer</option><option>No</option><option>Yes</option><option>Unsure</option></select></div>
-<div class="field"><label for="a_allergy">Oil, herbal or skin sensitivity?</label><select id="a_allergy" name="allergy"><option value="">Choose an answer</option><option>No known sensitivity</option><option>Yes</option><option>Unsure</option></select></div>
-<div class="field"><label for="a_health_condition">Relevant health condition?</label><select id="a_health_condition" name="health_condition"><option value="">Choose if relevant</option><option>Diabetes</option><option>High blood pressure</option><option>Heart or circulation condition</option><option>Spine / disc-related diagnosis</option><option>Joint or bone condition</option><option>Skin condition</option><option>Pregnancy / postnatal care</option><option>Multiple / other conditions</option><option>Would like to discuss privately</option></select></div>
-<div class="field"><label for="a_medication">Currently taking medication?</label><select id="a_medication" name="medication"><option value="">Choose if relevant</option><option>No regular medication</option><option>Yes</option><option>Would like to discuss privately</option></select></div>
-<div class="field full"><label for="a_notes">Additional notes (Optional)</label><textarea id="a_notes" name="notes" maxlength="500" placeholder="Anything else you would like our team to know?"></textarea></div>
-</div>
-<p class="note" style="margin-top:12px">Care components may include Traditional Nadi Care, Mudra Therapy, Acupressure Care and THEE THYLAM Oil Care, as applicable to the selected service. NAADIVEDA does not prescribe or dispense medicines. Service suitability is discussed before confirmation.</p>
 </section>
 <section class="form-section">
 <h2 class="section-head"><span>04</span> Consent &amp; Confirmation</h2>
@@ -173,11 +136,11 @@ function downloadConsentText(record,bookingCode){const blob=new Blob([makeConsen
 form.addEventListener("submit",async event=>{
  event.preventDefault();const status=document.getElementById("appointmentFormStatus"),submit=document.getElementById("bookingSubmit");
  if(!form.reportValidity())return;
- const age=Number(val("a_age"));if(age<18){status.textContent="Under-18 enquiries require a separate process with parent / legal guardian permission. Please contact NAADIVEDA directly.";return;}
+ 
  if(!currentCare.base||!currentCare.areas.length){status.textContent="Please select Full Body Care or at least one body area.";return;}
  if(!refreshBookingConsent()){status.textContent="Please complete the consent checklist before submitting.";return;}
  if(!document.getElementById("a_data_consent").checked)return;
- const concerns=selectedValues("a_concerns");if(!concerns.length){status.textContent="Please select at least one requirement or concern.";return;}
+ 
  if(!sb){status.textContent="Booking database is unavailable. Please try again later or contact NAADIVEDA.";return;}
  const record=getBookingConsent(),refCode=val("referredById").replace(/\D/g,"");
  if(refCode&&refCode.length!==6){status.textContent="Referrer's ID must contain exactly 6 digits.";return;}
@@ -187,9 +150,9 @@ form.addEventListener("submit",async event=>{
   care_type:currentCare.full?"full":"partial",selected_areas:currentCare.areas,
   service_amount:currentCare.base,referral_code:refCode||null,consent_version:record.version||CONSENT_VERSION,
   consent_snapshot:{...record,data_sharing_acknowledged:true,privacy_notice:"privacy.html"},
-  requirements:{concerns,duration:val("a_duration"),injury:val("a_injury"),sensation:val("a_sensation"),allergy:val("a_allergy"),health_condition:val("a_health_condition"),medication:val("a_medication"),notes:val("a_notes"),referrer_name:val("referredByName")}
+  requirements:{referrer_name:val("referredByName")}
  };
- submit.disabled=true;status.textContent="Saving your enquiry and linking the referral…";
+ const whatsappWindow=window.open("about:blank","_blank");\n submit.disabled=true;status.textContent="Saving your enquiry and linking the referral…";
  try{
   const {data,error}=await sb.rpc("nd_submit_booking",{p:payload});
   if(error)throw error;
@@ -197,11 +160,11 @@ form.addEventListener("submit",async event=>{
   if(!saved||!saved.booking_code)throw new Error("The database did not return a booking reference.");
   currentReferralCode=saved.referral_code||"";
   document.getElementById("myReferralId").textContent=currentReferralCode||"Pending";
-  const msg=["*NAADIVEDA — PERSONAL HOME SERVICE BOOKING ENQUIRY*","*Booking ID:* "+saved.booking_code,"*Name:* "+payload.name,"*Age:* "+payload.age,"*Gender:* "+payload.gender,"*Contact:* "+payload.phone,"*Location:* "+payload.address,"*PIN Code:* "+payload.pin_code,"*Preferred date:* "+(payload.preferred_date||"Not provided"),"","*Selected care:* "+currentCare.name,"*Selected areas:* "+currentCare.areas.join(", "),"*Standard amount:* "+money(currentCare.base),"*Advance after confirmation (50%):* "+money(Math.ceil(currentCare.base/2)),"*Balance after service (50%):* "+money(currentCare.base-Math.ceil(currentCare.base/2)),"","*Customer Referral ID:* "+(saved.referral_code||"Pending"),"*Referred by ID:* "+(refCode||"Not provided"),"*Referral linked:* "+(saved.referral_linked?"Yes":"No"),"*Requirements:* "+concerns.join(", "),"*Duration:* "+payload.requirements.duration,"*Recent injury / surgery:* "+payload.requirements.injury,"*Tingling / numbness / weakness:* "+payload.requirements.sensation,"*Oil / skin sensitivity:* "+payload.requirements.allergy,"*Relevant health condition:* "+payload.requirements.health_condition,"*Current medication:* "+payload.requirements.medication,"*Additional notes:* "+payload.requirements.notes,"*Consent:* Completed by "+record.clientName+" on "+record.date,"","This is an enquiry, not a confirmed appointment. Referral benefit, suitability, final amount, travel charges and availability are verified before confirmation."].join("\n");
+  const msg=["*NAADIVEDA — PERSONAL HOME SERVICE BOOKING ENQUIRY*","*Booking ID:* "+saved.booking_code,"*Name:* "+payload.name,"*Age:* "+payload.age,"*Gender:* "+payload.gender,"*Contact:* "+payload.phone,"*Location:* "+payload.address,"*PIN Code:* "+payload.pin_code,"*Preferred date:* "+(payload.preferred_date||"Not provided"),"","*Selected care:* "+currentCare.name,"*Selected areas:* "+currentCare.areas.join(", "),"*Standard amount:* "+money(currentCare.base),"*Advance after confirmation (50%):* "+money(Math.ceil(currentCare.base/2)),"*Balance after service (50%):* "+money(currentCare.base-Math.ceil(currentCare.base/2)),"","*Customer Referral ID:* "+(saved.referral_code||"Pending"),"*Referred by ID:* "+(refCode||"Not provided"),"*Referral linked:* "+(saved.referral_linked?"Yes":"No"),"*Consent:* Completed by "+record.clientName+" on "+record.date,"","This is an enquiry, not a confirmed appointment. Referral benefit, suitability, final amount, travel charges and availability are verified before confirmation."].join("\n");
   status.textContent="Enquiry saved successfully. Booking ID: "+saved.booking_code+". Opening WhatsApp…";
   try{sessionStorage.removeItem(BOOKING_DRAFT_KEY);}catch(e){}
-  const url="https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);const win=window.open(url,"_blank","noopener");if(!win)location.href=url;
- }catch(error){status.textContent="Booking was not saved: "+(error.message||"Database error")+". Please contact NAADIVEDA; do not submit repeatedly."; }
+  const url="https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);if(whatsappWindow){whatsappWindow.location.href=url;}else{status.textContent="Enquiry saved. WhatsApp could not open in a new tab; opening it in this page…";location.href=url;}
+ }catch(error){if(whatsappWindow)whatsappWindow.close();status.textContent="Booking was not saved: "+(error.message||"Database error")+". Please contact NAADIVEDA; do not submit repeatedly."; }
  finally{submit.disabled=false;}
 });
 </script>
