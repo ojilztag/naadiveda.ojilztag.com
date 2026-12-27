@@ -133,6 +133,152 @@
 <footer class="site-footer"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><p><strong>NAADIVEDA · Traditional Wellness Centre</strong></p><p>Traditional Nadi Care · Mudra Therapy · Acupressure · THEE THYLAM Oil Care</p><div class="footer-links"><a href="index.html">Home</a><a href="wellness-services.html">Services</a><a href="consent.html">Consent</a><a href="client-comfort.html">Client Comfort</a><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a><a href="contact.html">Contact</a></div><p style="margin-top:16px">© NAADIVEDA BY OJILZTAG.COM</p></footer>
 </div>
 
+<script>
+const APPOINTMENT_WHATSAPP_NUMBER="919946670571";
+const CONSENT_SESSION_KEY="naadiveda_booking_consent_v1";
+const BOOKING_DRAFT_KEY="naadiveda_booking_draft_v1";
+const REFERRAL_STORAGE_KEY="naadiveda_referral_id_v1";
+function money(value){return "₹"+Math.round(Number(value)||0).toLocaleString("en-IN");}
+function makeReferralId(){
+ try{
+  let id=localStorage.getItem(REFERRAL_STORAGE_KEY)||"";
+  if(!/^[0-9]{6}$/.test(id)){const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);id=String(100000+(bytes[0]%900000));localStorage.setItem(REFERRAL_STORAGE_KEY,id);}
+  return id;
+ }catch(e){return String(100000+Math.floor(Math.random()*900000));}
+}
+const CURRENT_REFERRAL_ID=makeReferralId();
+document.getElementById("myReferralId").textContent=CURRENT_REFERRAL_ID;
+const form=document.getElementById("appointmentBookingForm");
+const areaInputs=Array.from(document.querySelectorAll('input[name="a_areas"]'));
+const fullInput=document.getElementById("area_full");
+let currentCare={name:"",base:0,full:false,areas:[]};
+function selectedAreas(){return areaInputs.filter(function(x){return x.checked;}).map(function(x){return x.value;});}
+function careDetails(){
+ const areas=selectedAreas();
+ if(!areas.length)return {name:"Select body areas to view your care price.",base:0,full:false,areas:[]};
+ if(fullInput.checked)return {name:"Full Body Care",base:3499,full:true,areas:areas};
+ return {name:"Partial / Selected Body Care",base:1999,full:false,areas:areas};
+}
+function updateReferral(){
+ const count=Number(document.getElementById("referralCount").value)||1;
+ const care=currentCare;
+ const max=care.full?1250:1000;
+ let discount=0;
+ if(care.base>0&&count>=2)discount=Math.round(250+(count-2)*(max-250)/8);
+ discount=Math.min(max,discount);
+ document.getElementById("referralDiscount").textContent=money(discount);
+ document.getElementById("referralPayable").textContent=care.base?money(Math.max(0,care.base-discount)):"Select care";
+ document.getElementById("referralNote").textContent=care.base?(count<2?"Refer at least 2 people to unlock the referral benefit.":"Estimated saving: "+money(discount)+". Final referral benefit is confirmed after verification."):"Select your care first to calculate the referral benefit.";
+}
+function resetReferral(){
+ document.getElementById("referralDiscount").textContent="₹0";
+ document.getElementById("referralPayable").textContent=currentCare.base?money(currentCare.base):"—";
+ document.getElementById("referralNote").textContent=currentCare.base?"Choose the number of referrals and tap Calculate Discount.":"Select your care first to calculate the referral benefit.";
+}
+function updateCare(){
+ currentCare=careDetails();
+ document.getElementById("selectedCareName").textContent=currentCare.name;
+ document.getElementById("bookingTotal").textContent=currentCare.base?money(currentCare.base):"—";
+ document.getElementById("advanceAmount").textContent=currentCare.base?money(Math.ceil(currentCare.base/2)):"—";
+ document.getElementById("balanceAmount").textContent=currentCare.base?money(currentCare.base-Math.ceil(currentCare.base/2)):"—";
+ resetReferral();
+}
+areaInputs.forEach(function(input){
+ input.addEventListener("change",function(){
+  if(input===fullInput&&fullInput.checked){areaInputs.forEach(function(other){if(other!==fullInput)other.checked=false;});}
+  else if(input!==fullInput&&input.checked){fullInput.checked=false;}
+  updateCare();
+ });
+});
+document.getElementById("calculateReferral").addEventListener("click",updateReferral);
+document.getElementById("referralCount").addEventListener("change",resetReferral);
+function getBookingConsent(){try{return JSON.parse(sessionStorage.getItem(CONSENT_SESSION_KEY)||"null");}catch(e){return null;}}
+function refreshBookingConsent(){
+ const record=getBookingConsent(),name=document.getElementById("a_name").value.trim();
+ const valid=!!(record&&record.completed===true&&record.clientName&&name&&record.clientName.toLowerCase()===name.toLowerCase());
+ const status=document.getElementById("bookingConsentStatus"),link=document.getElementById("openConsentChecklist"),check=document.getElementById("a_consent");
+ status.className="consent-status"+(valid?" success":record&&record.completed?" warning":"");
+ status.textContent=valid?"✓ CONSENT SUCCESSFULLY COMPLETED — "+record.clientName+" · "+record.date+". You can continue.":record&&record.completed?"⚠ Consent name does not match. Enter the same name used in the consent checklist.":"Consent is pending. Please complete the checklist before submitting.";
+ link.hidden=valid;link.setAttribute("aria-hidden",String(valid));link.tabIndex=valid?-1:0;check.checked=valid;
+ return valid;
+}
+function saveDraft(){
+ const values={};
+ Array.from(form.elements).forEach(function(el){if(!el.id||el.type==="submit"||el.type==="button")return;values[el.id]=(el.type==="checkbox"||el.type==="radio")?el.checked:el.value;});
+ try{sessionStorage.setItem(BOOKING_DRAFT_KEY,JSON.stringify(values));}catch(e){}
+}
+function restoreDraft(){
+ try{
+  const values=JSON.parse(sessionStorage.getItem(BOOKING_DRAFT_KEY)||"{}");
+  Object.keys(values).forEach(function(id){const el=document.getElementById(id);if(!el)return;if(el.type==="checkbox"||el.type==="radio")el.checked=!!values[id];else el.value=values[id];});
+  if(fullInput.checked)areaInputs.forEach(function(x){if(x!==fullInput)x.checked=false;});
+ }catch(e){}
+ updateCare();refreshBookingConsent();
+}
+document.getElementById("a_name").addEventListener("input",refreshBookingConsent);
+document.getElementById("openConsentChecklist").addEventListener("click",saveDraft);
+window.addEventListener("pageshow",function(){refreshBookingConsent();});
+restoreDraft();
+form.addEventListener("submit",function(event){
+ event.preventDefault();
+ const status=document.getElementById("appointmentFormStatus");
+ if(!form.reportValidity())return;
+ const age=Number(document.getElementById("a_age").value);
+ if(age<18){status.textContent="Under-18 enquiries require a separate process with parent / legal guardian permission. Please contact NAADIVEDA directly.";document.getElementById("a_age").focus();return;}
+ if(!currentCare.base||!currentCare.areas.length){status.textContent="Please select Full Body Care or at least one body area.";document.getElementById("areaChoices").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(!refreshBookingConsent()){status.textContent="Please complete the consent checklist before submitting.";document.getElementById("consent-step").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ const dataConsent=document.getElementById("a_data_consent");
+ if(!dataConsent.checked){dataConsent.focus();return;}
+ const concerns=Array.from(document.querySelectorAll('input[name="a_concerns"]:checked')).map(function(x){return x.value;});
+ if(!concerns.length){status.textContent="Please select at least one requirement or concern.";document.getElementById("areaChoices").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ const val=function(id){return document.getElementById(id).value.trim()||"Not provided";};
+ const record=getBookingConsent();
+ const count=Number(document.getElementById("referralCount").value)||1;
+ const max=currentCare.full?1250:1000;
+ const discount=count>=2?Math.min(max,Math.round(250+(count-2)*(max-250)/8)):0;
+ const estimatedPayable=Math.max(0,currentCare.base-discount);
+ const message=[
+ "*NAADIVEDA — PERSONAL HOME SERVICE BOOKING ENQUIRY*",
+ "*Name:* "+val("a_name"),
+ "*Age:* "+val("a_age"),
+ "*Gender:* "+val("a_gender"),
+ "*Contact:* "+val("a_phone"),
+ "*Location:* "+val("a_location"),
+ "*PIN Code:* "+val("a_pin"),
+ "*Preferred date:* "+val("a_visit"),
+ "",
+ "*Selected care:* "+currentCare.name,
+ "*Selected areas:* "+currentCare.areas.join(", "),
+ "*Standard booking amount:* "+money(currentCare.base),
+ "*Advance after confirmation (50%):* "+money(Math.ceil(currentCare.base/2)),
+ "*Balance after service (50%):* "+money(currentCare.base-Math.ceil(currentCare.base/2)),
+ "",
+ "*Referral ID:* "+CURRENT_REFERRAL_ID,
+ "*Referrals selected in calculator:* "+count,
+ "*Estimated referral discount:* "+money(discount),
+ "*Estimated amount after referral benefit:* "+money(estimatedPayable),
+ "*Referred by:* "+val("referredByName"),
+ "*Referrer's ID:* "+val("referredById"),
+ "",
+ "*Requirements:* "+concerns.join(", "),
+ "*Duration:* "+val("a_duration"),
+ "*Recent injury / surgery:* "+val("a_injury"),
+ "*Tingling / numbness / weakness:* "+val("a_sensation"),
+ "*Oil / skin sensitivity:* "+val("a_allergy"),
+ "*Relevant health condition:* "+val("a_health_condition"),
+ "*Current medication:* "+val("a_medication"),
+ "*Additional notes:* "+val("a_notes"),
+ "*Consent:* Completed by "+record.clientName+" on "+record.date,
+ "",
+ "*Note:* This is an enquiry, not a confirmed appointment. Referral benefit, suitability, final amount, travel charges and availability are verified by NAADIVEDA before confirmation. No advance is requested before confirmation."
+ ].join("\n");
+ status.textContent="Opening WhatsApp with your booking enquiry…";
+ saveDraft();
+ const url="https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+ const win=window.open(url,"_blank","noopener");
+ if(!win)window.location.href=url;
+});
+</script>
 <script src="/assets/js/naadiveda-navigation.js?v=20261225-footer2" defer></script>
 </body>
 </html>
