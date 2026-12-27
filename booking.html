@@ -1536,6 +1536,9 @@ body{padding-top:82px!important}
 }
 </style><style id="booking-simple-heading-accordion">
 #appointment-form>h2{font-size:21px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;margin:0 0 10px!important}
+</style><style id="booking-consent-success-state">
+#bookingConsentStatus{display:block;margin:12px 0 8px;padding:12px 14px;border-radius:12px;line-height:1.55;transition:background .2s,border-color .2s}
+#bookingConsentStatus:empty{display:none}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Booking</h2>
 <p class="lead">Select the service, number of people and visit details to view the estimated price.</p>
@@ -1707,10 +1710,10 @@ function refreshBookingConsent(){
   status.textContent=valid?"✓ CONSENT COMPLETED — സമ്മതം പൂർത്തിയായി — "+consent.clientName+" · "+consent.date+". You can continue with your booking. / ഇനി ബുക്കിംഗ് തുടരാം.":(consent&&consent.completed?"⚠ CONSENT NAME MISMATCH — കൺസെന്റ് പേരും ബുക്കിംഗ് പേരും പൊരുത്തപ്പെടുന്നില്ല. Please enter the exact same client name in both places. / രണ്ട് സ്ഥലങ്ങളിലും ഒരേ ക്ലയന്റിന്റെ പേര് കൃത്യമായി നൽകുക.":"Please review and complete the consent checklist using the button below. / താഴെയുള്ള ബട്ടൺ ഉപയോഗിച്ച് സമ്മതപത്രം വായിച്ച് പൂർത്തിയാക്കുക. The name must match the booking name. / ബുക്കിംഗിലെ പേരും കൺസെന്റിലെ പേരും ഒരുപോലെ ആയിരിക്കണം.");
   status.style.color=valid?"#176b3b":(consent&&consent.completed?"#9b2c24":"");
   status.style.fontWeight=valid||consent&&consent.completed?"800":"";
-  status.style.background=consent&&consent.completed&&!valid?"#fff1ef":"";
-  status.style.border=consent&&consent.completed&&!valid?"1px solid #e7b6b0":"";
-  status.style.borderRadius=consent&&consent.completed&&!valid?"10px":"";
-  status.style.padding=consent&&consent.completed&&!valid?"12px":"";
+  status.style.background=valid?"#eaf7ee":(consent&&consent.completed?"#fff1ef":"");
+  status.style.border=valid?"1px solid #a9d5b5":(consent&&consent.completed?"1px solid #e7b6b0":"");
+  status.style.borderRadius=(valid||consent&&consent.completed)?"10px":"";
+  status.style.padding=(valid||consent&&consent.completed)?"12px":"";
   status.setAttribute("role",consent&&consent.completed&&!valid?"alert":"status");
  }
  if(link){link.hidden=valid;link.setAttribute("aria-hidden",valid?"true":"false");link.tabIndex=valid?-1:0;}
