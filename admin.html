@@ -24,8 +24,8 @@ h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted
 </section>
 <section id="app" class="hidden">
 <div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Overview</h2><p class="muted">Live records visible to your signed-in Admin account under current RLS policies.</p></div><button id="refresh" class="secondary">Refresh data</button></div><div class="grid" id="stats"></div></div>
-<div class="panel"><h2>Search records</h2><div class="row"><input id="search" placeholder="Search loaded records (name, phone, Referral ID...)"><select id="tableSelect"><option value="all">All tables</option><option>referrers</option><option>referral_enquiries</option><option>daily_referral_summary</option><option>daily_referral_benefits</option></select><button id="searchBtn">Search</button></div><div id="dataMsg" class="status">Loading records…</div><div id="results"></div></div>
-<div class="panel"><h2>Important operating notes</h2><p>Daily groups must be counted by India local calendar date, with duplicate-person prevention and historical records retained. This dashboard currently provides secure sign-in and read/search visibility only. It does not approve benefits or close daily groups until the database columns and write policies/RPC functions are implemented and verified.</p></div>
+<div class="panel"><h2>Search records</h2><div class="row"><input id="search" placeholder="Search loaded records (name, phone, Referral ID...)"><select id="tableSelect"><option value="all">All tables</option><option>nd_customers</option><option>nd_bookings</option><option>nd_referral_events</option><option>nd_referral_benefit_reviews</option><option>nd_admin_audit</option><option>referrers</option><option>referral_enquiries</option><option>daily_referral_summary</option><option>daily_referral_benefits</option></select><button id="searchBtn">Search</button></div><div id="dataMsg" class="status">Loading records…</div><div id="results"></div></div>
+<div class="panel"><h2>Important operating notes</h2><p>Daily groups must be counted by India local calendar date, with duplicate-person prevention and historical records retained. New nd_* tables are the booking/referral system. Referral events represent distinct registered people. Benefit approval and daily closing must be performed only after the matching database workflow is installed; this dashboard does not yet provide those actions. Consent files are not yet stored in the private bucket.</p></div>
 </section>
 </main>
 <script>
@@ -33,7 +33,7 @@ h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted
  const cfg=window.NAADIVEDA_SUPABASE_CONFIG;
  const sb=window.supabase&&cfg?window.supabase.createClient(cfg.url,cfg.publishableKey):null;
  const $=id=>document.getElementById(id);
- const tables=['referrers','referral_enquiries','daily_referral_summary','daily_referral_benefits'];
+ const tables=['nd_customers','nd_bookings','nd_referral_events','nd_referral_benefit_reviews','nd_admin_audit','referrers','referral_enquiries','daily_referral_summary','daily_referral_benefits'];
  let rowsByTable={};
  function msg(el,text,kind){el.textContent=text;el.className='status '+(kind||'');}
  function isAdmin(user){return !!(user&&user.app_metadata&&user.app_metadata.role==='admin');}
@@ -59,7 +59,7 @@ h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted
    if(error){rowsByTable[t]=[];errors.push(t+': '+error.message);}else rowsByTable[t]=data||[];
   }
   $('stats').innerHTML=tables.map(t=>'<div class="stat"><span class="muted">'+t+'</span><b>'+((rowsByTable[t]||[]).length)+'</b><span class="muted">loaded rows (max 500)</span></div>').join('');
-  msg($('dataMsg'),errors.length?'Some tables could not be read: '+errors.join(' | '):'All four tables loaded successfully. Counts below are loaded records, not verified unique daily referrals.',errors.length?'bad':'good');
+  msg($('dataMsg'),errors.length?'Some tables could not be read: '+errors.join(' | '):'All available tables loaded. Counts are limited to the latest 500 rows per table.',errors.length?'bad':'good');
   render();
  }
  function render(){
