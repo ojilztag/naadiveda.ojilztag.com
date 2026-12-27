@@ -1756,7 +1756,7 @@ ${itemLines}
 *Client consent:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}.
 *Travel:* No separate charge below 60 km from the centre. At 60 km and above, actual travel charges are discussed and agreed before confirmation.
 
-*Important:* This is an enquiry and estimate, not a confirmed appointment. Final price, availability and travel charges are confirmed before payment. The 50% advance is calculated from the final booking total.`;
+*Important:* This is an enquiry and estimate, not a confirmed appointment. Final price, availability and travel charges are confirmed before payment. The 50% advance is calculated from the final single-person booking amount.`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your enquiry details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
