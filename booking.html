@@ -1555,7 +1555,16 @@ body{padding-top:82px!important}
 <div class="booking-form-grid">
 <div class="field"><label for="a_gender">Participant Gender / ലിംഗം *</label><select id="a_gender" required><option value="" selected disabled>Select gender</option><option value="Male">Male / പുരുഷൻ</option><option value="Female">Female / സ്ത്രീ</option></select><small>One booking · One participant · One visit.</small></div>
 <div class="field"><div class="booking-form-note"><strong>Single-Person Booking / ഒരാൾക്കുള്ള ബുക്കിംഗ്</strong><br>Each booking is for one participant only. A separate booking is required for another person.</div></div>
-</div><div class="booking-form-note referral-discount-note"><strong>Referral Benefit / പരിചയപ്പെടുത്തൽ ആനുകൂല്യം</strong><br>നിങ്ങളുടെ പരിചയത്തിലുള്ള ഒരാളെ NAADIVEDA-യുമായി ബന്ധിപ്പിച്ചാൽ, നിങ്ങൾക്ക് പ്രത്യേക ഡിസ്കൗണ്ടുകൾ നേടാം. / Connect someone you know with NAADIVEDA and you may receive special discounts.</div><h3>03 · Body Areas of Interest</h3>
+</div><div class="booking-form-note referral-discount-note"><strong>Referral Benefit / പരിചയപ്പെടുത്തൽ ആനുകൂല്യം</strong><br>നിങ്ങളുടെ പരിചയത്തിലുള്ള ഒരാളെ NAADIVEDA-യുമായി ബന്ധിപ്പിച്ചാൽ, നിങ്ങൾക്ക് പ്രത്യേക ഡിസ്കൗണ്ടുകൾ നേടാം. / Connect someone you know with NAADIVEDA and you may receive special discounts.<div class="referral-calculator" id="referralDiscountCalculator">
+ <h4>Referral Discount Calculator / ഡിസ്കൗണ്ട് കാൽക്കുലേറ്റർ</h4>
+ <p>നിങ്ങൾ പരിചയപ്പെടുത്തുന്ന ആളുകളുടെ എണ്ണം തിരഞ്ഞെടുക്കൂ. ലഭിക്കാവുന്ന ഡിസ്കൗണ്ട് ഇവിടെ കാണാം.</p>
+ <div class="booking-form-grid">
+  <div class="field"><label for="referral_people">Number of Referrals / ആളുകളുടെ എണ്ണം</label><select id="referral_people"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select></div>
+  <div class="field"><label for="referral_care">Service Type / സേവനം</label><select id="referral_care"><option value="partial">Selected / Partial Body Care</option><option value="full">Full Body Care</option></select></div>
+ </div>
+ <div class="referral-result" aria-live="polite"><span>Estimated Discount / ലഭിക്കാവുന്ന ഡിസ്കൗണ്ട്</span><strong id="referral_discount_amount">₹0</strong><small id="referral_discount_note">3 പേരിൽ താഴെ പഴയ ഡിസ്കൗണ്ട് നിരക്ക് പ്രകാരം ഇളവില്ല.</small></div>
+ <small class="referral-calculator-footnote">പഴയ ഡിസ്കൗണ്ട് രീതിയനുസരിച്ചുള്ള കണക്കാണ്. യഥാർത്ഥ ഡിസ്കൗണ്ട് റഫറൽ സ്ഥിരീകരണത്തിന് ശേഷം ബാധകമാകും.</small>
+</div></div><h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
 <details class="booking-options"><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice booking-full-body"><input type="checkbox" name="a_areas" value="Full Body"><span><strong>Full Body</strong><small>Includes all listed body areas · Full Body Care</small></span></label>
@@ -2136,5 +2145,19 @@ function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
 form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"]'))calculate();});
 sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
+})();
+</script>
+<script id="naadiveda-referral-discount-calculator">
+(function(){
+ const people=document.getElementById("referral_people"),care=document.getElementById("referral_care"),amount=document.getElementById("referral_discount_amount"),note=document.getElementById("referral_discount_note");
+ if(!people||!care||!amount||!note)return;
+ const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+ function update(){
+  const count=Number(people.value)||1,full=care.value==="full",max=full?2500:1000;
+  const discount=count<3?0:count>=6?max:Math.round(max*(count-2)/4);
+  amount.textContent=money(discount);
+  note.textContent=count<3?"3 പേരിൽ താഴെ പഴയ ഡിസ്കൗണ്ട് നിരക്ക് പ്രകാരം ഇളവില്ല.":"ഓരോരുത്തർക്കും ലഭിക്കാവുന്ന ഡിസ്കൗണ്ട് · "+(full?"Full Body Care":"Selected / Partial Body Care");
+ }
+ people.addEventListener("change",update);care.addEventListener("change",update);update();
 })();
 </script>
