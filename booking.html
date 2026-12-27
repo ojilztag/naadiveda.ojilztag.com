@@ -1541,14 +1541,16 @@ body{padding-top:82px!important}
 #bookingConsentStatus:empty{display:none}
 </style>
 <style id="naadiveda-referral-inline-styles">
-.referral-inline{margin-top:13px;padding:12px;border:1px solid #d8e3d6;border-radius:14px;background:#edf5ec}
-.referral-inline h4{margin:0 0 5px;color:#174b30;font-size:14px;line-height:1.4}
-.referral-inline>p{margin:0 0 9px;color:#617064;font-size:12px;line-height:1.45}
-.referral-inline>label{display:block;margin-bottom:5px;color:#244532;font-size:12px;font-weight:750}
-.referral-inline select{width:100%;padding:10px;border:1px solid #d5dfd4;border-radius:10px;background:#fff;color:#243b2d;font:inherit;font-size:14px}
-.referral-inline-result{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding:9px 10px;border:1px solid #d7e2d4;border-radius:10px;background:#fff;font-size:12px;line-height:1.4}
-.referral-inline-result strong{color:#174b30;font-size:17px;white-space:nowrap}
-.referral-inline small{display:block;margin-top:7px;color:#647467;font-size:11px;line-height:1.45}
+.referral-inline{margin-top:10px;padding:10px;border:1px solid #d8e3d6;border-radius:11px;background:#edf5ec}
+.referral-title{display:block;margin:0 0 7px;color:#174b30;font-size:13px;line-height:1.3}
+.referral-inline>label{display:block;margin-bottom:4px;color:#244532;font-size:11px;font-weight:700}
+.referral-inline select{width:100%;padding:8px 9px;border:1px solid #d5dfd4;border-radius:8px;background:#fff;color:#243b2d;font:inherit;font-size:13px}
+.referral-calculate-btn{width:100%;margin-top:7px;padding:9px 10px;border:0;border-radius:8px;background:#174b30;color:#fff;font-size:12px;font-weight:700}
+.referral-inline-result{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:6px;padding:7px 8px;border:1px solid #d7e2d4;border-radius:8px;background:#fff;font-size:11px;line-height:1.3}
+.referral-inline-result strong{color:#174b30;font-size:15px;white-space:nowrap}
+.referral-pay-result{background:#e3f0e3;border-color:#b9d1b8}
+.referral-pay-result strong{font-size:18px}
+.referral-inline small{display:block;margin-top:5px;color:#647467;font-size:10px;line-height:1.3}
 </style>
 </head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Booking</h2>
@@ -1680,18 +1682,18 @@ function generateReferralId(){
 const CURRENT_REFERRAL_ID=generateReferralId();
 function initReferralCalculator(full,base){
  const panel=document.getElementById("referralInline"),people=document.getElementById("referral_people");
- const amount=document.getElementById("referral_discount_amount"),price=document.getElementById("referral_discounted_price"),note=document.getElementById("referral_discount_note");
- if(!panel||!people||!amount||!price||!note)return;
+ const amount=document.getElementById("referral_discount_amount"),price=document.getElementById("referral_discounted_price"),note=document.getElementById("referral_discount_note"),button=document.getElementById("referral_calculate_btn");
+ if(!panel||!people||!amount||!price||!note||!button)return;
  const money=n=>"₹"+Number(n).toLocaleString("en-IN");
  function update(){
-  const count=Number(people.value)||1;
-  const max=full?2500:1000;
+  const count=Number(people.value)||1,max=full?2500:1000;
   const discount=count<3?0:count>=6?max:Math.round(max*(count-2)/4);
   amount.textContent=money(discount);
   price.textContent=money(Math.max(0,base-discount));
-  note.textContent=count<3?"3 പേരിൽ താഴെ ഡിസ്കൗണ്ട് ലഭ്യമല്ല.":count+" പേരെ പരിചയപ്പെടുത്തിയാൽ "+money(discount)+" വരെ ഒരാൾക്ക് കുറവ് ലഭിക്കാം. അന്തിമ ഡിസ്കൗണ്ട് റഫറൽ സ്ഥിരീകരണത്തിന് വിധേയം.";
+  note.textContent=count<3?"Refer 3 or more people to unlock a discount.":"Estimated saving: "+money(discount)+" per person. Final discount is subject to referral confirmation.";
  }
- people.addEventListener("change",update);update();
+ button.addEventListener("click",update);
+ people.addEventListener("change",()=>{amount.textContent="₹0";price.textContent=money(base);note.textContent="Tap Calculate Discount to see your estimated price.";});
 }
 
 
@@ -2176,7 +2178,7 @@ function calculate(){
   let pay=summary.querySelector(".group-payment-summary");
   if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}
   const referralCount=pay.querySelector("#referral_people")?.value||"1";
-  pay.innerHTML='<div class="service-advance-line"><span>Booking total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><section class="referral-inline" id="referralInline"><h4>Referral Discount Calculator / റഫറൽ ഡിസ്കൗണ്ട് കാൽക്കുലേറ്റർ</h4><p>കൂടുതൽ പേരെ പരിചയപ്പെടുത്തുമ്പോൾ ലഭിക്കാവുന്ന ഡിസ്കൗണ്ട് കണക്കാക്കി നോക്കൂ.</p><label for="referral_people">Number of Referrals / ആളുകളുടെ എണ്ണം</label><select id="referral_people"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><div class="referral-inline-result"><span>Discount per person / ഒരാൾക്കുള്ള ഡിസ്കൗണ്ട്</span><strong id="referral_discount_amount">₹0</strong></div><div class="referral-inline-result"><span>Estimated amount after discount / ഡിസ്കൗണ്ടിന് ശേഷമുള്ള തുക</span><strong id="referral_discounted_price">'+money(perPerson)+'</strong></div><small id="referral_discount_note">3 പേരിൽ നിന്ന് ഡിസ്കൗണ്ട് ലഭിക്കും. അന്തിമ ആനുകൂല്യം റഫറൽ സ്ഥിരീകരണത്തിന് വിധേയം.</small></section>';
+  pay.innerHTML='<div class="service-advance-line"><span>Booking total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><section class="referral-inline" id="referralInline"><strong class="referral-title">Referral Discount Calculator</strong><label for="referral_people">Number of referrals</label><select id="referral_people"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><button type="button" id="referral_calculate_btn" class="referral-calculate-btn">Calculate Discount</button><div class="referral-inline-result"><span>Discount per person</span><strong id="referral_discount_amount">₹0</strong></div><div class="referral-inline-result referral-pay-result"><span>You pay only</span><strong id="referral_discounted_price">'+money(perPerson)+'</strong></div><small id="referral_discount_note">Final discount is subject to referral confirmation.</small></section>';
   const restoredCount=pay.querySelector("#referral_people");if(restoredCount)restoredCount.value=referralCount;
   initReferralCalculator(fullBody,perPerson);
  }
