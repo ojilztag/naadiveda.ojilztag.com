@@ -25,7 +25,7 @@ h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted
 <section id="app" class="hidden">
 <div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Overview</h2><p class="muted">Live records visible to your signed-in Admin account under current RLS policies.</p></div><button id="refresh" class="secondary">Refresh data</button></div><div class="grid" id="stats"></div></div>
 <div class="panel"><h2>Search records</h2><div class="row"><input id="search" placeholder="Search loaded records (name, phone, Referral ID...)"><select id="tableSelect"><option value="all">All registration &amp; referral data</option><option>nd_registrations</option><option>nd_referral_people</option><option>nd_customers</option><option>nd_bookings</option><option>nd_referral_events</option><option>nd_referral_benefit_reviews</option><option>nd_admin_audit</option><option>referrers</option><option>referral_enquiries</option><option>daily_referral_summary</option><option>daily_referral_benefits</option></select><button id="searchBtn">Search</button></div><div id="dataMsg" class="status">Loading records…</div><div id="results"></div></div>
-<div class="panel"><h2>Important operating notes</h2><p>Daily groups must be counted by India local calendar date, with duplicate-person prevention and historical records retained. Registration & Referral records are stored in nd_registrations and nd_referral_people after the new SQL migration is applied. This admin page currently provides read/search visibility only; duplicate review, discount approval and final benefit actions are not yet implemented.</p></div>
+<div class="panel"><h2>Important operating notes</h2><p>Referral count is derived only from completed rows in nd_registrations whose referred_by_registration_id points to the referrer. Names merely invited or typed do not count. Apply the registration migration and the v2 hardening migration before accepting live registrations. This dashboard currently provides secure read/search visibility; manual approval, discount authorisation and audit actions are not yet implemented.</p></div>
 </section>
 </main>
 <script>
@@ -65,7 +65,7 @@ h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted
  function render(){
   const q=$('search').value.trim().toLowerCase(),pick=$('tableSelect').value;
   let items=[];
-  for(const t of tables){if(pick!=='all'&&pick!==t)continue;(rowsByTable[t]||[]).forEach(r=>{const str=JSON.stringify(r).toLowerCase();if(!q||str.includes(q))items.push({table:t,row:r});});}
+  for(const t of tables){if(pick!=='all'&&pick!==t)continue;(rowsByTable[t]||[]).forEach(r=>{const row={...r};if(t==='nd_registrations'){row.completed_referral_count=(rowsByTable.nd_registrations||[]).filter(x=>x.referred_by_registration_id===r.id).length;}const str=JSON.stringify(row).toLowerCase();if(!q||str.includes(q))items.push({table:t,row});});}
   if(!items.length){$('results').innerHTML='<p class="muted">No matching records were returned. Check table permissions or search terms.</p>';return;}
   $('results').innerHTML='<div class="tablewrap"><table><thead><tr><th>Table</th><th>Record</th></tr></thead><tbody>'+items.map(x=>'<tr><td><b>'+escapeHtml(x.table)+'</b></td><td class="json">'+escapeHtml(JSON.stringify(x.row,null,2))+'</td></tr>').join('')+'</tbody></table></div>';
  }
