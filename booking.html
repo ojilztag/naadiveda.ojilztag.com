@@ -1684,16 +1684,17 @@ function initReferralCalculator(full,base){
  const panel=document.getElementById("referralInline"),people=document.getElementById("referral_people");
  const amount=document.getElementById("referral_discount_amount"),price=document.getElementById("referral_discounted_price"),note=document.getElementById("referral_discount_note"),button=document.getElementById("referral_calculate_btn");
  if(!panel||!people||!amount||!price||!note||!button)return;
- const money=n=>"₹"+Number(n).toLocaleString("en-IN");
- function update(){
-  const count=Number(people.value)||1,max=full?2500:1000;
-  const discount=count<3?0:count>=6?max:Math.round(max*(count-2)/4);
+ const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+ const calculateDiscount=()=>{
+  const count=Math.min(10,Math.max(1,Number(people.value)||1));
+  const maximum=full?2500:1000;
+  const discount=count<3?0:count>=6?maximum:Math.round(maximum*(count-2)/4);
   amount.textContent=money(discount);
   price.textContent=money(Math.max(0,base-discount));
-  note.textContent=count<3?"Refer 3 or more people to unlock a discount.":"Estimated saving: "+money(discount)+" per person. Final discount is subject to referral confirmation.";
- }
- button.addEventListener("click",update);
- people.addEventListener("change",()=>{amount.textContent="₹0";price.textContent=money(base);note.textContent="Tap Calculate Discount to see your estimated price.";});
+  note.textContent=count<3?"Refer 3 or more people to unlock a discount.":"Estimated saving per person: "+money(discount)+". Final discount is confirmed after referral verification.";
+ };
+ button.onclick=(event)=>{event.preventDefault();event.stopPropagation();calculateDiscount();};
+ people.onchange=()=>{amount.textContent="₹0";price.textContent=money(base);note.textContent="Tap Calculate Discount to view your estimated price.";};
 }
 
 
