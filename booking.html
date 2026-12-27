@@ -1539,22 +1539,20 @@ body{padding-top:82px!important}
 </style><style id="booking-consent-success-state">
 #bookingConsentStatus{display:block;margin:12px 0 8px;padding:12px 14px;border-radius:12px;line-height:1.55;transition:background .2s,border-color .2s}
 #bookingConsentStatus:empty{display:none}
-</style><style id="naadiveda-referral-payment-box">
-.referral-payment-box{margin:18px 0 16px;padding:15px;border:1px solid #d8e3d6;border-radius:18px;background:#edf5ec;color:#244532;box-shadow:0 5px 16px rgba(20,65,42,.05)}
-.referral-box-heading{display:flex;gap:10px;align-items:center;margin-bottom:12px}
-.referral-box-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#174b30;color:#fff;font-size:20px;font-weight:900}
-.referral-box-heading h3{margin:0!important;padding:0!important;border:0!important;font-size:16px!important;line-height:1.35;color:#174b30!important}
-.referral-box-heading p{margin:3px 0 0;color:#5b6c60;font-size:13px;line-height:1.45}
-.referral-calculator-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.referral-payment-box .field{min-width:0;padding:9px;border:1px solid #dce5da;border-radius:12px;background:#fff}
-.referral-payment-box .field label{display:block;margin-bottom:6px;font-size:12px;font-weight:800;color:#244532}
-.referral-payment-box select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #d5dfd4;border-radius:9px;background:#fbfcf9;padding:10px;color:#243b2d;font:inherit;font-size:14px}
-.referral-calculator-results{margin-top:10px;padding:10px 12px;border:1px solid #d7e2d4;border-radius:12px;background:#fff}
-.referral-result-line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e8eee6;font-size:13px}
-.referral-result-line:last-of-type{border-bottom:0}
-.referral-result-line strong{color:#174b30;font-size:17px;white-space:nowrap}
-.referral-calculator-results small,.referral-calculator-footnote{display:block;margin-top:7px;color:#647467;font-size:11px;line-height:1.45}
-@media(max-width:560px){.referral-calculator-fields{grid-template-columns:1fr}}
+</style>
+<style id="naadiveda-referral-inline-styles">
+.referral-inline{margin-top:14px;padding:13px;border:1px solid #d8e3d6;border-radius:15px;background:#edf5ec}
+.referral-inline h4{margin:0 0 5px;color:#174b30;font-size:15px}
+.referral-inline>p{margin:0 0 10px;color:#617064;font-size:12px;line-height:1.5}
+.referral-choice{display:flex;gap:10px;flex-wrap:wrap;margin:9px 0}
+.referral-choice label{display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #d6e2d4;border-radius:10px;background:#fff;font-weight:700;font-size:13px}
+.referral-inline-fields{display:none;margin-top:10px}
+.referral-inline-fields.is-visible{display:block}
+.referral-inline-fields label{display:block;margin-bottom:6px;font-size:12px;font-weight:750;color:#244532}
+.referral-inline-fields select{width:100%;padding:10px;border:1px solid #d5dfd4;border-radius:10px;background:#fff;color:#243b2d;font:inherit}
+.referral-inline-result{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid #d7e2d4;border-radius:11px;background:#fff;font-size:13px}
+.referral-inline-result strong{color:#174b30;font-size:19px;white-space:nowrap}
+.referral-inline-fields small{display:block;margin-top:7px;color:#647467;font-size:11px;line-height:1.45}
 </style>
 </head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section" id="appointment-form">
 <h2>Booking</h2>
@@ -1652,19 +1650,7 @@ body{padding-top:82px!important}
 </div>
 
 <div class="booking-form-consent" id="consent-step"><strong>Client Consent Checklist *</strong><p class="booking-form-note" id="bookingConsentStatus">Please complete the required consent checklist before sending your booking request.</p><a class="btn btn-outline" id="openConsentChecklist" href="session-consent.html?return=booking">Review Consent Checklist</a><input id="a_consent" type="checkbox" hidden aria-hidden="true" tabindex="-1"><p class="booking-form-note">Complete the checklist above. Consent and comfort will be reconfirmed in person before the session.</p></div><div class="booking-form-consent"><label><input id="a_data_consent" type="checkbox" required> I agree to share the details I provide, including any health-related information I choose to disclose, with NAADIVEDA through WhatsApp only for appointment coordination and service suitability discussion. I have read the <a href="privacy.html" target="_blank" rel="noopener">Privacy &amp; Confidentiality Notice</a>. *</label></div>
-<section class="referral-payment-box referral-mini-calculator" id="referralDiscountCalculator" aria-labelledby="referralBoxTitle">
- <div class="referral-box-heading"><span class="referral-box-icon">↗</span><div><h3 id="referralBoxTitle">Referral Benefit / പരിചയപ്പെടുത്തൽ ആനുകൂല്യം</h3><p>കൂടുതൽ പേരെ പരിചയപ്പെടുത്തൂ, കൂടുതൽ ഡിസ്കൗണ്ട് നേടൂ.</p></div></div>
- <div class="referral-calculator-fields">
-  <div class="field"><label for="referral_people">Number of Referrals / ആളുകളുടെ എണ്ണം</label><select id="referral_people"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select></div>
-  <div class="field"><label for="referral_care">Service Type / സേവനം</label><select id="referral_care"><option value="partial">Selected / Partial Body Care</option><option value="full">Full Body Care</option></select></div>
- </div>
- <div class="referral-calculator-results" aria-live="polite">
-  <div class="referral-result-line"><span>Discount per person / ഒരാൾക്കുള്ള ഡിസ്കൗണ്ട്</span><strong id="referral_discount_amount">₹0</strong></div>
-  <div class="referral-result-line"><span>Total benefit / ആകെ ഡിസ്കൗണ്ട്</span><strong id="referral_discount_total">₹0</strong></div>
-  <small id="referral_discount_note">3 പേരിൽ താഴെ ഡിസ്കൗണ്ട് ലഭ്യമല്ല.</small>
- </div>
- <small class="referral-calculator-footnote">ഡിസ്കൗണ്ട് റഫറൽ സ്ഥിരീകരണത്തിന് വിധേയം.</small>
-</section>
+
 <button class="btn btn-green booking-submit" type="submit">Send Online Home Service Request via WhatsApp</button>
 <p class="booking-form-note">A 50% advance is required after availability and the final service/travel amount are confirmed. The remaining 50% is payable after the session. No payment is requested before NAADIVEDA confirms the appointment details. / ലഭ്യതയും തുകയും ഉറപ്പാക്കിയശേഷം 50% അഡ്വാൻസ് നൽകി ബുക്കിംഗ് സ്ഥിരീകരിക്കാം; ശേഷിക്കുന്ന തുക സെഷനുശേഷം നൽകാം.</p>
 <p id="appointmentFormStatus" class="booking-form-status" role="status" aria-live="polite"></p>
@@ -1697,21 +1683,23 @@ function generateReferralId(){
 }
 const CURRENT_REFERRAL_ID=generateReferralId();
 function initReferralCalculator(){
- const people=document.getElementById("referral_people"),care=document.getElementById("referral_care");
- const per=document.getElementById("referral_discount_amount"),total=document.getElementById("referral_discount_total"),note=document.getElementById("referral_discount_note");
- const idNode=document.getElementById("yourReferralId");
- if(idNode)idNode.textContent=CURRENT_REFERRAL_ID;
- if(!people||!care||!per||!total||!note)return;
+ const panel=document.getElementById("referralInline"),fields=document.getElementById("referralInlineFields");
+ const people=document.getElementById("referral_people"),amount=document.getElementById("referral_discount_amount"),note=document.getElementById("referral_discount_note");
+ if(!panel||!fields||!people||!amount||!note)return;
  const money=n=>"₹"+Number(n).toLocaleString("en-IN");
  function update(){
-  const count=Number(people.value)||1,full=care.value==="full",max=full?2500:1000;
-  const each=count<3?0:count>=6?max:Math.round(max*(count-2)/4);
-  per.textContent=money(each);total.textContent=money(each*count);
-  note.textContent=count<3?"3 പേരിൽ താഴെ പഴയ ഡിസ്കൗണ്ട് നിരക്ക് പ്രകാരം ഇളവില്ല.":(full?"Full Body Care":"Selected / Partial Body Care")+" · ഓരോ റഫറലിനും "+money(each)+" വരെ; സ്ഥിരീകരണത്തിന് വിധേയം.";
+  const wants=panel.querySelector('input[name="wants_referral"]:checked')?.value==="yes";
+  fields.classList.toggle("is-visible",wants);
+  if(!wants)return;
+  const count=Number(people.value)||1;
+  const selected=window.naadivedaCareSelection?window.naadivedaCareSelection():null;
+  const full=!!selected?.fullBody,max=full?2500:1000;
+  const discount=count<3?0:count>=6?max:Math.round(max*(count-2)/4);
+  amount.textContent=money(discount);
+  note.textContent=count<3?"3 പേരിൽ താഴെ ഡിസ്കൗണ്ട് ലഭ്യമല്ല.":(full?"Full Body Care":"Selected / Partial Body Care")+" · "+count+" പേരെ ബന്ധിപ്പിച്ചാൽ "+money(discount)+" വരെ ഡിസ്കൗണ്ട് ലഭിക്കാം. സ്ഥിരീകരണത്തിന് വിധേയം.";
  }
- people.addEventListener("change",update);care.addEventListener("change",update);update();
+ panel.addEventListener("change",update);people.addEventListener("change",update);update();
 }
-initReferralCalculator();
 
 
 function updateQuestionWording(){
@@ -1801,6 +1789,8 @@ function submitAppointment(event){
 *PIN Code:* ${val("a_pin")}
 *Gender:* ${gender}
 *My NAADIVEDA Referral ID:* ${CURRENT_REFERRAL_ID}
+*Interested in referring others:* ${document.querySelector('input[name="wants_referral"]:checked')?.value==="yes"?"Yes":"No"}
+${document.querySelector('input[name="wants_referral"]:checked')?.value==="yes"?"*Potential referrals:* "+val("referral_people")+" people\n*Estimated referral discount:* "+(document.getElementById("referral_discount_amount")?.textContent||"₹0")+" (subject to confirmation)":""}
 
 *Under-18 enquiries:* Separate process with parent / legal guardian permission required
 *Selected services:*
@@ -2190,8 +2180,9 @@ function calculate(){
  const breakdown=document.getElementById("selectedAreaPriceBreakdown"),totalEl=document.getElementById("serviceTotal");
  if(breakdown){const careLabel=fullBody?"Full Body Care":"Partial / Selected Body Care";breakdown.innerHTML=selected.length?'<div class="selected-care-state"><strong>Selected care</strong><span>'+careLabel+'</span></div><div class="price-per-person"><span>Booking amount</span><strong>'+money(perPerson)+'</strong></div>':'<p>Select body areas to view your care price.</p>';}
  if(totalEl)totalEl.textContent=selected.length?money(total):"—";
+ const referralAmount=document.getElementById("referral_discount_amount");if(referralAmount){const count=Number(document.getElementById("referral_people")?.value)||1,max=fullBody?2500:1000,d=count<3?0:count>=6?max:Math.round(max*(count-2)/4);referralAmount.textContent=money(d);}
  const summary=form.querySelector(".service-selection-summary");
- if(summary){let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}pay.innerHTML='<div class="service-advance-line"><span>Booking total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div>';}
+ if(summary){let pay=summary.querySelector(".group-payment-summary");if(!pay){pay=document.createElement("div");pay.className="group-payment-summary";summary.appendChild(pay);}pay.innerHTML='<div class="service-advance-line"><span>Booking total</span><strong>'+money(total)+'</strong></div><div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div><div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div><section class="referral-inline" id="referralInline"><h4>Referral Benefit / പരിചയപ്പെടുത്തൽ ആനുകൂല്യം</h4><p>സുഹൃത്തുക്കളെയും പരിചയക്കാരെയും NAADIVEDA-യുമായി ബന്ധിപ്പിക്കാൻ താൽപര്യമുണ്ടോ? കൂടുതൽ പേരെ ബന്ധിപ്പിച്ചാൽ കൂടുതൽ ഡിസ്കൗണ്ട് ലഭിക്കാം.</p><div class="referral-choice"><label><input type="radio" name="wants_referral" value="yes"> Yes / ഉണ്ട്</label><label><input type="radio" name="wants_referral" value="no" checked> No / ഇല്ല</label></div><div class="referral-inline-fields" id="referralInlineFields"><label for="referral_people">How many people can you refer? / എത്ര പേരെ പരിചയപ്പെടുത്താം?</label><select id="referral_people"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><div class="referral-inline-result"><span>Estimated discount / ലഭിക്കാവുന്ന ഡിസ്കൗണ്ട്</span><strong id="referral_discount_amount">₹0</strong></div><small id="referral_discount_note">3 പേരിൽ താഴെ ഡിസ്കൗണ്ട് ലഭ്യമല്ല. റഫറലുകൾ സ്ഥിരീകരിച്ചശേഷം ഡിസ്കൗണ്ട് അനുവദിക്കും.</small></div></section>';initReferralCalculator();}
  return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson,people:1,total,advance,balance,packagePrice:perPerson,fullBody};
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
