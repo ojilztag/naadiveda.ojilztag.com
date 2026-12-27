@@ -825,7 +825,7 @@ function submitSessionConsent(event){
  if(!form.reportValidity())return;
  const clientName=document.getElementById("client_consent_name").value.trim();
  const date=document.getElementById("client_consent_date").value;
- const record={completed:true,clientName,date,acknowledgedAt:new Date().toISOString(),items:[0,1,2,3,4].map(i=>document.getElementById("session_"+i).checked)};
+ const record={completed:true,clientName,date,acknowledgedAt:new Date().toISOString(),version:"NAADIVEDA-SESSION-CONSENT-2026-12",items:[0,1,2,3,4].map(i=>document.getElementById("session_"+i).checked)};
  try{sessionStorage.setItem("naadiveda_booking_consent_v1",JSON.stringify(record));}
  catch(error){alert("Your browser could not temporarily connect the consent checklist. Please enable site storage and try again.");return;}
  const status=document.getElementById("consentSubmitStatus");
