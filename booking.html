@@ -1801,6 +1801,10 @@ function submitAppointment(event){
  if(!form.reportValidity())return;
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
  const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
+ const referrerName=val("referrer_name"),referrerId=val("referrer_id");
+ if((referrerName!=="Not provided"||referrerId!=="Not provided")&&(!/^[0-9]{6}$/.test(referrerId)||referrerName==="Not provided")){
+  alert("Please enter both the referrer's name and their valid 6-digit Referral ID.");document.getElementById(referrer_name==="Not provided"?"referrer_name":"referrer_id")?.focus();return;
+ }
  const gender=val("a_gender");
  if(!gender||gender==="Not provided"){alert("Please select the participant gender.");document.getElementById("a_gender")?.focus();return;}
  const concerns=selectedValues("a_concerns");
