@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAADIVEDA Admin</title>
+<style>
+:root{color-scheme:light;--ink:#18342c;--muted:#63756e;--line:#dce7e1;--green:#176b50;--bg:#f4f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#123d30;color:white;padding:20px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+main{max-width:1180px;margin:26px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 14px #163c2b0a}
+h1{font-size:21px;margin:0}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted)}label{display:block;font-weight:650;margin:10px 0 5px}input,select,button{font:inherit;padding:11px 12px;border:1px solid #cbd9d1;border-radius:9px}input{width:100%;max-width:460px}button{cursor:pointer;background:var(--green);color:white;border:0;font-weight:650}button.secondary{background:#e9f1ec;color:var(--ink)}button:disabled{opacity:.5}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.stat{background:#f0f6f2;padding:16px;border-radius:10px}.stat b{font-size:26px;display:block}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.status{padding:10px;border-radius:8px;background:#fff4db;color:#75530b;margin:10px 0}.good{background:#e6f5ec;color:#17633d}.bad{background:#ffebeb;color:#a12525}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top;max-width:340px;overflow-wrap:anywhere}th{background:#f4f8f5;position:sticky;top:0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{background:#123d30}.json{white-space:pre-wrap;font:12px ui-monospace,monospace;max-width:500px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+<header><div><h1>NAADIVEDA · Admin</h1><div class="muted" style="color:#d3e5dc">Referral & Booking Management</div></div><button id="logout" class="secondary hidden">Sign out</button></header>
+<main>
+<section id="login" class="panel">
+<h2>Admin Login</h2><p>Sign in with your authorised NAADIVEDA administrator account.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" value="ceo@ojilztag.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+<div class="row" style="margin-top:14px"><button id="loginBtn">Sign in</button></div><div id="loginMsg" class="status">Use your existing Supabase Auth password. This page does not create or reset accounts.</div>
+</section>
+<section id="app" class="hidden">
+<div class="panel"><div class="row" style="justify-content:space-between"><div><h2>Overview</h2><p class="muted">Live records visible to your signed-in Admin account under current RLS policies.</p></div><button id="refresh" class="secondary">Refresh data</button></div><div class="grid" id="stats"></div></div>
+<div class="panel"><h2>Search records</h2><div class="row"><input id="search" placeholder="Search loaded records (name, phone, Referral ID...)"><select id="tableSelect"><option value="all">All tables</option><option>referrers</option><option>referral_enquiries</option><option>daily_referral_summary</option><option>daily_referral_benefits</option></select><button id="searchBtn">Search</button></div><div id="dataMsg" class="status">Loading records…</div><div id="results"></div></div>
+<div class="panel"><h2>Important operating notes</h2><p>Daily groups must be counted by India local calendar date, with duplicate-person prevention and historical records retained. This dashboard currently provides secure sign-in and read/search visibility only. It does not approve benefits or close daily groups until the database columns and write policies/RPC functions are implemented and verified.</p></div>
+</section>
+</main>
+<script>
+(function(){
+ const cfg=window.NAADIVEDA_SUPABASE_CONFIG;
+ const sb=window.supabase&&cfg?window.supabase.createClient(cfg.url,cfg.publishableKey):null;
+ const $=id=>document.getElementById(id);
+ const tables=['referrers','referral_enquiries','daily_referral_summary','daily_referral_benefits'];
+ let rowsByTable={};
+ function msg(el,text,kind){el.textContent=text;el.className='status '+(kind||'');}
+ function isAdmin(user){return !!(user&&user.app_metadata&&user.app_metadata.role==='admin');}
+ async function checkSession(){
+  if(!sb)return msg($('loginMsg'),'Supabase client failed to load. Refresh the page.','bad');
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){if(!isAdmin(session.user)){await sb.auth.signOut();msg($('loginMsg'),'This account is signed in but does not have app_metadata.role = admin.','bad');return;}showApp();}
+ }
+ function showApp(){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');load();}
+ $('loginBtn').onclick=async()=>{
+  const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error)return msg($('loginMsg'),error.message,'bad');
+  if(!isAdmin(data.user)){await sb.auth.signOut();return msg($('loginMsg'),'Access denied: this account is not marked as admin.','bad');}
+  showApp();
+ };
+ $('logout').onclick=async()=>{await sb.auth.signOut();location.reload();};
+ $('refresh').onclick=load;
+ async function load(){
+  msg($('dataMsg'),'Loading records…');
+  rowsByTable={};let errors=[];
+  for(const t of tables){
+   const {data,error}=await sb.from(t).select('*').limit(500);
+   if(error){rowsByTable[t]=[];errors.push(t+': '+error.message);}else rowsByTable[t]=data||[];
+  }
+  $('stats').innerHTML=tables.map(t=>'<div class="stat"><span class="muted">'+t+'</span><b>'+((rowsByTable[t]||[]).length)+'</b><span class="muted">loaded rows (max 500)</span></div>').join('');
+  msg($('dataMsg'),errors.length?'Some tables could not be read: '+errors.join(' | '):'All four tables loaded successfully. Counts below are loaded records, not verified unique daily referrals.',errors.length?'bad':'good');
+  render();
+ }
+ function render(){
+  const q=$('search').value.trim().toLowerCase(),pick=$('tableSelect').value;
+  let items=[];
+  for(const t of tables){if(pick!=='all'&&pick!==t)continue;(rowsByTable[t]||[]).forEach(r=>{const str=JSON.stringify(r).toLowerCase();if(!q||str.includes(q))items.push({table:t,row:r});});}
+  if(!items.length){$('results').innerHTML='<p class="muted">No matching records were returned. Check table permissions or search terms.</p>';return;}
+  $('results').innerHTML='<div class="tablewrap"><table><thead><tr><th>Table</th><th>Record</th></tr></thead><tbody>'+items.map(x=>'<tr><td><b>'+escapeHtml(x.table)+'</b></td><td class="json">'+escapeHtml(JSON.stringify(x.row,null,2))+'</td></tr>').join('')+'</tbody></table></div>';
+ }
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ $('searchBtn').onclick=render;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')render();});$('tableSelect').onchange=render;
+ sb&&sb.auth.onAuthStateChange((_event,session)=>{if(!session){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden');}});
+ checkSession();
+})();
+</script>
+</body></html>
