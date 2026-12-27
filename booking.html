@@ -1551,16 +1551,13 @@ body{padding-top:82px!important}
 <div class="field"><label for="a_location">Home Service Address / Location *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
-<h3>02 · Group Booking Details</h3>
+<h3>02 · Booking Details</h3>
 <div class="booking-form-grid">
-<div class="field"><label for="a_group_size">Number of People *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One coordinator · Same location · Same visit. Single-person bookings retain standard rates.</small></div>
-
-<div class="field"><label for="a_male_count">Male / പുരുഷൻ</label><select id="a_male_count" required><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div>
-<div class="field"><label for="a_female_count">Female / സ്ത്രീ</label><select id="a_female_count" required><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div><div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Minors are not included in this standard online booking form. Enquiries involving anyone below 18 can be considered only through a separate process with explicit parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്കുള്ള അപേക്ഷകൾ രക്ഷിതാവിന്റെ വ്യക്തമായ അനുമതിയോടെയും പ്രത്യേക നടപടിക്രമത്തിലൂടെയും മാത്രമേ പരിഗണിക്കൂ.</div></div>
-<div class="field booking-category-field"><label for="a_booking_category">Booking Category / ബുക്കിംഗ് വിഭാഗം *</label><select id="a_booking_category" required><option value="general" selected>General Group Booking / സാധാരണ ഗ്രൂപ്പ്</option><option value="household">Same Household Full Body Offer / ഒരേ വീട്ടിലെ കുടുംബം</option></select><small>Family Offer applies only to genuine family members sharing one household, one service address and one visit. Other groups use General Group Pricing.</small></div>
-<div class="field" id="householdConfirmField" hidden><label><input id="a_household_confirm" type="checkbox"> I confirm all participants are members of the same family household and share this service address. / എല്ലാവരും ഒരേ കുടുംബവീട്ടിലെ അംഗങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുന്നു.</label></div>
-<div class="notice" id="familyOfferNotice" hidden><strong>Same Household Full Body Offer</strong><p>Up to 4 family members: ₹1,999 total (1 paid + 3 free). Each additional member: ₹499. Full Body Care only.</p></div>
-<h3>03 · Body Areas of Interest</h3>
+<div class="field"><label for="a_group_size">Number of People / ആളുകളുടെ എണ്ണം *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>One booking coordinator · One location · One visit.</small></div>
+<div class="field"><label for="a_male_count">Male / പുരുഷൻ *</label><select id="a_male_count" required><option value="0">0</option><option value="1">1</option></select></div>
+<div class="field"><label for="a_female_count">Female / സ്ത്രീ (Automatic)</label><input id="a_female_count" type="number" value="1" min="0" max="10" readonly aria-readonly="true"><small>Remaining number is calculated automatically.</small></div>
+<div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Anyone below 18 requires a separate enquiry with parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്ക് രക്ഷിതാവിന്റെ അനുമതിയോടെയുള്ള പ്രത്യേക enquiry ആവശ്യമാണ്.</div></div>
+</div><h3>03 · Body Areas of Interest</h3><h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
 <details class="booking-options"><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
 <label class="booking-choice booking-full-body"><input type="checkbox" name="a_areas" value="Full Body"><span><strong>Full Body</strong><small>Includes all listed body areas · Full Body Care</small></span></label>
@@ -1649,9 +1646,7 @@ body{padding-top:82px!important}
 <section class="section" id="booking-terms">
 <h2>Booking, Advance Payment &amp; Home Visit Policy</h2>
 <div class="grid booking-policy-grid">
-<div class="card"><h3>01 · Automatic Service Pricing</h3><p>Partial / Selected Body Care starts at ₹1,999 per person and Full Body Care is ₹3,499 per person. General bookings use the selected care price per person multiplied by the number of people. A separate Same Household Full Body Offer is available only to genuine family members sharing one household, one service address and one visit: up to 4 members ₹1,999 total (1 paid + 3 free); each additional member ₹499. Full Body Care only.</p><p lang="ml">Partial / Selected Body Care ഒരാൾക്ക് ₹1,999 മുതൽ, Full Body Care ഒരാൾക്ക് ₹3,499 ആണ്. സാധാരണ ഗ്രൂപ്പുകൾക്ക് ഒരാൾക്കുള്ള നിരക്ക് × ആളുകളുടെ എണ്ണം എന്ന ലളിതമായ കണക്കാണ് ബാധകം. ഒരേ കുടുംബവീട്ടിലെ 4 പേർക്ക് Full Body Care ആകെ ₹1,999 (ഒരാൾക്ക് പണം, 3 പേർക്ക് സൗജന്യം); നാലുപേർക്കു മുകളിൽ ഓരോരുത്തർക്കും ₹499. ഒരേ വിലാസവും ഒരേ സന്ദർശനവും നിർബന്ധമാണ്.</p></div>
-<div class="card"><h3>02 · Group Booking &amp; Individual Consent</h3><p>General Group Pricing is the selected care price per person multiplied by the number of people booking together. The separate Same Household Full Body Offer requires genuine family members sharing one household and service address, and applies to Full Body Care only. Friends, neighbours, colleagues and people from different homes must select General Group Booking. NAADIVEDA may review eligibility before confirming the price. Each participant’s suitability and consent are reviewed individually.</p><p lang="ml">ഒരേ coordinator-ന്റെ പേരിൽ ഒരേ സ്ഥലത്തും സന്ദർശനത്തിലും വരുന്നവർക്കായി ഒരാൾക്കുള്ള തിരഞ്ഞെടുത്ത സേവനനിരക്ക് × ആളുകളുടെ എണ്ണം എന്ന കണക്കാണ് ബാധകം. Same Household Offer ഒരേ കുടുംബവീട്ടിൽ താമസിക്കുന്നവർക്കും ഒരേ വിലാസത്തിലുള്ള Full Body Care-നും മാത്രമാണ്. സുഹൃത്തുക്കൾ, അയൽവാസികൾ, സഹപ്രവർത്തകർ, വ്യത്യസ്ത വീടുകളിൽ നിന്നുള്ളവർ എന്നിവർ General Group Booking തിരഞ്ഞെടുക്കണം. ഓഫറിന്റെ അർഹത NAADIVEDA സ്ഥിരീകരിക്കും.</p></div>
-<div class="card"><h3>03 · 50% Advance Booking</h3><p>A 50% advance is required to confirm the appointment after the date, availability, service price and any applicable travel charge are agreed. NAADIVEDA will share payment instructions after confirming availability. The remaining 50% is payable after the service. A WhatsApp enquiry alone is not a confirmed appointment.</p><p lang="ml">തീയതി, ലഭ്യത, സേവനനിരക്ക്, ബാധകമായ യാത്രാചെലവ് എന്നിവ സമ്മതിച്ചശേഷം 50% അഡ്വാൻസ് നൽകി ബുക്കിംഗ് ഉറപ്പാക്കാം. ലഭ്യത സ്ഥിരീകരിച്ചശേഷം പേയ്മെന്റ് വിവരങ്ങൾ നൽകും. ബാക്കി 50% സേവനത്തിനുശേഷം നൽകാം. WhatsApp enquiry മാത്രം booking confirmation അല്ല.</p></div>
+<div class="card"><h3>01 · Automatic Service Pricing</h3><p>Partial / Selected Body Care starts at ₹1,999 per person and Full Body Care is ₹3,499 per person. The applicable group rate is calculated automatically from the selected service and number of participants. The final per-person price and total amount are shown before the enquiry is sent.</p><p lang="ml">Partial / Selected Body Care ഒരാൾക്ക് ₹1,999 മുതൽ, Full Body Care ഒരാൾക്ക് ₹3,499 ആണ്. തിരഞ്ഞെടുത്ത സേവനവും ആളുകളുടെ എണ്ണവും അനുസരിച്ച് ഗ്രൂപ്പ് നിരക്ക് സ്വയം കണക്കാക്കും. enquiry അയയ്ക്കുന്നതിന് മുമ്പ് ഒരാൾക്കുള്ള അന്തിമ നിരക്കും മൊത്തം തുകയും കാണിക്കും.</p></div><div class="card"><h3>02 · Participant Details &amp; Consent</h3><p>The booking form records the total number of participants and the Male / Female count. Individual names, service suitability and consent details can be confirmed separately with NAADIVEDA before the appointment. Each participant’s consent and comfort must be confirmed before their session begins.</p><p lang="ml">ബുക്കിംഗ് ഫോമിൽ ആകെ ആളുകളുടെ എണ്ണവും Male / Female എണ്ണവും മാത്രം രേഖപ്പെടുത്തും. ഓരോരുത്തരുടെയും പേര്, സേവനത്തിന് അനുയോജ്യത, വ്യക്തിഗത സമ്മതം എന്നിവ appointment-ന് മുമ്പ് NAADIVEDA-യുമായി പ്രത്യേകം സ്ഥിരീകരിക്കാം. ഓരോരുത്തരുടെയും സമ്മതവും സൗകര്യവും സെഷൻ ആരംഭിക്കുന്നതിന് മുമ്പ് ഉറപ്പാക്കും.</p></div><div class="card"><h3>03 · 50% Advance Booking</h3><p>A 50% advance is required to confirm the appointment after the date, availability, service price and any applicable travel charge are agreed. NAADIVEDA will share payment instructions after confirming availability. The remaining 50% is payable after the service. A WhatsApp enquiry alone is not a confirmed appointment.</p><p lang="ml">തീയതി, ലഭ്യത, സേവനനിരക്ക്, ബാധകമായ യാത്രാചെലവ് എന്നിവ സമ്മതിച്ചശേഷം 50% അഡ്വാൻസ് നൽകി ബുക്കിംഗ് ഉറപ്പാക്കാം. ലഭ്യത സ്ഥിരീകരിച്ചശേഷം പേയ്മെന്റ് വിവരങ്ങൾ നൽകും. ബാക്കി 50% സേവനത്തിനുശേഷം നൽകാം. WhatsApp enquiry മാത്രം booking confirmation അല്ല.</p></div>
 <div class="card"><h3>04 · Home Visit &amp; Travel</h3><p>Below 60 km by road from the NAADIVEDA centre: no separate travel charge; regular service rates apply. At 60 km and above: actual travel charges are assessed and agreed before booking confirmation. All visits are subject to availability and route feasibility.</p><p lang="ml">NAADIVEDA കേന്ദ്രത്തിൽ നിന്ന് റോഡ് മാർഗം 60 km-ൽ താഴെ: പ്രത്യേക യാത്രാചെലവില്ല. 60 km-വും അതിൽ കൂടുതലും: യഥാർത്ഥ യാത്രാചെലവ് മുൻകൂട്ടി അറിയിച്ച് സമ്മതം വാങ്ങും. ലഭ്യതയ്ക്കും യാത്രാസൗകര്യത്തിനും വിധേയമാണ് Home Visit.</p></div>
 <div class="card"><h3>05 · Privacy &amp; Confidentiality</h3><p>Information submitted through the booking form or WhatsApp is used to respond to your enquiry, discuss service suitability, coordinate the visit and maintain necessary booking records. Please share only information relevant to your request. Access should be limited to authorised NAADIVEDA personnel. Read the <a href="privacy.html">Privacy &amp; Confidentiality Notice</a> for further details.</p><p lang="ml">Booking form / WhatsApp വഴി നൽകുന്ന വിവരങ്ങൾ enquiry മറുപടി, സേവനത്തിന്റെ അനുയോജ്യത ചർച്ച, സന്ദർശന ക്രമീകരണം, ആവശ്യമായ booking രേഖകൾ എന്നിവയ്ക്കായി മാത്രം ഉപയോഗിക്കും. ആവശ്യത്തിന് പ്രസക്തമായ വിവരങ്ങൾ മാത്രം പങ്കിടുക. കൂടുതൽ വിവരങ്ങൾക്ക് <a href="privacy.html">Privacy Notice</a> കാണുക.</p></div>
 </div>
@@ -2137,23 +2132,17 @@ function calculate(){
  const selected=areas.filter(x=>x.checked).map(x=>x.value);
  const fullBody=areas.length>0&&selected.length===areas.length;
  const count=Math.max(1,Math.min(10,Number(group?.value)||1));
- const category=document.getElementById("a_booking_category")?.value||"general";
- const householdConfirmed=!!document.getElementById("a_household_confirm")?.checked;
- const familyEligible=category==="household"&&fullBody&&householdConfirmed;
+ const maleSelect=document.getElementById("a_male_count");
+ const femaleInput=document.getElementById("a_female_count");
+ if(maleSelect){const previous=Math.min(count,Math.max(0,Number(maleSelect.value)||0));maleSelect.innerHTML=Array.from({length:count+1},(_,i)=>'<option value="'+i+'">'+i+'</option>').join("");maleSelect.value=String(previous);}
+ const maleCount=Math.min(count,Math.max(0,Number(maleSelect?.value)||0));
+ if(femaleInput)femaleInput.value=String(count-maleCount);
  const basePerPerson=fullBody?3499:1999;
  const maxDiscount=fullBody?2500:1000;
  const discountPerPerson=count<3?0:count>=6?maxDiscount:Math.round(maxDiscount*(count-2)/4);
- const discountedPerPerson=basePerPerson-discountPerPerson;
- // The existing Same Household Full Body Offer remains separately subject to eligibility confirmation.
- const total=familyEligible?1999+Math.max(0,count-4)*499:discountedPerPerson*count;
- const perPerson=familyEligible?Math.round(total/count):discountedPerPerson;
- const advance=Math.ceil(total/2),balance=total-advance;
- const householdField=document.getElementById("householdConfirmField");
- const householdInput=document.getElementById("a_household_confirm");
- if(householdField)householdField.hidden=category!=="household";
- if(householdInput)householdInput.required=category==="household";
- const notice=document.getElementById("familyOfferNotice");
- if(notice)notice.hidden=!(category==="household"&&fullBody);
+ const perPerson=basePerPerson-discountPerPerson;
+ const total=perPerson*count;
+ const advance=Math.ceil(total/2),balance=total-advance; const advance=Math.ceil(total/2),balance=total-advance;
  const breakdown=document.getElementById("selectedAreaPriceBreakdown");
  const totalEl=document.getElementById("serviceTotal");
  if(breakdown){
@@ -2174,11 +2163,11 @@ function calculate(){
    '<div class="service-advance-line"><span>Advance after confirmation (50%)</span><strong>'+money(advance)+'</strong></div>'+
    '<div class="service-balance-line"><span>Balance after service (50%)</span><strong>'+money(balance)+'</strong></div>';
  }
- return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson,people:count,total,advance,balance,packagePrice:perPerson,fullBody,familyEligible,bookingCategory:category};
+ return {areas:selected,areaItems:selected.map(name=>({name,price:0})),addons:[],perPerson,people:count,male:maleCount,female:count-maleCount,total,advance,balance,packagePrice:perPerson,fullBody};
 }
 function sync(){if(full)full.checked=areas.length>0&&areas.every(x=>x.checked);}
 window.naadivedaCalculateCarePrice=calculate;window.naadivedaCareSelection=calculate;
-form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],#a_group_size,#a_booking_category,#a_household_confirm'))calculate();});
+form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked=full.checked);else if(areas.includes(e.target))sync();if(e.target.matches('input[name="a_areas"],#a_group_size,#a_male_count'))calculate();});
 sync();calculate();window.addEventListener("pageshow",()=>{sync();calculate();});
 })();
 </script>
