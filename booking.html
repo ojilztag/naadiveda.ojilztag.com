@@ -1560,7 +1560,7 @@ body{padding-top:82px!important}
 <div class="field"><label for="a_group_size">Number of Participants *</label><select id="a_group_size" required><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select><small>Same location · Same visit. Enter each participant’s details below.</small></div>
 <div class="field"><div class="booking-form-note">Each participant must agree to be included and complete their own consent checklist. / ഓരോ വ്യക്തിയുടെയും സമ്മതം പ്രത്യേകം രേഖപ്പെടുത്തണം.</div></div>
 <div class="field"><div class="booking-form-note"><strong>Participants below 18 / 18 വയസ്സിൽ താഴെയുള്ളവർ</strong><br>Minors are not included in this standard online booking form. Enquiries involving anyone below 18 can be considered only through a separate process with explicit parent or legal guardian permission and prior review. / 18 വയസ്സിൽ താഴെയുള്ളവർക്കുള്ള അപേക്ഷകൾ രക്ഷിതാവിന്റെ വ്യക്തമായ അനുമതിയോടെയും പ്രത്യേക നടപടിക്രമത്തിലൂടെയും മാത്രമേ പരിഗണിക്കൂ.</div></div>
-<div class="field group-discount-guide"><strong>Participant Discount / ഓരോരുത്തർക്കുമുള്ള ഇളവ്</strong><div class="group-discount-grid" id="bookingDiscountGuide"><span>2 people · ₹111 / ₹278</span><span>3 people · ₹222 / ₹556</span><span>4 people · ₹333 / ₹833</span><span>5 people · ₹444 / ₹1,111</span><span>6 people · ₹556 / ₹1,389</span><span>7 people · ₹667 / ₹1,667</span><span>8 people · ₹778 / ₹1,944</span><span>9 people · ₹889 / ₹2,222</span><span>10 people · ₹1,000 / ₹2,500</span></div><small>Per-person discount: Selected Body Care / Full Body Care. Exact amounts are calculated below.</small></div>
+<div class="field group-discount-guide"><strong>Participant Discount / ഓരോരുത്തർക്കുമുള്ള ഇളവ്</strong><div class="group-discount-grid" id="bookingDiscountGuide"><span>2 people · No group discount</span><span>3 people · ₹250 / ₹625</span><span>4 people · ₹500 / ₹1,250</span><span>5 people · ₹750 / ₹1,875</span><span>6–10 people · ₹1,000 / ₹2,500</span></div><small>Per-person discount: Selected Body Care / Full Body Care. 6–10 participants receive the maximum discount; 3–5 receive a proportionate discount. Two participants: no group discount.</small></div>
 <div id="participantRoster" class="participant-roster" aria-live="polite"></div>
 <h3>03 · Body Areas of Interest</h3>
 <p class="booking-form-note">Choose the body areas you want included. Your service price is selected automatically.</p>
@@ -1727,7 +1727,7 @@ const bookingForm=document.getElementById("appointmentBookingForm");
 bookingForm?.addEventListener("input",saveBookingDraft);
 bookingForm?.addEventListener("change",saveBookingDraft);
 document.getElementById("a_name")?.addEventListener("input",refreshBookingConsent);
-document.getElementById("openConsentChecklist")?.addEventListener("click",()=>{saveBookingDraft();try{const c=window.naadivedaCareSelection?.();sessionStorage.setItem("naadiveda_booking_roster_v1",JSON.stringify({coordinatorName:document.getElementById("a_name")?.value.trim()||"",participants:c?.participants||[]}));}catch(e){}});
+document.getElementById("openConsentChecklist")?.addEventListener("click",event=>{const c=window.naadivedaCareSelection?.();const ps=c?.participants||[];if(!ps.length||ps.some(p=>!p.name||!Number.isInteger(p.age)||p.age<18||!["Male","Female"].includes(p.gender))){event.preventDefault();alert("Please enter every participant’s full name, age and gender before opening the consent checklist.");document.getElementById("participantRoster")?.scrollIntoView({behavior:"smooth",block:"center"});return;}saveBookingDraft();try{sessionStorage.setItem("naadiveda_booking_roster_v1",JSON.stringify({coordinatorName:document.getElementById("a_name")?.value.trim()||"",participants:ps}));}catch(e){event.preventDefault();alert("Please enable browser storage to complete the consent checklist.");}});
 window.addEventListener("pageshow",()=>{restoreBookingDraft();refreshBookingConsent();});
 refreshBookingConsent();
 function submitAppointment(event){
@@ -2136,7 +2136,7 @@ const full=form.querySelector('input[name="a_areas"][value="Full Body"]');
 const group=document.getElementById("a_group_size");
 const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const caps={1999:1000,3499:2500};
-const discount=(base,count)=>count<2?0:Math.round(caps[base]*(count-1)/9);
+const discount=(base,count)=>count<3?0:count>=6?caps[base]:Math.round(caps[base]*(count-2)/4);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderRoster(){
  const count=Math.max(1,Math.min(10,Number(group?.value)||1)),holder=document.getElementById("participantRoster");if(!holder)return;
@@ -2161,3 +2161,9 @@ form.addEventListener("change",e=>{if(e.target===full)areas.forEach(x=>x.checked
 sync();renderRoster();calculate();window.addEventListener("pageshow",()=>{sync();renderRoster();calculate();});
 })();
 </script>
+<style id="booking-heading-compact-and-accordion-defaults-20261227">
+.page-masthead h1{font-size:22px!important;line-height:1.25!important;font-weight:700!important;margin:6px 0 3px!important;letter-spacing:0!important}
+#appointment-form>h2{font-size:21px!important;line-height:1.3!important;font-weight:750!important;letter-spacing:0!important;margin:0 0 10px!important}
+#appointmentBookingForm details.booking-options{ }
+#appointmentBookingForm details.booking-options:not([open])>.booking-choice-grid{display:none!important}
+</style>
