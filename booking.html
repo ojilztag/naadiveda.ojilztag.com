@@ -1491,18 +1491,20 @@ body{padding-top:82px!important}
  #appointmentBookingForm .pricing-mode-choice{grid-template-columns:1fr!important}
  #appointmentBookingForm .booking-choice-grid{grid-template-columns:1fr 1fr!important}
 }
-</style><style id="naadiveda-fixed-package-cards-20261228">
-#servicePicker .pricing-mode-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-#servicePicker .package-choice-card{display:flex;align-items:stretch;min-width:0;padding:0;border:1px solid #d9dfd3;border-radius:17px;background:#fffdf8;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
-#servicePicker .package-choice-card:has(input:checked){border:2px solid #286746;background:#edf4eb;box-shadow:0 8px 22px rgba(24,75,43,.10)}
-#servicePicker .package-choice-card input{width:18px;height:18px;flex:0 0 18px;margin:18px 0 0 15px;accent-color:#286746}
-#servicePicker .package-choice-card span{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px;padding:15px}
-#servicePicker .package-choice-card strong{font-size:17px;color:#123b28}
-#servicePicker .package-choice-card small{font-size:13px;line-height:1.5;color:#526257}
-#servicePicker .package-choice-card b{font-size:25px;color:#123b28}
-#servicePicker .package-extra-care-note{padding:12px 14px;border-radius:12px;background:#f2f4ec;color:#405343}
-#appointmentBookingForm input[name="a_areas"]:disabled{opacity:.75;cursor:not-allowed}
-@media(max-width:620px){#servicePicker .pricing-mode-choice{grid-template-columns:1fr;gap:9px}#servicePicker .package-choice-card span{padding:12px}#servicePicker .package-choice-card b{font-size:23px}}
+</style><style id="naadiveda-nested-package-selector-20261228">
+#servicePicker.nd-package-selector{padding:clamp(12px,3vw,20px);border:1px solid #dce5d9;border-radius:18px;background:linear-gradient(145deg,#fbfcf8,#f3f7f0)}
+.nd-package-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nd-package-tab{display:flex;min-width:0;align-items:center;padding:12px 10px;border:1px solid #d8e0d5;border-radius:14px;background:#fff;cursor:pointer}
+.nd-package-tab:has(input:checked){border:2px solid #286746;background:#eaf3e9;box-shadow:0 5px 16px rgba(24,75,43,.09)}
+.nd-package-tab input{width:17px;height:17px;flex:0 0 17px;margin:0 9px 0 0;accent-color:#286746}
+.nd-tab-copy{display:flex;min-width:0;flex-direction:column;gap:4px}.nd-tab-copy strong{font-size:12px;line-height:1.3;color:#17452f}.nd-tab-copy small{font-size:12px;color:#647168}.nd-tab-copy b{font-size:22px;color:#17452f}
+.nd-package-panel{margin-top:12px;padding:15px;border:1px solid #dbe4d8;border-radius:15px;background:#fff}.nd-package-panel[hidden]{display:none!important}
+.nd-package-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.nd-package-panel-heading h4{margin:5px 0;font-size:19px;color:#17452f}.nd-package-panel-heading p{margin:0;color:#59675d;font-size:13px;line-height:1.5}.nd-panel-price{white-space:nowrap;font-size:22px;color:#17452f}
+.nd-package-includes{margin-top:13px;padding:12px;border-radius:11px;background:#f2f6ef;color:#314b3b;font-size:13px}.nd-package-includes ul{margin:7px 0 0;padding-left:18px;line-height:1.7}
+.nd-area-picker-inside{margin-top:14px}.nd-area-picker-inside>strong{color:#17452f}.nd-included-area-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.nd-included-area-list span{font-size:12px;padding:7px;border-radius:8px;background:#fff;color:#31513d}
+.nd-package-compare{margin-top:11px;border:1px solid #dbe4d8;border-radius:11px;background:#fff;overflow:hidden}.nd-package-compare summary{display:flex;justify-content:space-between;padding:12px;font-weight:700;color:#17452f;cursor:pointer;list-style:none}.nd-package-compare summary::-webkit-details-marker{display:none}
+.nd-compare-table{border-top:1px solid #e6ebe3;font-size:12px}.nd-compare-table>div{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:5px;padding:9px 10px;border-bottom:1px solid #edf0eb}.nd-compare-table>div:last-child{border-bottom:0}.nd-compare-table>div>strong,.nd-compare-table>div>b{text-align:center}.nd-compare-head{background:#f2f6ef;color:#17452f}.nd-compare-table>div>span{color:#56645a}
+@media(max-width:480px){.nd-package-tabs{gap:7px}.nd-package-tab{padding:10px 7px}.nd-package-tab input{margin-right:6px;width:15px;height:15px;flex-basis:15px}.nd-tab-copy strong{font-size:10px}.nd-tab-copy small{font-size:11px}.nd-tab-copy b{font-size:19px}.nd-package-panel{padding:12px}.nd-panel-price{font-size:19px}.nd-included-area-list{gap:5px}.nd-compare-table>div{grid-template-columns:1.25fr 1fr 1fr;padding:8px 7px;font-size:11px}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
@@ -1524,22 +1526,17 @@ body{padding-top:82px!important}
 
 
 <div class="field service-picker-field">
-  <label>Choose Your Body Care Package * <small lang="ml">ആവശ്യമായ പാക്കേജ് തിരഞ്ഞെടുക്കുക</small></label>
-  <p class="booking-form-note">Choose one of the two separate Body Care packages. Each package has its own selection method and includes relevant extra care discussed for your needs.</p>
-  <div id="servicePicker" class="service-picker" aria-label="Choose one Body Care package">
-    <div class="service-picker-intro"><div><span class="service-picker-kicker">NAADIVEDA · BODY CARE</span><strong>Select Your Package</strong><small lang="ml">രണ്ട് പാക്കേജുകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക</small></div><span class="service-picker-count">2 <small>PACKAGES</small></span></div>
-    <div class="pricing-mode-choice" role="radiogroup" aria-label="Choose Body Care package">
-      <label class="package-choice-card"><input type="radio" name="a_package" value="partial" checked><span><strong>Partial Body Care</strong><small>Select only the body areas you need. Relevant extra care is included.</small><b>₹1,999</b></span></label>
-      <label class="package-choice-card"><input type="radio" name="a_package" value="full"><span><strong>Full Body Care</strong><small>All 12 body areas are included, with relevant extra care.</small><b>₹3,499</b></span></label>
-    </div>
-    <p class="booking-form-note package-extra-care-note">Extra care related to the selected package, body areas and requirements will be discussed with you before the visit. It is part of the chosen package, not an area-count add-on.</p>
-  </div>
-</div>
-
-
-<h3>03 · Body Areas of Interest</h3>
-<p class="booking-form-note" id="areaSelectionNote">Partial: select the body areas you need. Full Body: all 12 areas are included automatically.</p>
-<details class="booking-options"><summary>Choose Body Areas <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
+<label>Choose Your Body Care Package * <small lang="ml">ആവശ്യമായ പാക്കേജ് തിരഞ്ഞെടുക്കുക</small></label>
+<p class="booking-form-note">Choose one package. Open it to view its details and make selections. Compare both packages before deciding.</p>
+<div id="servicePicker" class="service-picker nd-package-selector">
+ <div class="nd-package-tabs" role="radiogroup" aria-label="Choose Body Care package">
+  <label class="nd-package-tab"><input type="radio" name="a_package" value="partial" checked><span class="nd-tab-copy"><strong>PARTIAL BODY CARE</strong><small>Selected areas</small><b>₹1,999</b></span></label>
+  <label class="nd-package-tab"><input type="radio" name="a_package" value="full"><span class="nd-tab-copy"><strong>FULL BODY CARE</strong><small>All 12 areas</small><b>₹3,499</b></span></label>
+ </div>
+ <div class="nd-package-panel" id="partialPackagePanel">
+  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 01 · CUSTOM SELECTION</span><h4>Partial Body Care</h4><p>Choose the body areas where you need care. Relevant Extra Care is included according to your selected areas and requirements.</p></div><strong class="nd-panel-price">₹1,999</strong></div>
+  <div class="nd-package-includes"><strong>Included</strong><ul><li>Your selected body areas</li><li>Relevant Extra Care discussed for your needs</li><li>Fixed package price, regardless of area count</li></ul></div>
+  <div class="nd-area-picker-inside"><strong>Select the areas you need</strong><p class="booking-form-note">Choose one or more areas.</p><div class="booking-choice-grid">
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"> Head / Scalp</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"> Neck</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Shoulders"> Shoulders</label>
@@ -1552,7 +1549,20 @@ body{padding-top:82px!important}
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Knees"> Knees</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Legs / Calves"> Legs / Calves</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Feet"> Feet</label>
-</div></details>
+  </div></div>
+ </div>
+ <div class="nd-package-panel" id="fullPackagePanel" hidden>
+  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 02 · COMPLETE COVERAGE</span><h4>Full Body Care</h4><p>All 12 body areas are included in this separate, more comprehensive package, with relevant Extra Care.</p></div><strong class="nd-panel-price">₹3,499</strong></div>
+  <div class="nd-package-includes"><strong>All 12 body areas included</strong><div class="nd-included-area-list"><span>✓ Head / Scalp</span><span>✓ Neck</span><span>✓ Shoulders</span><span>✓ Upper Back</span><span>✓ Lower Back / Waist</span><span>✓ Arms / Hands</span><span>✓ Abdomen</span><span>✓ Hips</span><span>✓ Thighs</span><span>✓ Knees</span><span>✓ Legs / Calves</span><span>✓ Feet</span></div><p>Relevant Extra Care is included and discussed according to your requirements.</p></div>
+ </div>
+ <details class="nd-package-compare"><summary>Compare both packages <span>＋</span></summary><div class="nd-compare-table">
+  <div class="nd-compare-head"><span>Package details</span><strong>Partial</strong><strong>Full</strong></div>
+  <div><span>Package price</span><b>₹1,999</b><b>₹3,499</b></div><div><span>Area selection</span><b>Choose areas</b><b>All 12</b></div><div><span>Relevant Extra Care</span><b>Included</b><b>Included</b></div><div><span>Price changes by area count</span><b>No</b><b>No</b></div>
+ </div></details>
+ <p class="booking-form-note package-extra-care-note">Extra Care is part of the selected package. Specific requirements will be discussed before the visit; no separate Extra Care charge is added here.</p>
+</div></div>
+
+
 <h3>04 · What Would You Like Support With?</h3>
 <p class="booking-form-note" id="concernPrompt">Select the concerns or experiences that apply to you.</p>
 <details class="booking-options"><summary>Choose Requirements <span>(Tap to expand)</span></summary><div class="booking-choice-grid">
@@ -1597,7 +1607,7 @@ body{padding-top:82px!important}
 
 <div class="booking-form-consent" id="consent-step"><strong>Client Consent Checklist *</strong><p class="booking-form-note" id="bookingConsentStatus">Please complete the required consent checklist before sending your booking request.</p><a class="btn btn-outline" id="openConsentChecklist" href="session-consent.html?return=booking">Review Consent Checklist</a><input id="a_consent" type="checkbox" hidden aria-hidden="true" tabindex="-1"><p class="booking-form-note">Complete the checklist above. Consent and comfort will be reconfirmed in person before the session.</p></div><div class="booking-form-consent"><label><input id="a_data_consent" type="checkbox" required> I agree to share the details entered in this form with NAADIVEDA through WhatsApp for appointment coordination. I understand that the appointment date, visit schedule and applicable charges will be confirmed with me. *</label></div>
 
-<div class="service-selection-summary" aria-live="polite"><div class="estimate-heading"><span class="estimate-kicker">YOUR BOOKING SUMMARY</span><strong>Booking Estimate <span lang="ml">തിരഞ്ഞെടുത്തവ</span></strong></div><ul id="selectedServiceList"><li>Select a pricing category and your choices.</li></ul><div class="service-total-line"><span>Estimated Service Total</span><strong id="serviceTotal">₹0</strong></div><div class="service-total-line advance-estimate-line"><span>50% Advance Estimate</span><strong id="advanceTotal">₹0</strong></div><div class="service-total-line"><span>Remaining Balance Estimate</span><strong id="balanceTotal">₹0</strong></div><small id="pricingExplanation">Choose Partial Body Care at ₹1,999 or Full Body Care at ₹3,499. Extra care is included within the selected package. Travel is separate.</small>
+<div class="service-selection-summary" aria-live="polite"><div class="estimate-heading"><span class="estimate-kicker">YOUR BOOKING SUMMARY</span><strong>Booking Estimate <span lang="ml">തിരഞ്ഞെടുത്തവ</span></strong></div><ul id="selectedServiceList"><li>Partial Body Care — choose the areas you need.</li></ul><div class="service-total-line"><span>Estimated Service Total</span><strong id="serviceTotal">₹0</strong></div><div class="service-total-line advance-estimate-line"><span>50% Advance Estimate</span><strong id="advanceTotal">₹0</strong></div><div class="service-total-line"><span>Remaining Balance Estimate</span><strong id="balanceTotal">₹0</strong></div><small id="pricingExplanation">Choose Partial Body Care at ₹1,999 or Full Body Care at ₹3,499. Extra care is included within the selected package. Travel is separate.</small>
 <button class="btn btn-green booking-submit" type="submit">Send Online Home Service Request via WhatsApp</button>
 <p class="booking-form-note">Travel charges are estimated according to the visit location and distance, and shared with you before confirming the appointment. Session details and applicable service charges are also discussed in advance.</p>
 <p id="appointmentFormStatus" class="booking-form-status" role="status" aria-live="polite"></p>
@@ -2078,46 +2088,26 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  const form=document.getElementById("appointmentBookingForm");if(!form)return;
  const money=n=>"₹"+Math.round(Number(n||0)).toLocaleString("en-IN");
  const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')];
- const fullBody=areaInputs.find(x=>x.value==="Full Body");
- const actualAreas=areaInputs.filter(x=>x.value!=="Full Body");
- const packageInputs=[...form.querySelectorAll('input[name="a_package"]')];
  const selectedPackage=()=>form.querySelector('input[name="a_package"]:checked')?.value||"partial";
- function syncAreas(){
-  const isFull=selectedPackage()==="full";
-  if(fullBody)fullBody.checked=isFull;
-  actualAreas.forEach(x=>{if(isFull)x.checked=true;x.disabled=isFull;});
-  if(!isFull&&fullBody)fullBody.checked=false;
- }
  function update(){
-  syncAreas();
-  const packageType=selectedPackage(),isFull=packageType==="full";
-  const areas=isFull?actualAreas.map(x=>x.value):actualAreas.filter(x=>x.checked).map(x=>x.value);
-  const total=isFull?3499:1999;
+  const type=selectedPackage(),isFull=type==="full";
+  document.getElementById("partialPackagePanel").hidden=isFull;
+  document.getElementById("fullPackagePanel").hidden=!isFull;
+  areaInputs.forEach(x=>{x.disabled=isFull;x.checked=isFull;});
+  const areas=isFull?areaInputs.map(x=>x.value):areaInputs.filter(x=>x.checked).map(x=>x.value);
+  const total=isFull?3499:1999,advance=Math.ceil(total/2);
   const list=document.getElementById("selectedServiceList");
-  if(list){
-   const coverage=isFull?"All 12 body areas included":areas.length?areas.join(", "):"Select one or more body areas for Partial Body Care.";
-   list.innerHTML="<li>"+(isFull?"Full Body Care":"Partial Body Care")+"</li><li>"+coverage+"</li><li>Relevant extra care included within the selected package.</li>";
-  }
-  const advance=Math.ceil(total/2);
-  const totalNode=document.getElementById("serviceTotal"),advanceNode=document.getElementById("advanceTotal"),balanceNode=document.getElementById("balanceTotal");
-  if(totalNode)totalNode.textContent=money(total);
-  if(advanceNode)advanceNode.textContent=money(advance);
-  if(balanceNode)balanceNode.textContent=money(total-advance);
+  if(list)list.innerHTML="<li>"+(isFull?"Full Body Care":"Partial Body Care")+"</li><li>"+(isFull?"All 12 body areas included":areas.length?areas.join(", "):"No areas selected yet")+"</li><li>Relevant Extra Care included within the selected package.</li>";
+  const t=document.getElementById("serviceTotal"),a=document.getElementById("advanceTotal"),b=document.getElementById("balanceTotal");
+  if(t)t.textContent=money(total);if(a)a.textContent=money(advance);if(b)b.textContent=money(total-advance);
   const note=document.getElementById("pricingExplanation");
-  if(note)note.textContent=isFull?"Full Body Care: fixed ₹3,499. All 12 body areas and relevant extra care are included.":"Partial Body Care: fixed ₹1,999. Select the areas you need; relevant extra care is included. Area count does not change the price.";
-  const areaNote=document.getElementById("areaSelectionNote");
-  if(areaNote)areaNote.textContent=isFull?"Full Body selected: all 12 body areas are included automatically.":"Partial selected: choose one or more of the 12 body areas. The package price remains ₹1,999.";
+  if(note)note.textContent=isFull?"Full Body Care: fixed ₹3,499. All 12 body areas and relevant Extra Care are included.":"Partial Body Care: fixed ₹1,999. Select the areas you need; relevant Extra Care is included. Area count does not change the price.";
  }
- form.addEventListener("change",e=>{
-  if(e.target.matches('input[name="a_package"]')){if(selectedPackage()==="partial"){actualAreas.forEach(x=>x.checked=false);}update();return;}
-  if(e.target.matches('input[name="a_areas"]')&&selectedPackage()==="partial"){update();}
- });
+ form.addEventListener("change",e=>{if(e.target.matches('input[name="a_package"],input[name="a_areas"]'))update();});
  window.naadivedaPricing=function(){
-  const packageType=selectedPackage(),isFull=packageType==="full";
-  const areas=isFull?actualAreas.map(x=>x.value):actualAreas.filter(x=>x.checked).map(x=>x.value);
-  return {mode:"bodycare",packageType,packageName:isFull?"Full Body Care":"Partial Body Care",areas,areaCount:areas.length,services:[],serviceTotal:isFull?3499:1999};
+  const type=selectedPackage(),isFull=type==="full",areas=isFull?areaInputs.map(x=>x.value):areaInputs.filter(x=>x.checked).map(x=>x.value);
+  return {mode:"bodycare",packageType:type,packageName:isFull?"Full Body Care":"Partial Body Care",areas,areaCount:areas.length,services:[],serviceTotal:isFull?3499:1999};
  };
- window.naadivedaSelectedServices=function(){return [];};
- update();window.addEventListener("pageshow",update);
+ window.naadivedaSelectedServices=function(){return [];};update();window.addEventListener("pageshow",update);
 })();
 </script></body></html>
