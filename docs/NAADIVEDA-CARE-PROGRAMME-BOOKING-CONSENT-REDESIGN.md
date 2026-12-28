@@ -320,7 +320,7 @@ This document is a design and implementation brief only. It does not itself modi
 **Approved choices:**
 - Pricing relationship: **Separate**.
 - Payment options: **Both Partial Payment and Full Payment**.
-- Partial advance arrangement: **Fixed amount** (the rupee amount is not yet approved and must remain a required configuration value, not an invented number).
+- Partial advance arrangement: **50% of the confirmed payable total** (percentage-based; not a fixed rupee amount).
 
 These choices govern the booking and pricing implementation. They do not authorize changing the published rates without reconciliation and approval.
 
@@ -391,14 +391,13 @@ Before implementation, verify that this offer is commercially intended to coexis
 
 After the service/programme and applicable travel estimate are calculated, show two mutually exclusive payment choices:
 
-- **Partial Payment** — collect the configured fixed advance amount; show the exact rupee amount due now and the remaining balance.
+- **Partial Payment** — collect an advance equal to 50% of the confirmed payable total; show the exact rupee amount due now and the remaining balance.
 - **Full Payment** — collect the full confirmed payable amount.
 
 The fixed advance rupee amount has **not yet been supplied or approved**. Therefore:
-- define a required configuration key such as FIXED_ADVANCE_AMOUNT_INR;
-- leave it unset / null in the implementation configuration until the owner supplies the amount;
-- do not hard-code ₹500, a percentage, or any other guessed value;
-- while unset, disable Partial Payment selection and display “Fixed advance amount will be confirmed by NAADIVEDA”; Full Payment may be shown only if an actual payment gateway and verified payable total are configured;
+- define the configuration as ADVANCE_PERCENTAGE = 50 (or an equivalent centrally managed percentage setting);
+- calculate the advance from the confirmed payable total; do not request or invent a separate fixed rupee amount;
+- Partial Payment can be selected once the final payable total is confirmed; Full Payment may be shown only if an actual payment gateway and verified payable total are configured;
 - do not label a WhatsApp request as paid or payment received;
 - if no online payment gateway is integrated, the choices are payment arrangements/preferences only, and the request must say payment instructions will be shared after staff confirmation.
 
@@ -407,7 +406,7 @@ Calculation:
 - travel_charge = separately calculated/quoted home-visit charge; if not yet known, mark as estimate/pending and do not pretend it is final.
 - discount = only a valid, explicit offer rule.
 - confirmed_total = service_subtotal + confirmed_travel_charge - approved_discount.
-- partial_due_now = configured fixed advance amount, capped at confirmed_total; if the configured advance is greater than the total, block checkout and require correction.
+- partial_due_now = 50% of confirmed_total, calculated in integer paise and rounded to the nearest paise;
 - balance_due = confirmed_total - partial_due_now.
 - full_due_now = confirmed_total.
 - All values must be non-negative and rounded consistently to whole INR if prices are whole rupees.
@@ -440,7 +439,7 @@ Each Care Programme must have a separately approved programme definition:
 
 The programme total is not automatically single-session price multiplied by number of sessions unless the catalogue explicitly says so. The client must see the programme total, any savings/discount (only if real and approved), amount due now and remaining balance before submitting.
 
-For a programme paid partially, define whether the fixed advance applies once to the whole programme or separately to each appointment. **Default recommended rule: one fixed advance per programme booking, not once per session**, with the remaining balance schedule displayed before acceptance. This remains an owner approval point if a different collection policy is intended. Do not multiply the fixed advance by the number of sessions.
+For a programme paid partially, the 50% advance is calculated once against the whole confirmed programme total, not separately for each appointment. The remaining 50% balance schedule must be displayed before acceptance. Do not multiply the advance by the number of sessions.
 
 Each appointment under a programme is still a separate visit with its own booking/appointment status and fresh session-specific consent. Payment completion does not imply consent.
 
@@ -485,8 +484,9 @@ Add or normalize the following fields:
 - travel_charge_amount, travel_charge_status, travel_charge_scope
 - discount_code, discount_amount, discount_eligibility_verified
 - confirmed_total
-- payment_option (partial_fixed_advance, full_payment)
-- fixed_advance_amount
+- payment_option (partial_50_percent_advance, full_payment)
+- advance_percentage (50)
+- advance_amount
 - amount_paid
 - balance_due
 - payment_status
@@ -508,8 +508,8 @@ The release must pass at least these tests:
 9. General groups use per-person prices and do not receive the household offer.
 10. Product and courier charges never appear in service totals.
 11. Travel is itemised separately and is not counted twice across a multi-visit programme.
-12. Partial Payment is unavailable while the fixed advance amount is unset.
-13. Once configured, Partial Payment uses exactly the fixed rupee amount, capped at the confirmed total, and displays the remaining balance.
+12. Partial Payment calculates an advance equal to exactly 50% of the confirmed total.
+13. The 50% advance and remaining balance are calculated in integer paise and displayed clearly.
 14. Full Payment uses the confirmed total only.
 15. Repeated payment callbacks/submissions are idempotent and cannot double-credit an amount.
 16. Refunds and adjustments preserve the original ledger entries.
@@ -520,15 +520,14 @@ The release must pass at least these tests:
 
 ### 13.11 Outstanding owner inputs before payment implementation
 
-The following values/policies must be confirmed before enabling actual collection:
-1. **Fixed advance amount in INR** — mandatory; no default is authorized.
-2. Whether the fixed advance applies once per Care Programme or once per appointment. Recommended default in this specification: once per programme.
+The 50% advance percentage is now approved. The following policies must still be confirmed before enabling actual collection:
+1. Confirm that the 50% advance applies once to the whole Care Programme (the specified default), not separately to every appointment.
 3. When the remaining balance is due (before visit, on arrival, or after visit).
 4. Whether online payment gateway collection is intended now, or whether WhatsApp coordination and manual payment recording remain the interim process.
 5. Whether the household offer is still active and whether it is intended to coexist with the standard ₹3,499 Full Body price.
 6. Final reconciled price/duration catalogue for every individual service and every programme SKU.
 
-Do not block the information architecture or booking wizard on the advance amount: the UI can be built with the Partial Payment option disabled until the amount is configured. Do block actual partial-payment collection and production payment activation until the owner inputs above are approved.
+Do not block the information architecture or booking wizard on a missing fixed advance amount; none is required. Actual payment collection and production payment activation must still wait for the remaining owner inputs, a verified payment method/gateway and end-to-end testing.
 
 ---
 
@@ -540,10 +539,10 @@ Do not block the information architecture or booking wizard on the advance amoun
 4. Implement Care Programme SKUs and per-visit schedule representation.
 5. Add a single shared price-calculation module; remove duplicated hard-coded calculations from individual pages.
 6. Add a clear review breakdown, separate travel line, household offer validation and catalogue version.
-7. Add Partial / Full payment choice; keep fixed-advance configuration unset until approved.
+7. Add Partial / Full payment choice; configure the Partial Payment advance as 50% of the confirmed total.
 8. Implement server-side price validation and payment ledger; integrate a payment gateway only after credentials, callbacks, idempotency and refunds are tested.
 9. Align WhatsApp request output and staff/admin view to the same server-calculated breakdown.
 10. Run all acceptance tests in §13.10 plus the booking, consent, privacy, security and mobile regression tests in §10.
 11. Deploy only after review and verified production smoke tests.
 
-**Release gate:** The approved separation of the two pricing catalogues and both payment choices can be implemented now. Actual Partial Payment collection cannot be activated until the fixed advance amount and outstanding owner inputs in §13.11 are supplied and approved.
+**Release gate:** The approved separation of the two pricing catalogues, both payment choices and the 50% advance calculation can be implemented now. Actual payment collection remains gated on the outstanding owner inputs in §13.11, payment configuration and end-to-end testing.
