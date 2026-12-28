@@ -1375,6 +1375,18 @@ body{padding-top:82px!important}
 #appointmentBookingForm .service-category[open]>summary{border-bottom:1px solid #e7ede3}
 #appointmentBookingForm .service-category-items{padding-top:10px}
 @media(max-width:380px){#appointmentBookingForm .service-total-line>span{font-size:12px}#appointmentBookingForm .service-pick-item{gap:8px;padding:10px}}
+</style><style id="naadiveda-proportional-bodycare-pricing-20261228">
+#appointmentBookingForm .pricing-mode-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+#appointmentBookingForm .pricing-mode-choice label{display:flex;align-items:center;gap:9px;min-width:0;padding:12px;border:1px solid #dce5d9;border-radius:13px;background:#fff;cursor:pointer}
+#appointmentBookingForm .pricing-mode-choice input{flex:0 0 18px;width:18px;height:18px;accent-color:#174b30}
+#appointmentBookingForm .pricing-mode-choice label:has(input:checked){border-color:#4d865c;background:#eff6ec;box-shadow:0 0 0 2px #4d865c22}
+#appointmentBookingForm .pricing-mode-choice span{display:block;min-width:0}
+#appointmentBookingForm .pricing-mode-choice strong{display:block;color:#174b30;font-size:13px;line-height:1.3}
+#appointmentBookingForm .pricing-mode-choice small{display:block;margin-top:3px;color:#69796b;font-size:10px;line-height:1.35}
+#appointmentBookingForm #individualServiceCatalog[hidden]{display:none!important}
+#appointmentBookingForm .advance-estimate-line{border-top:1px dashed #c8d6c4}
+#appointmentBookingForm .advance-estimate-line strong{color:#8b6a2e}
+@media(max-width:390px){#appointmentBookingForm .pricing-mode-choice{grid-template-columns:1fr}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#what-is-a-session">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#what-is-a-session">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
@@ -1400,6 +1412,11 @@ body{padding-top:82px!important}
   <p class="booking-form-note">Tap + to add one or more services or packages. Prices and duration are shown on every item.</p>
   <div id="servicePicker" class="service-picker" aria-label="Available services and packages">
 <div class="service-picker-intro"><div><span class="service-picker-kicker">NAADIVEDA · BOOKING MENU</span><strong>Choose Your Service</strong><small lang="ml">ആവശ്യമായ സേവനം തിരഞ്ഞെടുക്കുക</small></div><span class="service-picker-count" aria-label="13 services">13</span></div>
+<div class="pricing-mode-choice" role="group" aria-label="Choose pricing category">
+<label><input type="radio" name="a_pricing_mode" value="bodycare" checked><span><strong>Body Care</strong><small>Area-based · ₹1,999–₹3,499</small></span></label>
+<label><input type="radio" name="a_pricing_mode" value="individual"><span><strong>Individual Services / Packages</strong><small>Separate listed prices</small></span></label>
+</div>
+<div id="individualServiceCatalog">
 <div class="service-category-stack"><details class="service-category"><summary><span class="service-category-number">01</span><span class="service-category-title">Orientation & Nadi<small>Initial guidance and orientation</small></span><span class="service-category-toggle" aria-hidden="true">＋</span></summary><div class="service-category-items"><label class="service-pick-item"><span><strong>Traditional Nadi Wellness Orientation</strong><small>20 min · ₹299</small></span><input type="checkbox" name="a_services" value="Traditional Nadi Wellness Orientation" data-price="299" data-duration="20 min"></label></div></details><details class="service-category"><summary><span class="service-category-number">02</span><span class="service-category-title">Oil Care Services<small>Focused and full-area oil care</small></span><span class="service-category-toggle" aria-hidden="true">＋</span></summary><div class="service-category-items"><label class="service-pick-item"><span><strong>Focused Oil Care – One Area</strong><small>20 min · ₹399</small></span><input type="checkbox" name="a_services" value="Focused Oil Care – One Area" data-price="399" data-duration="20 min"></label>
 <label class="service-pick-item"><span><strong>Head Oil Care</strong><small>20 min · ₹399</small></span><input type="checkbox" name="a_services" value="Head Oil Care" data-price="399" data-duration="20 min"></label>
 <label class="service-pick-item"><span><strong>Neck &amp; Shoulder Oil Care</strong><small>30 min · ₹599</small></span><input type="checkbox" name="a_services" value="Neck &amp; Shoulder Oil Care" data-price="599" data-duration="30 min"></label>
@@ -1412,7 +1429,8 @@ body{padding-top:82px!important}
 <label class="service-pick-item"><span><strong>Personalised Integrated Wellness Session</strong><small>75 min · ₹1,499</small></span><input type="checkbox" name="a_services" value="Personalised Integrated Wellness Session" data-price="1499" data-duration="75 min"></label></div></details></div>
 <details class="service-category service-category-packages"><summary><span class="service-category-number">05</span><span class="service-category-title">Multi-Session Packages<small>Five separate appointments · package pricing</small></span><span class="service-category-toggle" aria-hidden="true">＋</span></summary><div class="service-category-items"><label class="service-pick-item package-pick-item"><span><strong>Focused Care Package</strong><small>5 sessions · 30 min each · ₹2,250</small></span><input type="checkbox" name="a_services" value="Focused Care Package (5 sessions)" data-price="2250" data-duration="5 × 30 min"></label>
 <label class="service-pick-item package-pick-item"><span><strong>Full-Body Oil Care Package</strong><small>5 sessions · 60 min each · ₹5,999</small></span><input type="checkbox" name="a_services" value="Full-Body Oil Care Package (5 sessions)" data-price="5999" data-duration="5 × 60 min"></label></div></details>
-<div class="service-selection-summary" aria-live="polite"><strong>Selected Items <span lang="ml">തിരഞ്ഞെടുത്തവ</span></strong><ul id="selectedServiceList"><li>No service selected yet.</li></ul><div class="service-total-line"><span>Estimated Service Total</span><strong id="serviceTotal">₹0</strong></div><small>Travel charges, if applicable, are calculated separately and confirmed before appointment confirmation.</small></div>
+</div>
+<div class="service-selection-summary" aria-live="polite"><strong>Booking Estimate <span lang="ml">തിരഞ്ഞെടുത്തവ</span></strong><ul id="selectedServiceList"><li>Select a pricing category and your choices.</li></ul><div class="service-total-line"><span>Estimated Service Total</span><strong id="serviceTotal">₹0</strong></div><div class="service-total-line advance-estimate-line"><span>50% Advance Estimate</span><strong id="advanceTotal">₹0</strong></div><small id="pricingExplanation">Body Care amount is based on selected areas. Health concerns do not add a fee. Travel, if applicable, is separate.</small></div>
 </div>
 </div>
 
@@ -1564,41 +1582,38 @@ window.addEventListener("pageshow",()=>{restoreBookingDraft();refreshBookingCons
 refreshBookingConsent();
 function submitAppointment(event){
  event.preventDefault();
- const form=document.getElementById("appointmentBookingForm");
- if(!form.reportValidity())return;
+ const form=document.getElementById("appointmentBookingForm");if(!form.reportValidity())return;
  if(!refreshBookingConsent()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});alert("Please complete the Client Consent Checklist before sending your booking request.");return;}
- const bookingConsent=getBookingConsent();
- const val=id=>document.getElementById(id)?.value.trim()||"Not provided";
- const areas=selectedValues("a_areas"), concerns=selectedValues("a_concerns");
- const services=window.naadivedaSelectedServices?window.naadivedaSelectedServices():[];
- if(!services.length){alert("Please select at least one service or package.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
- if(!areas.length){alert("Please select at least one body area, including Full Body if preferred.");document.querySelector('input[name="a_areas"]').focus();return;}
- if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]').focus();return;}
- const serviceLines=services.map(item=>"- "+item.name+" ("+item.duration+"): "+moneyForMessage(item.price)).join("\n");
- const serviceTotal=services.reduce((sum,item)=>sum+item.price,0);
+ const bookingConsent=getBookingConsent(),val=id=>document.getElementById(id)?.value.trim()||"Not provided";
+ const areas=selectedValues("a_areas"),concerns=selectedValues("a_concerns");
+ const pricing=window.naadivedaPricing?window.naadivedaPricing():null;if(!pricing)return;
+ if(pricing.mode==="bodycare"&&!pricing.areaCount){alert("Please select at least one body area for Body Care.");document.querySelector('input[name="a_areas"]')?.focus();return;}
+ if(pricing.mode==="individual"&&!pricing.services.length){alert("Please select at least one individual service or package.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
+ if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]')?.focus();return;}
+ const total=pricing.serviceTotal,advance=Math.round(total/2);
+ const lines=pricing.mode==="bodycare"?["- Proportional Body Care ("+pricing.areaCount+" of 12 areas): "+moneyForMessage(total)]:pricing.services.map(x=>"- "+x.name+" ("+x.duration+"): "+moneyForMessage(x.price));
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
 *Home Visit Location:* ${val("a_location")}
 *PIN Code:* ${val("a_pin")}
-*Booking Method:* Online request via website
-
-*Selected Services / Packages:*
-${serviceLines}
-*Estimated Service Total:* ${moneyForMessage(serviceTotal)}
+*Pricing Category:* ${pricing.mode==="bodycare"?"Proportional Body Care":"Individual Services / Package"}
+*Selected Services / Pricing:*
+${lines.join("\n")}
+*Body Care Areas:* ${areas.join(", ")||"Not applicable"}
+*Requirements / Health Concerns:* ${concerns.join(", ")}
+*Estimated Service Total:* ${moneyForMessage(total)}
+*50% Advance Estimate:* ${moneyForMessage(advance)}
+*Balance Estimate:* ${moneyForMessage(total-advance)}
 *Booking Type:* Individual – One person per booking
-*Body Areas:* ${areas.join(", ")}
-*Requirements / Concerns:* ${concerns.join(", ")}
-
 *Duration:* ${val("a_duration")}
 *Recent Injury / Surgery:* ${val("a_injury")}
 *Tingling / Numbness / Weakness:* ${val("a_sensation")}
 *Oil / Skin Sensitivity:* ${val("a_allergy")}
 *Relevant Health Condition:* ${val("a_health_condition")}
 *Current Medication:* ${val("a_medication")}
-
-*Client Consent Checklist:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. All required checklist statements were acknowledged on this device. Final consent will be reconfirmed in person.
+*Health pricing note:* Sciatica and other concerns are health information only and do not add a fee.
+*Client Consent Checklist:* Completed by ${bookingConsent.clientName} on ${bookingConsent.date}. Final consent will be reconfirmed in person.
 *Travel Charge:* To be confirmed separately if applicable.
-
 _Please contact me to coordinate the home visit date, time, service arrangements and applicable charges._`;
  document.getElementById("appointmentFormStatus").textContent="Opening WhatsApp with your appointment details…";
  window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
@@ -1956,24 +1971,50 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   #appointment-form>.lead{color:#3f5145!important;font-size:15px!important;line-height:1.65!important}
 }
 </style>
-<script id="naadiveda-service-picker-logic-20261226">
+<script id="naadiveda-service-picker-logic-20261228">
 (function(){
- const form=document.getElementById("appointmentBookingForm");
- if(!form)return;
- const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
- function updateServicePicker(){
+ const form=document.getElementById("appointmentBookingForm");if(!form)return;
+ const money=n=>"₹"+Math.round(Number(n||0)).toLocaleString("en-IN");
+ const areaInputs=[...form.querySelectorAll('input[name="a_areas"]')];
+ const fullBody=areaInputs.find(x=>x.value==="Full Body");
+ const actualAreas=areaInputs.filter(x=>x.value!=="Full Body");
+ const MIN=1999,MAX=3499;
+ function countAreas(){return actualAreas.filter(x=>x.checked).length;}
+ function bodyTotal(){const n=countAreas();return n?Math.round(MIN+(n-1)*(MAX-MIN)/(actualAreas.length-1)):0;}
+ function update(){
+  const mode=form.querySelector('input[name="a_pricing_mode"]:checked')?.value||"bodycare";
   const chosen=[...form.querySelectorAll('input[name="a_services"]:checked')];
-  const total=chosen.reduce((sum,input)=>sum+Number(input.dataset.price||0),0);
+  const total=mode==="bodycare"?bodyTotal():chosen.reduce((a,x)=>a+Number(x.dataset.price||0),0);
+  const catalog=document.getElementById("individualServiceCatalog");if(catalog)catalog.hidden=mode!=="individual";
   const list=document.getElementById("selectedServiceList");
-  const totalNode=document.getElementById("serviceTotal");
-  if(list)list.innerHTML=chosen.length?chosen.map(input=>"<li>"+input.value+" — "+money(input.dataset.price)+"</li>").join(""):"<li>No service selected yet.</li>";
+  if(list){
+   if(mode==="bodycare"){const a=actualAreas.filter(x=>x.checked).map(x=>x.value);list.innerHTML=a.length?a.map(x=>"<li>"+x+"</li>").join(""):"<li>Select one or more body areas.</li>";}
+   else list.innerHTML=chosen.length?chosen.map(x=>"<li>"+x.value+" — "+money(x.dataset.price)+"</li>").join(""):"<li>Select an individual service or package.</li>";
+  }
+  const totalNode=document.getElementById("serviceTotal"),advanceNode=document.getElementById("advanceTotal");
   if(totalNode)totalNode.textContent=money(total);
+  if(advanceNode)advanceNode.textContent=money(total/2);
+  const note=document.getElementById("pricingExplanation");
+  if(note)note.textContent=mode==="bodycare"?"Formula: ₹1,999 for 1 selected area, increasing proportionally to ₹3,499 for all "+actualAreas.length+" areas. Sciatica and other health concerns add no fee. Travel is separate.":"Individual services and packages use their own listed prices. Body areas and health concerns are recorded for planning and do not change these prices. Travel is separate.";
  }
- form.addEventListener("change",e=>{if(e.target.matches('input[name="a_services"]'))updateServicePicker();});
- window.naadivedaSelectedServices=function(){
-  return [...form.querySelectorAll('input[name="a_services"]:checked')].map(input=>({name:input.value,price:Number(input.dataset.price||0),duration:input.dataset.duration||""}));
+ form.addEventListener("change",e=>{
+  if(e.target===fullBody){actualAreas.forEach(x=>x.checked=fullBody.checked);}
+  else if(e.target?.name==="a_areas"&&e.target.checked&&fullBody)fullBody.checked=actualAreas.every(x=>x.checked);
+  else if(e.target?.name==="a_areas"&&!e.target.checked&&fullBody)fullBody.checked=false;
+  if(e.target.matches('input[name="a_pricing_mode"]')){
+   if(e.target.value==="bodycare")form.querySelectorAll('input[name="a_services"]').forEach(x=>x.checked=false);
+   else {if(fullBody)fullBody.checked=false;actualAreas.forEach(x=>x.checked=false);}
+  }
+  if(e.target.matches('input[name="a_services"]')&&e.target.checked)form.querySelector('input[name="a_pricing_mode"][value="individual"]').checked=true;
+  update();
+ });
+ window.naadivedaPricing=function(){
+  const mode=form.querySelector('input[name="a_pricing_mode"]:checked')?.value||"bodycare";
+  const services=[...form.querySelectorAll('input[name="a_services"]:checked')].map(x=>({name:x.value,price:Number(x.dataset.price||0),duration:x.dataset.duration||""}));
+  const areas=actualAreas.filter(x=>x.checked).map(x=>x.value),count=areas.length;
+  return {mode,areas,areaCount:count,services,serviceTotal:mode==="bodycare"?bodyTotal():services.reduce((a,x)=>a+x.price,0)};
  };
- updateServicePicker();
- window.addEventListener("pageshow",updateServicePicker);
+ window.naadivedaSelectedServices=function(){return window.naadivedaPricing().services;};
+ update();window.addEventListener("pageshow",update);
 })();
 </script></body></html>
