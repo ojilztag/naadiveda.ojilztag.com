@@ -394,7 +394,7 @@ After the service/programme and applicable travel estimate are calculated, show 
 - **Partial Payment** — collect an advance equal to 50% of the confirmed payable total; show the exact rupee amount due now and the remaining balance.
 - **Full Payment** — collect the full confirmed payable amount.
 
-The fixed advance rupee amount has **not yet been supplied or approved**. Therefore:
+The 50% percentage is approved. Therefore:
 - define the configuration as ADVANCE_PERCENTAGE = 50 (or an equivalent centrally managed percentage setting);
 - calculate the advance from the confirmed payable total; do not request or invent a separate fixed rupee amount;
 - Partial Payment can be selected once the final payable total is confirmed; Full Payment may be shown only if an actual payment gateway and verified payable total are configured;
@@ -435,7 +435,7 @@ Each Care Programme must have a separately approved programme definition:
 - whether travel is charged per visit or by another explicitly published rule;
 - validity window;
 - cancellation, rescheduling, missed-visit and refund policy;
-- payment choices and fixed advance rule.
+- payment choices and the 50% percentage-based advance rule.
 
 The programme total is not automatically single-session price multiplied by number of sessions unless the catalogue explicitly says so. The client must see the programme total, any savings/discount (only if real and approved), amount due now and remaining balance before submitting.
 
@@ -464,7 +464,7 @@ Every price summary must show:
 - valid discount and eligibility;
 - total or estimated total;
 - selected payment arrangement;
-- fixed advance due now (only when configured);
+- 50% advance due now (calculated from the confirmed total);
 - remaining balance and when it is due;
 - clear note that request submission is not booking confirmation.
 
@@ -513,7 +513,7 @@ The release must pass at least these tests:
 14. Full Payment uses the confirmed total only.
 15. Repeated payment callbacks/submissions are idempotent and cannot double-credit an amount.
 16. Refunds and adjustments preserve the original ledger entries.
-17. A programme fixed advance is not multiplied by session count unless an expressly approved policy says otherwise.
+17. The programme's 50% advance is calculated once against the programme total and is not multiplied by session count.
 18. Server-side totals match the client display; tampered browser totals are rejected/ignored.
 19. WhatsApp and admin summaries show the same price breakdown and catalogue version.
 20. No request is marked Paid or Confirmed merely because WhatsApp opened.
