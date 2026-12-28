@@ -736,3 +736,15 @@ This section supersedes earlier package-flow descriptions that asked customers t
 - The Treatments page may explain the same two packages but must not contain old group, household or family discounts.
 - Other educational pages may explain Mudra, acupressure, pressure points, pain awareness and safety. They must not imply that those are individually selectable add-ons to Partial Body Care.
 - Older sections in this document that specify proportional rates, area selection, separate service selection, or household pricing are historical and superseded by this section.
+
+
+## 20. Owner-approved family promotion — Full Body Care only (2026-12-28)
+
+This section supersedes the earlier no-family-offer restriction in §19.5 and any other earlier statement that family or additional-member offers do not apply.
+
+- **Offer:** Family 2 + 1 Free.
+- **Eligibility:** Two family members each book and pay the regular Full Body Care rate of ₹3,499; one additional family member receives one Full Body Care session free.
+- **Scope:** Full Body Care (₹3,499) only. Partial Body Care (₹1,999) is excluded.
+- **Booking process:** Each person must submit a separate booking and consent record. The three related bookings must be coordinated together and confirmed by NAADIVEDA.
+- **Pricing integrity:** Keep the published individual Full Body Care rate at ₹3,499. Do not change the base package rate or add a self-service price calculator. The complimentary third session is a promotion, not a new package price.
+- **Operational note:** Record the three linked family bookings and identify the complimentary third booking during manual confirmation. Do not mark an appointment as confirmed until NAADIVEDA confirms the offer and visit arrangements.
