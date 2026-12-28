@@ -610,3 +610,23 @@ The current booking submission opens WhatsApp and is an enquiry/request, not a p
 14. WhatsApp enquiry clearly identifies pricing mode, line items/areas, estimate, 50% advance estimate, and balance estimate; it does not represent payment as received.
 
 **Implementation note:** The booking page currently provides a client-side estimate and WhatsApp enquiry. The server-side Apps Script payment/booking integration remains a separate future implementation and must be tested before any live payment claims.
+
+
+## 16. Owner instruction: remove household / family bundle pricing (2026-12-28)
+
+This section supersedes any earlier household or family offer wording in this document. Do not publish or calculate:
+- a same-household / family Full Body bundle;
+- “one paid + free family members” pricing;
+- any ₹499 / ₹500 additional-family-member price;
+- household eligibility checks or a family-specific discount.
+
+All Body Care prices are per person and use the approved proportional body-area formula in §15. Individual Services and Multi-Session Packages retain their own listed prices. For group appointments, calculate the selected applicable service price separately for each person; no family/household discount is available. Do not add a family or group discount unless the owner explicitly approves a new, separately documented offer.
+
+## 17. Booking interface layout and mobile compactness
+
+- Keep service category cards, service options, body-area selections, and health-concern selections visually consistent and compact.
+- Use small, clear selection controls rather than oversized plus buttons or tall cards. Preserve visible selected/unselected states and keyboard accessibility.
+- Keep the service catalogue near the top of the booking flow for selection, with body areas and health/comfort intake following in their appropriate sequence.
+- Place the complete Booking Estimate / Payment Estimate summary at the bottom of the booking form, after selections, health/comfort information and consent, immediately before the final WhatsApp request button.
+- The bottom summary must show selected category and items/areas, service total, 50% advance estimate, and remaining balance. Travel charges remain separate and must be explained.
+- The summary is an estimate only. A WhatsApp booking request is not payment collection, payment confirmation, or appointment confirmation.
