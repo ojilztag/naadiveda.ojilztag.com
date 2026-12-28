@@ -738,13 +738,13 @@ This section supersedes earlier package-flow descriptions that asked customers t
 - Older sections in this document that specify proportional rates, area selection, separate service selection, or household pricing are historical and superseded by this section.
 
 
-## 20. Owner-approved family promotion — Full Body Care only (2026-12-28)
+## 20. Owner-approved Family 2-in-1 promotion — Full Body Care only (2026-12-28)
 
-This section supersedes the earlier no-family-offer restriction in §19.5 and any other earlier statement that family or additional-member offers do not apply.
+This section supersedes the earlier no-family-offer restriction in §19.5 and the previously approved “Family 2 + 1 Free” offer in the earlier version of this section. The current owner-confirmed offer is:
 
-- **Offer:** Family 2 + 1 Free.
-- **Eligibility:** Two family members each book and pay the regular Full Body Care rate of ₹3,499; one additional family member receives one Full Body Care session free.
-- **Scope:** Full Body Care (₹3,499) only. Partial Body Care (₹1,999) is excluded.
-- **Booking process:** Each person must submit a separate booking and consent record. The three related bookings must be coordinated together and confirmed by NAADIVEDA.
-- **Pricing integrity:** Keep the published individual Full Body Care rate at ₹3,499. Do not change the base package rate or add a self-service price calculator. The complimentary third session is a promotion, not a new package price.
-- **Operational note:** Record the three linked family bookings and identify the complimentary third booking during manual confirmation. Do not mark an appointment as confirmed until NAADIVEDA confirms the offer and visit arrangements.
+- **Offer:** Family 2-in-1 — three family members in total receive Full Body Care for one combined total of **₹3,499**.
+- **Meaning:** One combined family price of ₹3,499 covers all three people; it is not ₹3,499 per person, and it is not two paid members plus a third free member.
+- **Scope:** Full Body Care only. Partial Body Care (₹1,999) is excluded.
+- **Booking process:** Each of the three people must submit a separate booking and consent record. The three related bookings must be coordinated together and confirmed by NAADIVEDA.
+- **Pricing integrity:** Keep the standard individual Full Body Care rate at ₹3,499 for individual bookings. Apply the ₹3,499 combined total only when the three-person family offer is approved and recorded; do not create a self-service price calculator.
+- **Operational note:** Record the three linked family bookings under one Family 2-in-1 offer and confirm the combined amount of ₹3,499. Do not mark appointments as confirmed until NAADIVEDA confirms the offer and visit arrangements. Any applicable travel charge is disclosed separately.
