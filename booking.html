@@ -1695,7 +1695,7 @@ function submitAppointment(event){
  if(pricing.mode==="bodycare"&&!pricing.areaCount){alert("Please select at least one body area for Body Care.");document.querySelector('input[name="a_areas"]')?.focus();return;}
  if(pricing.mode==="individual"&&!pricing.services.length){alert("Please select at least one individual service or package.");document.getElementById("servicePicker")?.scrollIntoView({behavior:"smooth",block:"center"});return;}
  if(!concerns.length){alert("Please select at least one wellness requirement or concern.");document.querySelector('input[name="a_concerns"]')?.focus();return;}
- const total=pricing.serviceTotal,advance=Math.round(total/2);
+ const total=pricing.serviceTotal,advance=Math.ceil(total/2);
  const lines=pricing.mode==="bodycare"?["- Proportional Body Care ("+pricing.areaCount+" of 12 areas): "+moneyForMessage(total)]:pricing.services.map(x=>"- "+x.name+" ("+x.duration+"): "+moneyForMessage(x.price));
  const message=`*NAADIVEDA – ONLINE HOME SERVICE APPOINTMENT REQUEST*
 *Name:* ${val("a_name")}
