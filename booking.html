@@ -1711,7 +1711,7 @@ function submitAppointment(event){
 *Pricing Category:* Body Care Package
 *Selected Services / Pricing:*
 ${lines.join("\n")}
-*Selected Package:* ${pricing.packageName}\n*Body Care Areas:* ${areas.join(", ")}\n*Extra Care:* Included as relevant to the selected package and requirements; discussed before the visit.
+*Selected Package:* ${pricing.packageName}\n*Body Care Areas:* ${areas.join(", ")}\n*Extra Care:* ${pricing.packageType==="full"?"Included in Full Body Care":"Not included in Partial Body Care"}.
 *Requirements / Health Concerns:* ${concerns.join(", ")}
 *Estimated Service Total:* ${moneyForMessage(total)}
 *50% Advance Estimate:* ${moneyForMessage(advance)}
