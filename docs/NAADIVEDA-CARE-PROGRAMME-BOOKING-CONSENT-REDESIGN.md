@@ -547,9 +547,9 @@ Do not block the information architecture or booking wizard on a missing fixed a
 
 **Release gate:** The approved separation of the two pricing catalogues, both payment choices and the 50% advance calculation can be implemented now. Actual payment collection remains gated on the outstanding owner inputs in §13.11, payment configuration and end-to-end testing.
 
-## 15. Owner-approved proportional Body Care pricing update (2026-12-28)
+## 15. SUPERSEDED — Proportional Body Care pricing proposal (2026-12-28)
 
-**Decision status:** Owner-confirmed pricing model for the Body Care calculator.
+**Status:** This earlier proportional model is obsolete and must not be implemented or displayed. It is superseded in full by §18, the owner's latest fixed two-package decision.
 - Pricing method: **Proportional body-area pricing**.
 - Sciatica and other health concerns: **health/intake information only; no additional charge**.
 - Body Care and Individual Services / Packages remain mutually exclusive pricing modes in one booking request. Do not add the two catalogues together.
@@ -620,7 +620,7 @@ This section supersedes any earlier household or family offer wording in this do
 - any ₹499 / ₹500 additional-family-member price;
 - household eligibility checks or a family-specific discount.
 
-All Body Care prices are per person and use the approved proportional body-area formula in §15. Individual Services and Multi-Session Packages retain their own listed prices. For group appointments, calculate the selected applicable service price separately for each person; no family/household discount is available. Do not add a family or group discount unless the owner explicitly approves a new, separately documented offer.
+All Body Care prices are per person and use the two fixed packages in §18. Individual Services and Multi-Session Packages retain their own listed prices. For group appointments, calculate the selected applicable service price separately for each person; no family/household discount is available. Do not add a family or group discount unless the owner explicitly approves a new, separately documented offer.
 
 ## 17. Booking interface layout and mobile compactness
 
@@ -630,3 +630,58 @@ All Body Care prices are per person and use the approved proportional body-area 
 - Place the complete Booking Estimate / Payment Estimate summary at the bottom of the booking form, after selections, health/comfort information and consent, immediately before the final WhatsApp request button.
 - The bottom summary must show selected category and items/areas, service total, 50% advance estimate, and remaining balance. Travel charges remain separate and must be explained.
 - The summary is an estimate only. A WhatsApp booking request is not payment collection, payment confirmation, or appointment confirmation.
+
+
+## 18. Owner-confirmed Body Care package model — fixed two-package selection (2026-12-28)
+
+This section supersedes §15 in full and is the current source of truth for Body Care package selection, pricing and booking UI. Do not implement, display or calculate proportional / per-area / intermediate prices.
+
+### 18.1 Exactly two Body Care packages
+
+1. **Partial Body Care — ₹1,999 fixed**
+   - The client selects the body areas they need from the 12 configured areas.
+   - One or more areas must be selected.
+   - The price remains exactly ₹1,999 regardless of how many areas are selected.
+   - Relevant extra care is included as part of this package and is discussed in relation to the selected areas and stated requirements.
+
+2. **Full Body Care — ₹3,499 fixed**
+   - All 12 configured body areas are included automatically.
+   - This is a separate package with its own selection path, not a Partial package with an area-count surcharge.
+   - Relevant extra care is included as part of this package and is discussed in relation to the client's stated requirements.
+
+The 12 configured areas are: Head / Scalp, Neck, Shoulders, Upper Back, Lower Back / Waist, Arms / Hands, Abdomen, Hips, Thighs, Knees, Legs / Calves, and Feet. “Full Body” means all 12 areas; it is not a thirteenth area.
+
+### 18.2 Selection and pricing behaviour
+
+- The booking UI presents exactly two mutually exclusive Body Care package choices: Partial ₹1,999 and Full ₹3,499.
+- Partial selection enables the 12-area checklist and requires at least one selected area.
+- Full selection automatically includes all 12 areas; the area checklist is shown as included / locked from manual reduction.
+- Switching from Full to Partial clears the prior all-area selection so the client can make a deliberate Partial selection.
+- The Body Care calculator uses only the selected package code: Partial = ₹1,999; Full = ₹3,499. Never multiply, interpolate, prorate or otherwise derive the price from area count.
+- Extra Care is included within the selected package. Do not invent a separate Extra Care price, chargeable add-on, modality, duration or clinical promise. The exact care elements are discussed and agreed with the client before the visit.
+- The separate individual wellness service and multi-session programme catalogue, if shown elsewhere on the pricing page, remains a separate catalogue and must not be combined with either Body Care package in this booking flow.
+- Health concerns and comfort information are intake/planning details only and do not change the fixed package price.
+- Home-visit travel, if applicable, remains a separately disclosed charge.
+
+### 18.3 Booking summary and payment estimate
+
+- Show package name, fixed package price, selected areas (Partial) or all 12 included areas (Full), and a note that relevant Extra Care is included.
+- Continue to show the 50% advance estimate and remaining balance estimate: advance = `Math.ceil(packageTotal / 2)`; balance = packageTotal − advance.
+- These are estimates only until the visit location and any applicable travel charge are confirmed.
+- WhatsApp submission remains an appointment enquiry, not a payment collection, paid receipt or confirmed appointment.
+- THEE THYLAM product and courier charges remain entirely separate from Body Care service pricing.
+
+### 18.4 Acceptance tests
+
+1. Partial with one selected area = ₹1,999.
+2. Partial with any number from 1 through 12 selected areas = ₹1,999.
+3. Partial with no selected area cannot be submitted.
+4. Full automatically includes all 12 areas and = ₹3,499.
+5. Partial and Full cannot be selected together.
+6. Switching Full → Partial clears the all-area selection and enables manual area selection.
+7. No intermediate / proportional / per-area Body Care price appears anywhere in the booking summary or package description.
+8. Extra Care is described as included in the chosen package; no unsupported extra service or extra charge is invented.
+9. Health concerns do not change the package price.
+10. Travel remains separate; product courier is never included in service pricing.
+11. The 50% advance estimate and balance reconcile exactly to the fixed package total.
+12. WhatsApp enquiry identifies the package, areas, Extra Care inclusion, fixed total, advance estimate and balance estimate, and does not claim payment or appointment confirmation.
