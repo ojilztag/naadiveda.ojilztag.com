@@ -642,12 +642,12 @@ This section supersedes §15 in full and is the current source of truth for Body
    - The client selects the body areas they need from the 12 configured areas.
    - One or more areas must be selected.
    - The price remains exactly ₹1,999 regardless of how many areas are selected.
-   - Relevant extra care is included as part of this package and is discussed in relation to the selected areas and stated requirements.
+   - Extra Care is not included in Partial Body Care. Partial covers only the body areas selected by the client.
 
 2. **Full Body Care — ₹3,499 fixed**
    - All 12 configured body areas are included automatically.
    - This is a separate package with its own selection path, not a Partial package with an area-count surcharge.
-   - Relevant extra care is included as part of this package and is discussed in relation to the client's stated requirements.
+   - Extra Care is included only in Full Body Care and is discussed in relation to the client's stated requirements.
 
 The 12 configured areas are: Head / Scalp, Neck, Shoulders, Upper Back, Lower Back / Waist, Arms / Hands, Abdomen, Hips, Thighs, Knees, Legs / Calves, and Feet. “Full Body” means all 12 areas; it is not a thirteenth area.
 
@@ -658,7 +658,7 @@ The 12 configured areas are: Head / Scalp, Neck, Shoulders, Upper Back, Lower Ba
 - Full selection automatically includes all 12 areas; the area checklist is shown as included / locked from manual reduction.
 - Switching from Full to Partial clears the prior all-area selection so the client can make a deliberate Partial selection.
 - The Body Care calculator uses only the selected package code: Partial = ₹1,999; Full = ₹3,499. Never multiply, interpolate, prorate or otherwise derive the price from area count.
-- Extra Care is included within the selected package. Do not invent a separate Extra Care price, chargeable add-on, modality, duration or clinical promise. The exact care elements are discussed and agreed with the client before the visit.
+- Extra Care is included only in Full Body Care (₹3,499). It is not included in Partial Body Care (₹1,999). Do not imply that selecting more Partial areas adds Extra Care or converts Partial into Full. Do not invent a separate Extra Care price, modality, duration or clinical promise. The exact care elements are discussed and agreed with the client before the visit.
 - The separate individual wellness service and multi-session programme catalogue, if shown elsewhere on the pricing page, remains a separate catalogue and must not be combined with either Body Care package in this booking flow.
 - Health concerns and comfort information are intake/planning details only and do not change the fixed package price.
 - Home-visit travel, if applicable, remains a separately disclosed charge.
@@ -680,8 +680,18 @@ The 12 configured areas are: Head / Scalp, Neck, Shoulders, Upper Back, Lower Ba
 5. Partial and Full cannot be selected together.
 6. Switching Full → Partial clears the all-area selection and enables manual area selection.
 7. No intermediate / proportional / per-area Body Care price appears anywhere in the booking summary or package description.
-8. Extra Care is described as included in the chosen package; no unsupported extra service or extra charge is invented.
+8. Extra Care is shown as exclusive to Full Body Care; Partial explicitly excludes it, and no unsupported extra service or extra charge is invented.
 9. Health concerns do not change the package price.
 10. Travel remains separate; product courier is never included in service pricing.
 11. The 50% advance estimate and balance reconcile exactly to the fixed package total.
 12. WhatsApp enquiry identifies the package, areas, Extra Care inclusion, fixed total, advance estimate and balance estimate, and does not claim payment or appointment confirmation.
+
+
+### 18.5 Owner clarification — Extra Care is exclusive to Full Body Care
+
+The owner clarified that Extra Care belongs to the Full Body Care package only. This clarification supersedes any earlier wording in §18 that implied Extra Care was included in both packages.
+
+- Partial Body Care (₹1,999): selected body-area coverage only; Extra Care is not included.
+- Full Body Care (₹3,499): all 12 body areas plus Extra Care.
+- Choosing more areas within Partial does not add Extra Care and does not convert the booking into Full Body Care.
+- The package comparison, booking summary, pricing explanation and WhatsApp enquiry must state this distinction consistently.
