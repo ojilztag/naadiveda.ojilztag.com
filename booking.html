@@ -2093,7 +2093,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const type=selectedPackage(),isFull=type==="full";
   document.getElementById("partialPackagePanel").hidden=isFull;
   document.getElementById("fullPackagePanel").hidden=!isFull;
-  areaInputs.forEach(x=>{x.disabled=isFull;x.checked=isFull;});
+  areaInputs.forEach(x=>{x.disabled=isFull;if(isFull)x.checked=true;});
   const areas=isFull?areaInputs.map(x=>x.value):areaInputs.filter(x=>x.checked).map(x=>x.value);
   const total=isFull?3499:1999,advance=Math.ceil(total/2);
   const list=document.getElementById("selectedServiceList");
@@ -2103,7 +2103,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const note=document.getElementById("pricingExplanation");
   if(note)note.textContent=isFull?"Full Body Care: fixed ₹3,499. All 12 body areas and relevant Extra Care are included.":"Partial Body Care: fixed ₹1,999. Select the areas you need; relevant Extra Care is included. Area count does not change the price.";
  }
- form.addEventListener("change",e=>{if(e.target.matches('input[name="a_package"],input[name="a_areas"]'))update();});
+ form.addEventListener("change",e=>{if(e.target.matches('input[name="a_package"]')){if(selectedPackage()==="partial")areaInputs.forEach(x=>{x.checked=false;x.disabled=false;});update();return;}if(e.target.matches('input[name="a_areas"]'))update();});
  window.naadivedaPricing=function(){
   const type=selectedPackage(),isFull=type==="full",areas=isFull?areaInputs.map(x=>x.value):areaInputs.filter(x=>x.checked).map(x=>x.value);
   return {mode:"bodycare",packageType:type,packageName:isFull?"Full Body Care":"Partial Body Care",areas,areaCount:areas.length,services:[],serviceTotal:isFull?3499:1999};
