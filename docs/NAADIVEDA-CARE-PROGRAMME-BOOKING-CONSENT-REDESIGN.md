@@ -546,3 +546,67 @@ Do not block the information architecture or booking wizard on a missing fixed a
 11. Deploy only after review and verified production smoke tests.
 
 **Release gate:** The approved separation of the two pricing catalogues, both payment choices and the 50% advance calculation can be implemented now. Actual payment collection remains gated on the outstanding owner inputs in §13.11, payment configuration and end-to-end testing.
+
+## 15. Owner-approved proportional Body Care pricing update (2026-12-28)
+
+**Decision status:** Owner-confirmed pricing model for the Body Care calculator.
+- Pricing method: **Proportional body-area pricing**.
+- Sciatica and other health concerns: **health/intake information only; no additional charge**.
+- Body Care and Individual Services / Packages remain mutually exclusive pricing modes in one booking request. Do not add the two catalogues together.
+- Individual Services / Packages retain their own displayed catalogue prices. Body-area selections in this mode are intake/planning information only.
+
+### 15.1 Canonical area set and formula
+
+The booking form currently defines 12 chargeable Body Care areas: Head / Scalp, Neck, Shoulders, Upper Back, Lower Back / Waist, Arms / Hands, Abdomen, Hips, Thighs, Knees, Legs / Calves, and Feet. “Full Body” is a convenience selection for all 12 areas; it is not a thirteenth chargeable area.
+
+Let n be the number of distinct selected chargeable areas, where 1 <= n <= 12:
+
+BodyCareTotalINR = round(1999 + ((n - 1) * (3499 - 1999) / (12 - 1)))
+
+- One selected area: ₹1,999.
+- All 12 areas / Full Body: ₹3,499.
+- Intermediate selections are linearly interpolated and rounded to the nearest whole rupee.
+- A selected area is counted once only. Selecting “Full Body” selects all 12 areas; it is not counted as an additional area.
+- No health concern, diagnosis, symptom, or condition checkbox—including Sciatica, slipped disc, nerve compression, arthritis, paralysis, neuropathy, tingling or numbness—changes the price.
+- Travel charges, if applicable, remain a separate, disclosed amount and are not included in this formula.
+
+Illustrative values:
+
+| Distinct areas | Body Care estimate |
+|---:|---:|
+| 1 | ₹1,999 |
+| 3 | ₹2,272 |
+| 6 | ₹2,681 |
+| 9 | ₹3,090 |
+| 12 / Full Body | ₹3,499 |
+
+### 15.2 Booking mode separation and calculator behaviour
+
+The booking UI must require one of two pricing modes:
+1. **Body Care:** calculate only from the distinct selected body areas using §15.1. Do not add individual service or package prices.
+2. **Individual Services / Packages:** calculate from selected approved catalogue line items and their displayed prices. Body areas and health concerns are recorded for planning only and do not alter the catalogue price.
+
+Switching pricing mode clears selections belonging to the other mode to prevent accidental stacking. “Full Body” synchronises to all 12 chargeable area checkboxes. Selecting all 12 individual areas also marks the Full Body shortcut.
+
+The booking summary displays the selected category, selected areas or service items, estimated total, 50% advance estimate, and remaining balance estimate. For an odd whole-rupee total, round the advance up to the next whole rupee and calculate the balance as total minus advance, so the two amounts always reconcile exactly.
+
+The current booking submission opens WhatsApp and is an enquiry/request, not a payment collection or confirmed charge. Browser calculations are indicative only. Before any payment gateway or final invoice is enabled, the same versioned formula must be implemented and validated server-side from canonical service/area codes; never trust a browser-submitted total.
+
+### 15.3 Acceptance tests
+
+1. Body Care with one area = ₹1,999.
+2. Body Care with three areas = ₹2,272.
+3. Body Care with six areas = ₹2,681.
+4. Body Care with nine areas = ₹3,090.
+5. Body Care with all 12 areas or Full Body = ₹3,499.
+6. “Full Body” plus any manually selected area does not count more than 12.
+7. Checking all 12 areas marks Full Body; unchecking any one area clears the Full Body shortcut.
+8. Sciatica alone, or Sciatica with other health concerns, adds ₹0.
+9. Body Care mode never adds individual service/package prices.
+10. Individual Services / Packages mode uses only selected catalogue prices and does not add the Body Care formula.
+11. Switching pricing mode clears the other mode’s selections.
+12. 50% advance plus balance equals the displayed total exactly, including odd totals.
+13. Travel is displayed separately and is never silently added into the Body Care formula.
+14. WhatsApp enquiry clearly identifies pricing mode, line items/areas, estimate, 50% advance estimate, and balance estimate; it does not represent payment as received.
+
+**Implementation note:** The booking page currently provides a client-side estimate and WhatsApp enquiry. The server-side Apps Script payment/booking integration remains a separate future implementation and must be tested before any live payment claims.
