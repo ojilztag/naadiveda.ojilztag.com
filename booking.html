@@ -1534,8 +1534,8 @@ body{padding-top:82px!important}
   <label class="nd-package-tab"><input type="radio" name="a_package" value="full"><span class="nd-tab-copy"><strong>FULL BODY CARE</strong><small>All 12 areas</small><b>₹3,499</b></span></label>
  </div>
  <div class="nd-package-panel" id="partialPackagePanel">
-  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 01 · CUSTOM SELECTION</span><h4>Partial Body Care</h4><p>Choose the body areas where you need care. Relevant Extra Care is included according to your selected areas and requirements.</p></div><strong class="nd-panel-price">₹1,999</strong></div>
-  <div class="nd-package-includes"><strong>Included</strong><ul><li>Your selected body areas</li><li>Relevant Extra Care discussed for your needs</li><li>Fixed package price, regardless of area count</li></ul></div>
+  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 01 · CUSTOM SELECTION</span><h4>Partial Body Care</h4><p>Choose only the body areas where you need care. Extra Care is not part of the Partial package; it is included only with Full Body Care.</p></div><strong class="nd-panel-price">₹1,999</strong></div>
+  <div class="nd-package-includes"><strong>Included</strong><ul><li>Your selected body areas</li><li>Selected body-area care only (Extra Care is not included)</li><li>Fixed package price, regardless of area count</li></ul></div>
   <div class="nd-area-picker-inside"><strong>Select the areas you need</strong><p class="booking-form-note">Choose one or more areas.</p><div class="booking-choice-grid">
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Head / Scalp"> Head / Scalp</label>
 <label class="booking-choice"><input type="checkbox" name="a_areas" value="Neck"> Neck</label>
@@ -1552,12 +1552,12 @@ body{padding-top:82px!important}
   </div></div>
  </div>
  <div class="nd-package-panel" id="fullPackagePanel" hidden>
-  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 02 · COMPLETE COVERAGE</span><h4>Full Body Care</h4><p>All 12 body areas are included in this separate, more comprehensive package, with relevant Extra Care.</p></div><strong class="nd-panel-price">₹3,499</strong></div>
-  <div class="nd-package-includes"><strong>All 12 body areas included</strong><div class="nd-included-area-list"><span>✓ Head / Scalp</span><span>✓ Neck</span><span>✓ Shoulders</span><span>✓ Upper Back</span><span>✓ Lower Back / Waist</span><span>✓ Arms / Hands</span><span>✓ Abdomen</span><span>✓ Hips</span><span>✓ Thighs</span><span>✓ Knees</span><span>✓ Legs / Calves</span><span>✓ Feet</span></div><p>Relevant Extra Care is included and discussed according to your requirements.</p></div>
+  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 02 · COMPLETE COVERAGE</span><h4>Full Body Care</h4><p>All 12 body areas are included in this separate, more comprehensive package, together with Extra Care.</p></div><strong class="nd-panel-price">₹3,499</strong></div>
+  <div class="nd-package-includes"><strong>All 12 body areas included</strong><div class="nd-included-area-list"><span>✓ Head / Scalp</span><span>✓ Neck</span><span>✓ Shoulders</span><span>✓ Upper Back</span><span>✓ Lower Back / Waist</span><span>✓ Arms / Hands</span><span>✓ Abdomen</span><span>✓ Hips</span><span>✓ Thighs</span><span>✓ Knees</span><span>✓ Legs / Calves</span><span>✓ Feet</span></div><p>Extra Care is included only in Full Body Care and is discussed according to your requirements.</p></div>
  </div>
  <details class="nd-package-compare"><summary>Compare both packages <span>＋</span></summary><div class="nd-compare-table">
   <div class="nd-compare-head"><span>Package details</span><strong>Partial</strong><strong>Full</strong></div>
-  <div><span>Package price</span><b>₹1,999</b><b>₹3,499</b></div><div><span>Area selection</span><b>Choose areas</b><b>All 12</b></div><div><span>Relevant Extra Care</span><b>Included</b><b>Included</b></div><div><span>Price changes by area count</span><b>No</b><b>No</b></div>
+  <div><span>Package price</span><b>₹1,999</b><b>₹3,499</b></div><div><span>Area selection</span><b>Choose areas</b><b>All 12</b></div><div><span>Extra Care</span><b>Not included</b><b>Included</b></div><div><span>Price changes by area count</span><b>No</b><b>No</b></div>
  </div></details>
  <p class="booking-form-note package-extra-care-note">Extra Care is part of the selected package. Specific requirements will be discussed before the visit; no separate Extra Care charge is added here.</p>
 </div></div>
@@ -2097,11 +2097,11 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const areas=isFull?areaInputs.map(x=>x.value):areaInputs.filter(x=>x.checked).map(x=>x.value);
   const total=isFull?3499:1999,advance=Math.ceil(total/2);
   const list=document.getElementById("selectedServiceList");
-  if(list)list.innerHTML="<li>"+(isFull?"Full Body Care":"Partial Body Care")+"</li><li>"+(isFull?"All 12 body areas included":areas.length?areas.join(", "):"No areas selected yet")+"</li><li>Relevant Extra Care included within the selected package.</li>";
+  if(list)list.innerHTML="<li>"+(isFull?"Full Body Care":"Partial Body Care")+"</li><li>"+(isFull?"All 12 body areas included":areas.length?areas.join(", "):"No areas selected yet")+"</li><li>" + (isFull?"Extra Care included in Full Body Care.":"Extra Care is not included in Partial Body Care.") + "</li>";
   const t=document.getElementById("serviceTotal"),a=document.getElementById("advanceTotal"),b=document.getElementById("balanceTotal");
   if(t)t.textContent=money(total);if(a)a.textContent=money(advance);if(b)b.textContent=money(total-advance);
   const note=document.getElementById("pricingExplanation");
-  if(note)note.textContent=isFull?"Full Body Care: fixed ₹3,499. All 12 body areas and relevant Extra Care are included.":"Partial Body Care: fixed ₹1,999. Select the areas you need; relevant Extra Care is included. Area count does not change the price.";
+  if(note)note.textContent=isFull?"Full Body Care: fixed ₹3,499. All 12 body areas and Extra Care are included.":"Partial Body Care: fixed ₹1,999. Select the areas you need. Extra Care is not included in this package; area count does not change the price.";
  }
  form.addEventListener("change",e=>{if(e.target.matches('input[name="a_package"]')){if(selectedPackage()==="partial")areaInputs.forEach(x=>{x.checked=false;x.disabled=false;});update();return;}if(e.target.matches('input[name="a_areas"]'))update();});
  window.naadivedaPricing=function(){
