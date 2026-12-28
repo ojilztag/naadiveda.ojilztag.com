@@ -310,3 +310,240 @@ The redesign is ready only when all items below pass:
 ## 12. Rollout safety
 
 This document is a design and implementation brief only. It does not itself modify the live booking form, current service fees, consent handling, Google Apps Script deployment or hosting configuration. Apply code changes in a separate reviewed branch, test them end-to-end, then deploy through the verified publishing pipeline.
+
+
+---
+
+## 13. Approved pricing and payment decisions (authoritative)
+
+**Decision status:** Client-approved architecture; implementation specification only.  
+**Approved choices:**
+- Pricing relationship: **Separate**.
+- Payment options: **Both Partial Payment and Full Payment**.
+- Partial advance arrangement: **Fixed amount** (the rupee amount is not yet approved and must remain a required configuration value, not an invented number).
+
+These choices govern the booking and pricing implementation. They do not authorize changing the published rates without reconciliation and approval.
+
+### 13.1 Keep the two pricing families separate
+
+There are two distinct catalogues. They must not be mixed, silently substituted, or added together by default.
+
+**Catalogue A — Primary Body Care pricing**
+- Partial / Selected Body Care: **₹1,999 per person**.
+- Full Body Care: **₹3,499 per person**.
+- These are fixed-price alternatives within the Body Care category. A booking may select exactly one of them.
+- Partial means the client selects eligible body areas within the defined scope; the price remains ₹1,999, not a per-area calculation.
+- Full means all eligible areas included in the published Full Body scope; price remains ₹3,499.
+- Selecting Full must clear/disable Partial area selection logic as appropriate. Selecting Partial must require at least one eligible area and must not include the Full Body option.
+- Do not add ₹1,999 and ₹3,499 together. Do not stack a separate Body Care rate on top of either primary Body Care rate.
+
+**Catalogue B — Individual wellness services**
+The individual service items currently shown in booking.html remain a separate catalogue and retain their own published prices and durations, subject to a full reconciliation against wellness-services.html before release. Examples currently visible in the inspected booking form include Nadi Wellness Orientation, Focused Oil Care, Head Oil Care, Neck & Shoulder Oil Care, Back Care, Foot & Leg Oil Care, Half-Body Oil Massage, Full-Body Gentle Oil Massage, Mudra Wellness Session and Acupressure Awareness Session.
+
+- These services are not automatically included in the ₹1,999 or ₹3,499 Body Care rates.
+- They must be selected and priced as independent services under their own category.
+- The UI must state plainly: “Individual services are priced separately and are not included in Partial / Full Body Care.”
+- Do not infer that every Catalogue B item is an add-on to Body Care. Mixed-category combinations are disabled by default. If NAADIVEDA later approves a specific combination, implement it as a named, explicitly priced Integrated Care option with its own duration and eligibility rules.
+- A client must not be able to select duplicate or mutually exclusive items that create accidental price stacking.
+
+### 13.2 Catalogue and price source of truth
+
+Create one central, versioned service catalogue/configuration used by the Pricing page, Booking page, booking summary, WhatsApp request text and staff/admin view. Do not maintain separate hard-coded prices in multiple pages.
+
+Each catalogue item must include:
+- stable service code;
+- public name and category;
+- active/inactive flag;
+- price in integer INR paise or integer INR consistently (choose one representation globally; recommended integer paise in storage);
+- duration in minutes;
+- pricing model (fixed_per_person, fixed_per_booking, or configured_programme_total);
+- eligible body-area rules, if relevant;
+- booking compatibility rules;
+- effective-from date and catalogue version.
+
+Published prices currently found in the pages are evidence to reconcile, not permission to silently rewrite. The release checklist must compare every item and duration across wellness-services.html, booking.html, and any package definitions. Resolve duplicate or contradictory names/prices before enabling checkout. Never use a display label as the price authority.
+
+### 13.3 Booking selection and calculation rules
+
+Use explicit booking category selection before item selection:
+
+1. **Body Care** — choose exactly one: Partial / Selected (₹1,999) OR Full Body (₹3,499).
+2. **Individual Wellness Service** — choose one approved individual service at its own published price. If multi-select is retained for approved combinations, calculate only from an explicit allow-list and show every line item and combined duration.
+3. **Care Programme** — choose a defined programme SKU. The programme has its own approved total price and session count; it must not be calculated by multiplying an unrelated single-session price unless that pricing rule is explicitly configured and published.
+4. **Product Order** — separate flow; THEE THYLAM product and courier/shipping amounts never enter a service booking total.
+
+Default rule: one booking request contains one pricing family and one primary service/programme choice. Any permitted multi-component integrated booking must be explicitly configured, itemised and staff-confirmed.
+
+### 13.4 Household offer remains a separate conditional offer
+
+The currently published Same Household Full Body Offer must remain a distinct offer rule, not a general group discount:
+- eligible genuine family members in one household;
+- one shared service address and one visit;
+- Full Body Care only;
+- up to four members: ₹1,999 total as currently published;
+- each additional eligible member: ₹499 as currently published;
+- eligibility is subject to NAADIVEDA verification.
+Friends, neighbours, colleagues and people from different homes use the general per-person catalogue price.
+
+Before implementation, verify that this offer is commercially intended to coexist with the standard ₹3,499 per-person Full Body rate. Display the eligibility and total prominently and require staff approval. Never apply it automatically based only on a user ticking “family”. Each person remains a separate client/consent record even if the household offer is quoted for the shared visit.
+
+### 13.5 Payment choice: Partial Payment or Full Payment
+
+After the service/programme and applicable travel estimate are calculated, show two mutually exclusive payment choices:
+
+- **Partial Payment** — collect the configured fixed advance amount; show the exact rupee amount due now and the remaining balance.
+- **Full Payment** — collect the full confirmed payable amount.
+
+The fixed advance rupee amount has **not yet been supplied or approved**. Therefore:
+- define a required configuration key such as FIXED_ADVANCE_AMOUNT_INR;
+- leave it unset / null in the implementation configuration until the owner supplies the amount;
+- do not hard-code ₹500, a percentage, or any other guessed value;
+- while unset, disable Partial Payment selection and display “Fixed advance amount will be confirmed by NAADIVEDA”; Full Payment may be shown only if an actual payment gateway and verified payable total are configured;
+- do not label a WhatsApp request as paid or payment received;
+- if no online payment gateway is integrated, the choices are payment arrangements/preferences only, and the request must say payment instructions will be shared after staff confirmation.
+
+Calculation:
+- service_subtotal = sum of allowed catalogue line items or the configured programme total.
+- travel_charge = separately calculated/quoted home-visit charge; if not yet known, mark as estimate/pending and do not pretend it is final.
+- discount = only a valid, explicit offer rule.
+- confirmed_total = service_subtotal + confirmed_travel_charge - approved_discount.
+- partial_due_now = configured fixed advance amount, capped at confirmed_total; if the configured advance is greater than the total, block checkout and require correction.
+- balance_due = confirmed_total - partial_due_now.
+- full_due_now = confirmed_total.
+- All values must be non-negative and rounded consistently to whole INR if prices are whole rupees.
+
+If travel is pending, show service amount, travel estimate/status and payment due separately. Do not take a “full payment” against an unconfirmed final total unless the customer is explicitly told the amount is provisional and the reconciliation/refund policy is published and approved. Recommended default: confirm travel and final total before accepting payment.
+
+Payment status must be independent of booking status:
+- Not Due
+- Awaiting Payment
+- Partially Paid
+- Paid
+- Partially Refunded
+- Refunded
+- Payment Failed / Reconciliation Required
+
+Store each payment as a ledger entry with amount, currency, method, provider reference/receipt, timestamp, status, refund linkage and the booking/programme/appointment it applies to. Never overwrite the original payment record when a refund or adjustment occurs.
+
+### 13.6 Programme pricing and instalment rules
+
+Each Care Programme must have a separately approved programme definition:
+- programme code/name;
+- selected pricing family (Body Care or Individual Service);
+- number of separate appointments;
+- duration and included service(s) per appointment;
+- programme total price;
+- whether travel is charged per visit or by another explicitly published rule;
+- validity window;
+- cancellation, rescheduling, missed-visit and refund policy;
+- payment choices and fixed advance rule.
+
+The programme total is not automatically single-session price multiplied by number of sessions unless the catalogue explicitly says so. The client must see the programme total, any savings/discount (only if real and approved), amount due now and remaining balance before submitting.
+
+For a programme paid partially, define whether the fixed advance applies once to the whole programme or separately to each appointment. **Default recommended rule: one fixed advance per programme booking, not once per session**, with the remaining balance schedule displayed before acceptance. This remains an owner approval point if a different collection policy is intended. Do not multiply the fixed advance by the number of sessions.
+
+Each appointment under a programme is still a separate visit with its own booking/appointment status and fresh session-specific consent. Payment completion does not imply consent.
+
+### 13.7 Travel and retail separation
+
+- Home-service travel is a service-visit charge, quoted from the visit location and applicable travel policy.
+- Travel may recur for each separate programme visit if the published travel policy says so; the quote must state the number of visits covered.
+- THEE THYLAM retail price and courier charge belong only to the Product Order flow.
+- The ₹70 product parcel/courier charge must never be treated as a home-service travel charge.
+- Do not silently mark travel as free. If no travel charge applies under the published distance rule, show “No separate travel charge” and the reason.
+
+### 13.8 Required pricing UI
+
+Every price summary must show:
+- selected catalogue/category and exact service name;
+- Partial or Full choice where applicable;
+- body areas selected for Partial;
+- price per person / per booking / programme total;
+- number of people (if a verified group/household offer applies);
+- number of separate programme visits and duration per visit;
+- travel charge as separate confirmed or estimated line;
+- valid discount and eligibility;
+- total or estimated total;
+- selected payment arrangement;
+- fixed advance due now (only when configured);
+- remaining balance and when it is due;
+- clear note that request submission is not booking confirmation.
+
+Show the same summary on Pricing, Booking review, WhatsApp message and staff view. The WhatsApp summary must include a catalogue version and price breakdown, not just free-text service names.
+
+### 13.9 Data model additions
+
+Add or normalize the following fields:
+- catalogue_version
+- pricing_family (body_care, individual_service, care_programme, product_order)
+- service_code
+- pricing_model
+- unit_price
+- quantity / person_count
+- programme_id and session_count where applicable
+- service_subtotal
+- travel_charge_amount, travel_charge_status, travel_charge_scope
+- discount_code, discount_amount, discount_eligibility_verified
+- confirmed_total
+- payment_option (partial_fixed_advance, full_payment)
+- fixed_advance_amount
+- amount_paid
+- balance_due
+- payment_status
+- immutable payment transaction/adjustment records.
+
+Persist monetary values as integer paise or integer rupees consistently; never use floating-point arithmetic for money. Recalculate totals on the trusted server side from service codes and current catalogue configuration. Treat browser-submitted totals as display hints only; never trust them for payment or record creation.
+
+### 13.10 Pricing/payment acceptance tests
+
+The release must pass at least these tests:
+1. Partial Body Care alone produces ₹1,999 per person.
+2. Full Body Care alone produces ₹3,499 per person.
+3. Partial and Full cannot both be selected in one standard Body Care booking.
+4. A Partial booking requires at least one eligible area.
+5. A Full booking includes the configured eligible areas and does not add a second Body Care price.
+6. Individual service selection uses only its own catalogue price and does not silently add or replace the primary Body Care price.
+7. Mixed catalogue selection is rejected unless an explicit Integrated Care rule permits it.
+8. The household offer applies only to verified eligible household bookings and calculates the published rule exactly.
+9. General groups use per-person prices and do not receive the household offer.
+10. Product and courier charges never appear in service totals.
+11. Travel is itemised separately and is not counted twice across a multi-visit programme.
+12. Partial Payment is unavailable while the fixed advance amount is unset.
+13. Once configured, Partial Payment uses exactly the fixed rupee amount, capped at the confirmed total, and displays the remaining balance.
+14. Full Payment uses the confirmed total only.
+15. Repeated payment callbacks/submissions are idempotent and cannot double-credit an amount.
+16. Refunds and adjustments preserve the original ledger entries.
+17. A programme fixed advance is not multiplied by session count unless an expressly approved policy says otherwise.
+18. Server-side totals match the client display; tampered browser totals are rejected/ignored.
+19. WhatsApp and admin summaries show the same price breakdown and catalogue version.
+20. No request is marked Paid or Confirmed merely because WhatsApp opened.
+
+### 13.11 Outstanding owner inputs before payment implementation
+
+The following values/policies must be confirmed before enabling actual collection:
+1. **Fixed advance amount in INR** — mandatory; no default is authorized.
+2. Whether the fixed advance applies once per Care Programme or once per appointment. Recommended default in this specification: once per programme.
+3. When the remaining balance is due (before visit, on arrival, or after visit).
+4. Whether online payment gateway collection is intended now, or whether WhatsApp coordination and manual payment recording remain the interim process.
+5. Whether the household offer is still active and whether it is intended to coexist with the standard ₹3,499 Full Body price.
+6. Final reconciled price/duration catalogue for every individual service and every programme SKU.
+
+Do not block the information architecture or booking wizard on the advance amount: the UI can be built with the Partial Payment option disabled until the amount is configured. Do block actual partial-payment collection and production payment activation until the owner inputs above are approved.
+
+---
+
+## 14. Implementation sequence for the approved pricing model
+
+1. Build the canonical service catalogue and reconcile every existing item, price and duration.
+2. Separate Body Care and Individual Wellness Service selection in the booking UI.
+3. Implement mutually exclusive Partial / Full Body Care logic and explicit body-area rules.
+4. Implement Care Programme SKUs and per-visit schedule representation.
+5. Add a single shared price-calculation module; remove duplicated hard-coded calculations from individual pages.
+6. Add a clear review breakdown, separate travel line, household offer validation and catalogue version.
+7. Add Partial / Full payment choice; keep fixed-advance configuration unset until approved.
+8. Implement server-side price validation and payment ledger; integrate a payment gateway only after credentials, callbacks, idempotency and refunds are tested.
+9. Align WhatsApp request output and staff/admin view to the same server-calculated breakdown.
+10. Run all acceptance tests in §13.10 plus the booking, consent, privacy, security and mobile regression tests in §10.
+11. Deploy only after review and verified production smoke tests.
+
+**Release gate:** The approved separation of the two pricing catalogues and both payment choices can be implemented now. Actual Partial Payment collection cannot be activated until the fixed advance amount and outstanding owner inputs in §13.11 are supplied and approved.
