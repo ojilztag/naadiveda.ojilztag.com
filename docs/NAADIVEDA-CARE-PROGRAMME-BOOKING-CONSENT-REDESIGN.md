@@ -695,3 +695,44 @@ The owner clarified that Extra Care belongs to the Full Body Care package only. 
 - Full Body Care (₹3,499): all 12 body areas plus Extra Care.
 - Choosing more areas within Partial does not add Extra Care and does not convert the booking into Full Body Care.
 - The package comparison, booking summary, pricing explanation and WhatsApp enquiry must state this distinction consistently.
+
+
+## 19. Final owner-approved two-package booking concept (2026-12-28)
+
+This section supersedes earlier package-flow descriptions that asked customers to choose body areas, concerns, individual services, therapy components, add-ons or proportional area-based prices.
+
+### 19.1 Customer selection
+- The Body Care booking flow presents exactly two package choices: Partial Body Care (₹1,999) and Full Body Care (₹3,499).
+- The customer selects one package only. Do not ask the customer to select body areas, symptoms/concerns, therapy types, Extra Care elements or add-ons as package configuration.
+- Package contents are predefined and displayed as included / not included lists. Include a compact comparison that clearly differentiates the two concepts.
+- Do not show a separate live price calculator, area-count price calculation or add-on selector. Display the fixed package rate on its package card.
+- Keep the health and safety disclosure fields separate from package selection. They are for suitability screening, not service selection or diagnosis.
+
+### 19.2 Partial Body Care — ₹1,999
+- The standard, basic Body Care package.
+- Includes traditional THEE THYLAM external oil application and gentle standard oil massage within the defined Partial package scope.
+- Does not include Full Body coverage, Extra Care, or integrated Mudra / acupressure / pressure-point awareness components.
+- The customer does not choose individual body areas. The service scope is explained before appointment confirmation.
+- Do not imply that adding areas, needs or extra practices to Partial is possible through the booking interface.
+
+### 19.3 Full Body Care — ₹3,499
+- The broader Full Body Care package, with full-body traditional THEE THYLAM external oil application and gentle oil care.
+- Extra Care is included only in this package.
+- Suitable traditional Mudra practice and gentle acupressure / pressure-point awareness may be incorporated as part of Full Body Extra Care only when suitable, available and within practitioner training, and only after explanation and client consent.
+- Additional attention to back, nerve and joint comfort may be discussed as wellness context. Sciatica, slipped disc, nerve compression, arthritis, paralysis and neuropathy are health conditions, not therapies included as disease treatment.
+- No diagnosis, medical treatment, cure promise, nerve decompression, disc correction, forceful manipulation or medicine dispensing may be claimed.
+
+### 19.4 Scope, exclusions and safety
+- THEE THYLAM is for external use only. NAADIVEDA does not prescribe or dispense oral medicines.
+- Mudra, acupressure and pressure-point content elsewhere on the website remains educational / traditional wellness information; these are not separate customer-selectable items in this two-package booking flow.
+- Health and safety fields remain available to disclose allergies, injuries, surgery, medication, numbness, weakness and relevant diagnoses. These fields support suitability screening only.
+- Existing medical care must not be stopped or replaced. Refer medical conditions and warning signs to qualified healthcare professionals.
+- Home-visit travel, if applicable, is confirmed separately before appointment confirmation.
+- The WhatsApp enquiry must state the one selected package, fixed package rate, package description, Full-only Extra Care distinction, health/safety disclosure and separate travel confirmation. It must not require body-area or concern selections.
+- Do not display a package price calculator, advance/balance estimate calculator or separate add-on price in this booking flow.
+
+### 19.5 Website consistency
+- The booking page and central Wellness Services rate card are the source of truth for the two package concepts.
+- The Treatments page may explain the same two packages but must not contain old group, household or family discounts.
+- Other educational pages may explain Mudra, acupressure, pressure points, pain awareness and safety. They must not imply that those are individually selectable add-ons to Partial Body Care.
+- Older sections in this document that specify proportional rates, area selection, separate service selection, or household pricing are historical and superseded by this section.
