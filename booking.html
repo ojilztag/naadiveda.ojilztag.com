@@ -2216,7 +2216,8 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  document.querySelectorAll('input[name="a_package"]').forEach(el=>el.addEventListener("change",updateTotal));
  try{const saved=JSON.parse(sessionStorage.getItem(KEY)||"null");if(Array.isArray(saved)&&saved.length)people=saved}catch(e){}
  if(!people.length)people=[{}];render();
- window.naadivedaParticipants=()=>collect();\n window.naadivedaRecalculate=updateTotal;
+ window.naadivedaParticipants=()=>collect();
+ window.naadivedaRecalculate=updateTotal;
  window.naadivedaParticipantsConsentValid=()=>{const c=readConsent(),p=collect();return p.length>0&&p.every((x,i)=>x.name&&c[i]&&c[i].completed&&c[i].clientName&&c[i].clientName.trim().toLowerCase()===x.name.trim().toLowerCase())};
  window.naadivedaPricing=function(){const full=selected()==="full",price=full?3499:1999,total=price*people.length;return {mode:"bodycare",packageType:full?"full":"partial",packageName:full?"Full Body Care":"Partial Body Care",perPerson:price,participantCount:people.length,serviceTotal:total,description:full?"Full-body THEE THYLAM oil care; 3 sessions per person, with included optional care elements subject to suitability, availability and individual consent.":"Standard focused THEE THYLAM external oil application and gentle oil massage within the Partial package scope."}};
  window.naadivedaSelectedServices=()=>[];
