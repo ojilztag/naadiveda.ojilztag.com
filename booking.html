@@ -1615,6 +1615,39 @@ body{padding-top:82px!important}
  #appointmentBookingForm .step-chip{font-size:10px;padding:8px 2px}
 }
 @media(min-width:760px){#appointmentBookingForm .booking-step{max-width:900px;margin-left:auto;margin-right:auto}}
+</style>
+<style id="naadiveda-flat-three-layer-layout">
+/* Flatten redundant nested frames: page > participant > section. Choice rows are not cards. */
+#appointmentBookingForm .booking-step,
+#appointmentBookingForm .participant-card,
+#appointmentBookingForm .person-accordion,
+#appointmentBookingForm .person-section,
+#appointmentBookingForm .person-accordion-body,
+#appointmentBookingForm .person-section-content{box-shadow:none!important}
+#appointmentBookingForm .booking-step{border:1px solid #e0e8df!important;background:#fbfcf9!important;padding:clamp(12px,2.8vw,22px)!important}
+#appointmentBookingForm .participant-card{border:1px solid #dce6dc!important;background:#fff!important;padding:0!important;margin:0 0 14px!important;border-radius:15px!important}
+#appointmentBookingForm .person-accordion{border:0!important;background:transparent!important;border-radius:0!important}
+#appointmentBookingForm .person-accordion>summary{border:0!important;border-bottom:1px solid #e7ece6!important;border-radius:14px 14px 0 0!important;background:#f5f8f3!important}
+#appointmentBookingForm .person-accordion-body{padding:12px!important;gap:12px!important}
+#appointmentBookingForm .person-section{border:1px solid #e5ebe3!important;background:#fff!important;border-radius:12px!important;margin:0!important}
+#appointmentBookingForm .person-section>summary{border:0!important;background:#f7f9f5!important;border-radius:11px!important}
+#appointmentBookingForm .person-section[open]>summary{border-bottom:1px solid #e8eee7!important;border-radius:11px 11px 0 0!important}
+#appointmentBookingForm .person-section-content{padding:11px!important;gap:10px!important}
+#appointmentBookingForm .participant-check-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0!important}
+#appointmentBookingForm .participant-check{display:flex!important;align-items:center!important;gap:9px!important;min-height:46px!important;height:auto!important;margin:0!important;padding:8px 10px!important;border:1px solid #e5eae3!important;border-radius:9px!important;background:#fafbf9!important;box-shadow:none!important;font-size:13px!important;line-height:1.35!important}
+#appointmentBookingForm .participant-check input{flex:0 0 18px!important;width:18px!important;height:18px!important;margin:0!important}
+#appointmentBookingForm .participant-check:has(input:checked){border-color:#7eae89!important;background:#f0f8f1!important}
+#appointmentBookingForm .participant-grid{gap:10px!important}
+#appointmentBookingForm .field{margin:0 0 10px!important}
+#appointmentBookingForm .field label{margin-bottom:5px!important}
+@media(max-width:600px){
+ #appointmentBookingForm .booking-step{padding:10px!important;margin-bottom:14px!important;border-radius:13px!important}
+ #appointmentBookingForm .person-accordion-body{padding:9px!important;gap:10px!important}
+ #appointmentBookingForm .person-section-content{padding:9px!important}
+ #appointmentBookingForm .participant-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ #appointmentBookingForm .participant-check{min-height:44px!important;padding:7px 8px!important;font-size:12px!important}
+}
+@media(max-width:360px){#appointmentBookingForm .participant-check-grid{grid-template-columns:1fr!important}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#complete-care-guide">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#complete-care-guide">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
