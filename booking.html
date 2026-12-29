@@ -1564,6 +1564,57 @@ body{padding-top:82px!important}
 #appointmentBookingForm .booking-family-panel p{font-size:12px;line-height:1.55;color:#526457;margin:6px 0}
 #appointmentBookingForm .family-formula{font-size:12px;border-top:1px solid #e0e8dc;margin-top:10px;padding-top:9px;color:#294b34}
 @media(max-width:600px){#appointmentBookingForm .participant-grid,#appointmentBookingForm .participant-check-grid{grid-template-columns:1fr}#appointmentBookingForm .person-summary-meta{display:none}#appointmentBookingForm .person-accordion>summary{grid-template-columns:auto minmax(0,1fr) auto}#appointmentBookingForm .booking-step{padding:12px;border-radius:16px}#appointmentBookingForm .step-chip{font-size:10px}}
+</style>
+<style id="naadiveda-spacing-scale-validation">
+/* Consistent spacing and card scale */
+#appointmentBookingForm{--nd-space-1:6px;--nd-space-2:10px;--nd-space-3:14px;--nd-space-4:18px;--nd-space-5:24px;--nd-card-radius:16px;--nd-green:#237447;--nd-red:#b42318}
+#appointmentBookingForm .booking-step{box-sizing:border-box;width:100%;max-width:100%;padding:clamp(16px,3.5vw,26px);margin:0 0 22px;border-radius:var(--nd-card-radius);display:none}
+#appointmentBookingForm .booking-step.is-active{display:block}
+#appointmentBookingForm .booking-step>*{box-sizing:border-box;max-width:100%}
+#appointmentBookingForm .booking-step h3{margin:0 0 14px;line-height:1.35}
+#appointmentBookingForm .booking-step .field{min-width:0;margin:0 0 14px}
+#appointmentBookingForm .booking-step .field label{display:block;margin:0 0 7px;line-height:1.45}
+#appointmentBookingForm .booking-step input:not([type=checkbox]):not([type=radio]),#appointmentBookingForm .booking-step select,#appointmentBookingForm .booking-step textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #d4ded3;border-radius:12px;background:#fffefa;line-height:1.45;transition:border-color .18s,box-shadow .18s,background .18s}
+#appointmentBookingForm .booking-step textarea{min-height:92px}
+#appointmentBookingForm .booking-step input:focus,#appointmentBookingForm .booking-step select:focus,#appointmentBookingForm .booking-step textarea:focus{outline:0;border-color:#397e50;box-shadow:0 0 0 3px rgba(57,126,80,.14)}
+#appointmentBookingForm .booking-step .field.is-valid input,#appointmentBookingForm .booking-step .field.is-valid select,#appointmentBookingForm .booking-step .field.is-valid textarea{border-color:#27945a;background:#f6fff8}
+#appointmentBookingForm .booking-step .field.is-invalid input,#appointmentBookingForm .booking-step .field.is-invalid select,#appointmentBookingForm .booking-step .field.is-invalid textarea{border-color:#c9362b;background:#fff8f7;box-shadow:0 0 0 2px rgba(201,54,43,.08)}
+#appointmentBookingForm .nd-field-message{display:block;min-height:16px;margin:5px 2px 0;font-size:11px;font-weight:700;line-height:1.35}
+#appointmentBookingForm .nd-field-message.error{color:#b42318}
+#appointmentBookingForm .nd-field-message.success{color:#237447}
+#appointmentBookingForm .participant-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:16px 0}
+#appointmentBookingForm .participant-card{box-sizing:border-box;width:100%;min-width:0;margin:0!important;padding:0!important;border-radius:17px!important;overflow:hidden}
+#appointmentBookingForm .person-accordion-body{display:grid;gap:15px;padding:clamp(12px,3vw,18px)}
+#appointmentBookingForm .participant-card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0}
+#appointmentBookingForm .participant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#appointmentBookingForm .person-section{margin:0;border-radius:13px}
+#appointmentBookingForm .person-section>summary{min-height:48px;padding:13px 14px;line-height:1.4}
+#appointmentBookingForm .person-section-content{display:grid;gap:12px;padding:14px}
+#appointmentBookingForm .participant-check-grid{gap:9px}
+#appointmentBookingForm .participant-check{min-height:48px;align-items:center;padding:10px 11px;border-radius:10px;line-height:1.4}
+#appointmentBookingForm .participant-check:has(input:checked){border-color:#27945a;background:#f1fbf4;color:#194b2e}
+#appointmentBookingForm .participant-consent{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border-radius:12px;border:1px solid #dce5da;background:#f7faf5}
+#appointmentBookingForm .participant-consent-done{border-color:#27945a;background:#f0fbf3}
+#appointmentBookingForm .booking-stepper{gap:8px;margin:0 0 18px}
+#appointmentBookingForm .step-chip{min-width:0;padding:10px 4px;border-radius:12px;line-height:1.35}
+#appointmentBookingForm .step-chip.active{border-color:#2b8a50;background:#edf8f0;color:#185c35;box-shadow:0 0 0 2px rgba(43,138,80,.08)}
+#appointmentBookingForm .wizard-actions{gap:12px;margin-top:22px;padding-top:16px}
+#appointmentBookingForm .wizard-actions button{flex:1;min-width:0;min-height:48px;border-radius:12px}
+#appointmentBookingForm .booking-family-panel,#appointmentBookingForm .total-box,#appointmentBookingForm .booking-form-consent{box-sizing:border-box;margin:16px 0;padding:16px;border-radius:15px}
+#appointmentBookingForm .booking-case-id{margin:0 0 14px;padding:11px 13px;border:1px solid #d9e5d8;border-radius:11px;background:#f5f9f3;color:#205638;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+#appointmentBookingForm .booking-form-note{margin:10px 0 16px;line-height:1.6}
+#appointmentBookingForm button,#appointmentBookingForm a{touch-action:manipulation}
+#appointmentBookingForm button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){
+ #appointmentBookingForm .participant-grid,#appointmentBookingForm .participant-check-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ #appointmentBookingForm .booking-step{padding:13px;margin-bottom:17px;border-radius:15px}
+ #appointmentBookingForm .person-accordion>summary{gap:8px;padding:13px 11px}
+ #appointmentBookingForm .person-accordion-body{padding:11px;gap:12px}
+ #appointmentBookingForm .person-section-content{padding:11px}
+ #appointmentBookingForm .wizard-actions{gap:9px}
+ #appointmentBookingForm .step-chip{font-size:10px;padding:8px 2px}
+}
+@media(min-width:760px){#appointmentBookingForm .booking-step{max-width:900px;margin-left:auto;margin-right:auto}}
 </style></head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#complete-care-guide">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#complete-care-guide">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Home Service Request</h2>
@@ -2274,5 +2325,38 @@ function submitAppointment(event){
  document.getElementById('participantCards').addEventListener('change',e=>{if(e.target.dataset.kind==='gender'){const d=e.target.closest('.person-accordion'),t=d?.querySelector('.person-summary-meta');if(t)t.textContent=e.target.value||'Gender pending';}});
  document.getElementById('a_family').addEventListener('change',()=>window.naadivedaRecalculate&&window.naadivedaRecalculate());
  show(0);
+})();
+</script>
+<script id="naadiveda-live-field-validation">
+(function(){
+ const form=document.getElementById('appointmentBookingForm');if(!form)return;
+ function validate(el,showEmpty){
+  if(!el.matches('input,select,textarea')||el.type==='checkbox'||el.type==='radio')return;
+  const required=el.required,has=String(el.value||'').trim()!=='';
+  const wrap=el.closest('.field')||el.parentElement;
+  if(!wrap)return;
+  let msg=wrap.querySelector(':scope > .nd-field-message');
+  if(!msg){msg=document.createElement('small');msg.className='nd-field-message';el.insertAdjacentElement('afterend',msg)}
+  const bad=(required&&!has)||(has&&!el.checkValidity());
+  const good=has&&el.checkValidity();
+  wrap.classList.toggle('is-invalid',bad&&showEmpty);
+  wrap.classList.toggle('is-valid',good);
+  msg.className='nd-field-message '+(bad&&showEmpty?'error':good?'success':'');
+  msg.textContent=bad&&showEmpty?(el.validationMessage||'Please check this field.'):good?'✓ Looks good':'';
+ }
+ form.addEventListener('input',e=>validate(e.target,true));
+ form.addEventListener('change',e=>validate(e.target,true));
+ form.addEventListener('focusout',e=>validate(e.target,true));
+ form.addEventListener('click',e=>{
+  const next=e.target.closest('[data-wizard-next]');
+  if(!next)return;
+  const active=e.target.closest('.booking-step');
+  if(!active)return;
+  active.querySelectorAll('input,select,textarea').forEach(el=>validate(el,true));
+ });
+ form.addEventListener('submit',e=>{
+  form.querySelectorAll('input,select,textarea').forEach(el=>validate(el,true));
+ });
+ form.querySelectorAll('input,select,textarea').forEach(el=>{if(el.value)validate(el,true)});
 })();
 </script></body></html>
