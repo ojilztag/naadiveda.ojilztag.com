@@ -2266,7 +2266,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   container.innerHTML=people.map(card).join("");countEl.textContent=people.length;
   document.getElementById("a_people").value=people.length+" participant(s)";
   document.getElementById("addParticipantBtn").disabled=people.length>=MAX;
-  document.getElementById("participantLimitNote").textContent=people.length>=MAX?"Maximum "+MAX+" participants per enquiry.":"Add or remove participants; each profile is recorded separately.";
+  document.getElementById("participantLimitNote").textContent=people.length>=MAX?"Maximum "+MAX+" participants per enquiry.":"PERSON 01 is already included. Open the profile below and select the care options. Use “Add Another Person” only when someone else also needs the service.";
   renderConsents();updateTotal();
  }
  function renderConsents(){
@@ -2292,6 +2292,14 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   const offer=document.getElementById("familyOfferStatus");if(offer)offer.textContent=eligible?"Potentially eligible for centre review: 5–10 same-family participants on Full Body Care. Discount and final amount are not automatic; NAADIVEDA must approve them.":"Family offer review applies only to 5–10 same-family participants selecting Full Body Care. No discount is currently applied.";
  }
  container.addEventListener("input",save);container.addEventListener("change",e=>{save();if(e.target.dataset.kind==="name")renderConsents()});
+ // PERSON 01 is the default client record: keep it expanded so the first client can select care options without adding another person.
+ container.addEventListener("toggle",e=>{
+  const details=e.target;
+  if(details.matches(".person-accordion")&&details.closest("[data-person-card='0']")&&!details.open){
+   details.open=true;
+  }
+ },true);
+
  container.addEventListener("click",e=>{
   const remove=e.target.closest("[data-remove]");if(remove){const i=Number(remove.dataset.remove);if(i>0){people.splice(i,1);const c=readConsent(),next={};Object.keys(c).forEach(k=>{const n=Number(k);if(n<i)next[n]=c[k];else if(n>i)next[n-1]=c[k]});writeConsent(next);render();save()}return}
   const consent=e.target.closest("[data-consent]");if(consent){e.preventDefault();const i=Number(consent.dataset.consent),p=collect()[i];if(!p||!p.name){alert("Enter this participant's name before opening their consent checklist.");return}save();window.location.href="session-consent.html?return=booking&participant="+i+"&name="+encodeURIComponent(p.name);return}
