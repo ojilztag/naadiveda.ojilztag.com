@@ -836,6 +836,30 @@ function submitSessionConsent(event){
  status.setAttribute("role","status");
  window.setTimeout(()=>{window.location.href="booking.html#consent-step";},900);
 }
+</script><script id="naadiveda-individual-participant-consent">
+(function(){
+ const params=new URLSearchParams(location.search),raw=params.get("participant"),participant=raw===null?null:Number(raw),expected=params.get("name")||"";
+ const input=document.getElementById("client_consent_name");
+ const heading=document.querySelector("#sessionConsentForm")?.closest(".card")?.querySelector("h2");
+ const submit=document.querySelector('#sessionConsentForm button[type="submit"]');
+ if(participant!==null&&Number.isInteger(participant)&&participant>=0){
+  if(heading)heading.textContent="Individual Consent · Participant "+(participant+1);
+  if(input){input.value=expected;input.readOnly=true;input.setAttribute("aria-readonly","true");}
+  if(submit)submit.textContent="Complete This Person’s Consent & Return";
+ }
+ window.submitSessionConsent=function(event){
+  event.preventDefault();const form=document.getElementById("sessionConsentForm");if(!form.reportValidity())return;
+  const clientName=input.value.trim(),date=document.getElementById("client_consent_date").value;
+  const record={completed:true,clientName,date,acknowledgedAt:new Date().toISOString(),version:"NAADIVEDA-SESSION-CONSENT-2026-12",participantIndex:participant,items:[0,1,2,3,4].map(i=>document.getElementById("session_"+i).checked)};
+  try{
+   if(participant!==null&&Number.isInteger(participant)&&participant>=0){
+    const key="naadiveda_booking_consents_v2",all=JSON.parse(sessionStorage.getItem(key)||"{}");all[participant]=record;sessionStorage.setItem(key,JSON.stringify(all));
+   }else{sessionStorage.setItem("naadiveda_booking_consent_v1",JSON.stringify(record));}
+  }catch(error){alert("Your browser could not temporarily connect the consent checklist. Please enable site storage and try again.");return;}
+  const status=document.getElementById("consentSubmitStatus");status.textContent="✓ Individual consent checklist completed. Returning to the booking form…";status.style.color="#176b3b";status.style.background="#eaf7ee";status.style.border="1px solid #9bcda9";status.setAttribute("role","status");
+  window.setTimeout(()=>{window.location.href="booking.html#consent-step";},700);
+ };
+})();
 </script><script src="/assets/js/naadiveda-navigation.js?v=20261225-footer2" defer></script><style id="naadiveda-final-fixed-header">
 html{scroll-padding-top:92px!important}
 body{padding-top:82px!important;margin-top:0!important}
