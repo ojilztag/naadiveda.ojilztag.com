@@ -1684,9 +1684,10 @@ function submitAppointment(event){
 *Selected Body Care Package:* ${pricing.packageName}
 *Package Rate:* ${moneyForMessage(total)}
 *Included Service Concept:* ${pricing.description}
-*Extra Care:* ${pricing.packageType==="full"?"Included in Full Body Care":"Not included in Partial Body Care"}
-*Booking Type:* Individual – One person per booking
-*Family Offer:* Full Body Care 2-in-1 family offer: three family members in total receive the service for one combined total of ₹3,499 (not ₹3,499 per person). Partial Body Care is excluded. Please coordinate all three separate bookings together; offer eligibility requires NAADIVEDA confirmation. Applicable travel charges, if any, are separate.
+*Extra Care:* ${pricing.packageType==="full"?"Included for every Full Body Care customer; individual care elements are optional by preference and consent":"Not included in Partial Body Care"}
+*Full Body Care Sessions:* ${pricing.packageType==="full"?"3 sessions per person":"Not a 3-session package"}
+*Session Scheduling:* Preferred interests and convenient times can be discussed; sessions are arranged subject to centre availability. No included care element is compulsory.
+*Family Full Body Offer:* Three family members in total receive Full Body Care for one combined total of ₹3,499. Each family member receives 3 sessions. One complimentary 100 mL THEE THYLAM bottle is provided for all three family members together. Three separate bookings and consent records are required; offer subject to NAADIVEDA confirmation. Partial Body Care is excluded. Applicable travel charges, if any, are separate.
 *Duration:* ${val("a_duration")}
 *Recent Injury / Surgery:* ${val("a_injury")}
 *Tingling / Numbness / Weakness:* ${val("a_sensation")}
