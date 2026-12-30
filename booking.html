@@ -1825,19 +1825,20 @@ body{padding-top:82px!important}
 </head><body><div class="site page-booking"><header class="site-header"><a class="site-brand" href="index.html" aria-label="NAADIVEDA Home"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA official logo"><span class="site-brand-copy"><strong>NAADIVEDA</strong><small>TRADITIONAL WELLNESS CENTRE</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><span class="menu-icon" aria-hidden="true">☰</span><span>MENU</span></button></header><nav class="main-nav" id="main-menu" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="wellness-services.html">Wellness Services</a><a href="treatments.html">Treatments</a><a href="pain-information.html">Nadi Care</a><a href="mudra-acupressure.html">Mudra Therapy</a><a href="pressure-points.html">Acupressure</a><a href="stress-anxiety.html#panic-oil-care">Mental Health</a><a href="stress-anxiety.html#oil-massage-approach">Oil Care</a><a href="wellness-services.html#complete-care-guide">Session</a><a href="wellness-services.html#service-pricing">Pricing</a><a href="product.html">Product</a><a href="order.html">Order</a><a href="booking.html" aria-current="page">Booking</a><a href="consent.html">Consent</a><a href="contact.html">Contact</a></nav><header class="page-masthead"><img src="/assets/naadiveda-logo.webp" alt="NAADIVEDA"><h1>Booking & Appointments</h1><p>Traditional Nadi Oil Care Centre</p></header><section class="section nd-session-explainer" id="what-is-a-session"><h2>What Is a Session? · സെഷൻ എന്നാൽ എന്താണ്?</h2><p class="lead">A session is one scheduled wellness service appointment for the selected duration. The complete explanation of session types, durations and multi-session packages is maintained in the Wellness Services guide. / ഓരോ സെഷന്റെയും വിശദാംശങ്ങൾ, സമയദൈർഘ്യം, പാക്കേജുകൾ എന്നിവ താഴെയുള്ള ഗൈഡിൽ ഒരിടത്ത് കാണാം.</p><a class="btn btn-green" href="wellness-services.html#complete-care-guide">Read the Complete Session Guide / പൂർണ്ണ സെഷൻ ഗൈഡ് കാണുക</a></section>
 <section class="section" id="appointment-form">
 <h2>Online Appointment & Service Request</h2>
-<p class="lead">One primary contact can coordinate a booking for one or more participants. Add every person who will receive the service. Each participant has an individual profile for body-area interests, pain or comfort concerns, health and safety disclosures, and consent. The selected package applies to each participant; all charges are shown before the enquiry is sent.</p>
+<p class="lead">The first contact person is recorded as the enquiry referrer / coordinator. Add the people receiving the service separately as participants. Add every person who will receive the service. Each participant has an individual profile for body-area interests, pain or comfort concerns, health and safety disclosures, and consent. The selected package applies to each participant; all charges are shown before the enquiry is sent.</p>
 <div class="booking-policy-card" aria-label="Service &amp; Travel Policy"><div class="policy-copy"><strong>Service &amp; Travel Policy</strong><span>Service coverage, travel-charge calculation, visit coordination and booking conditions — explained clearly.</span></div><a class="booking-policy-link" href="service-travel-policy.html">Read Full Policy <span aria-hidden="true">↗</span></a></div>
 <form class="booking-card" id="appointmentBookingForm" onsubmit="submitAppointment(event)">
 
 <h3>01 · Contact & Visit Details</h3>
 <div class="booking-form-grid">
-<div class="field"><label for="a_name">Primary Contact Person *</label><input id="a_name" autocomplete="name" required maxlength="100" placeholder="Name of the person coordinating this booking"></div>
+<div class="field"><label for="a_name">Enquiry Contact / Referrer *</label><input id="a_name" autocomplete="name" required maxlength="100" placeholder="Name of the person introducing or coordinating this enquiry"></div>
 
 <div class="field"><label for="a_phone">Primary Contact Mobile Number *</label><input id="a_phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="Contact number"></div>
 <div class="field"><label for="a_location">Service Location / Address *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
-<div class="booking-referral-panel" id="bookingReferralPanel"><strong>Recommended / Referred By</strong><p class="booking-form-note">Who introduced this enquiry to NAADIVEDA? If they are receiving the service, select them from the participant list. Otherwise record them separately without adding them as a service participant.</p><div class="booking-form-grid"><div class="field"><label for="a_referral_type">Referral source *</label><select id="a_referral_type"><option value="self">Self / Direct enquiry</option><option value="participant">Existing participant (receiving service)</option><option value="external">Someone else (not receiving service)</option></select></div><div class="field" id="referralParticipantWrap" hidden><label for="a_referral_participant">Participant who recommended NAADIVEDA *</label><select id="a_referral_participant"><option value="">Select participant</option></select></div><div class="field" id="referralExternalWrap" hidden><label for="a_referral_external">External referrer name *</label><input id="a_referral_external" maxlength="100" placeholder="Name of person who recommended NAADIVEDA"></div></div><small class="booking-form-note">Referral attribution only. No commission or discount is implied.</small></div><h3>02 · Individual Booking & Service Interest</h3>
+<p class="booking-form-note booking-referrer-note">The primary contact named above is the person introducing or coordinating this enquiry. Add service recipients separately below. Add the primary contact as a participant only if they will also receive the service.</p>
+<h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
 <div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
 <input type="hidden" id="a_people" value="1 person">
@@ -2540,28 +2541,12 @@ function modeUI(){
  const hidden=document.getElementById("a_people");if(hidden)hidden.value=n+" participant(s)";
 }
 function render(){
- cards.innerHTML=people.map(card).join("");modeDetails();modeUI();ensureSummary();renderPricing();syncReferrerOptions();renderConsents();
+ cards.innerHTML=people.map(card).join("");modeDetails();modeUI();ensureSummary();renderPricing();renderConsents();
 }
 function saveAttribution(){
- const ids=["a_family_note","a_family_confirm","a_group_name","a_group_type","a_referral_type","a_referral_participant","a_referral_external"];
+ const ids=["a_family_note","a_family_confirm","a_group_name","a_group_type"];
  const o={};ids.forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.value});
  try{sessionStorage.setItem("naadiveda_booking_attribution_v3",JSON.stringify(o))}catch(e){}
-}
-function restoreAttribution(){
- const o=read("naadiveda_booking_attribution_v3",{});
- Object.entries(o||{}).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
-}
-function syncReferrerOptions(){
- const type=document.getElementById("a_referral_type"),participant=document.getElementById("a_referral_participant"),externalWrap=document.getElementById("referralExternalWrap"),participantWrap=document.getElementById("referralParticipantWrap");
- if(!type||!participant)return;
- const saved=read("naadiveda_booking_attribution_v3",{}),selected=participant.value||saved.a_referral_participant||"";
- const names=[...new Set(collect().map(p=>(p.name||"").trim()).filter(Boolean))];
- participant.innerHTML='<option value="">Select participant</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");
- if(names.includes(selected))participant.value=selected;
- const isParticipant=type.value==="participant",isExternal=type.value==="external";
- participantWrap.hidden=!isParticipant;externalWrap.hidden=!isExternal;
- participant.required=isParticipant;
- const ext=document.getElementById("a_referral_external");if(ext)ext.required=isExternal;
 }
 function setMode(next){
  const prev=mode();
@@ -2581,16 +2566,16 @@ const caseId=sessionStorage.getItem(REF)||("ND-"+new Date().toISOString().slice(
 sessionStorage.setItem(REF,caseId);window.naadivedaCaseId=caseId;
 const caseTag=document.createElement("div");caseTag.className="nd-case-reference";caseTag.textContent="MASTER ENQUIRY REFERENCE · "+caseId;
 document.getElementById("participantManager")?.prepend(caseTag);
-restoreAttribution();render();restoreAttribution();renderPricing();renderConsents();save();
+render();renderPricing();renderConsents();save();
 form.querySelectorAll('input[name="a_booking_mode"]').forEach(el=>el.addEventListener("change",()=>setMode(el.value)));
-cards.addEventListener("input",()=>{save();syncReferrerOptions();renderConsents()});
-cards.addEventListener("change",()=>{save();syncReferrerOptions();renderPricing();renderConsents()});
+cards.addEventListener("input",()=>{save();renderConsents()});
+cards.addEventListener("change",()=>{save();renderPricing();renderConsents()});
 cards.addEventListener("click",e=>{
  const rm=e.target.closest("[data-remove]");if(rm){const i=Number(rm.dataset.remove);if(i>0){people.splice(i,1);const old=consentState(),next={};Object.keys(old).forEach(k=>{const j=Number(k);if(j<i)next[j]=old[k];if(j>i)next[j-1]=old[k]});saveConsent(next);render();save()}return}
  const link=e.target.closest("[data-consent]");if(link){e.preventDefault();const i=Number(link.dataset.consent),p=collect()[i];if(!p?.name){alert("Enter the participant name first.");return}save();saveAttribution();location.href="session-consent.html?return=booking&participant="+i+"&name="+encodeURIComponent(p.name)}
 });
 document.getElementById("addParticipantBtn")?.addEventListener("click",()=>{const max=mode()==="family"?10:mode()==="group"?20:1;if(people.length<max){save();people.push({packageType:"partial"});render();save();cards.querySelector('[data-person-card="'+(people.length-1)+'"] [data-kind="name"]')?.focus()}});
-form.addEventListener("input",e=>{saveAttribution();if(e.target.matches("#a_referral_type,#a_referral_participant,#a_referral_external"))syncReferrerOptions()});form.addEventListener("change",e=>{saveAttribution();if(e.target.matches("#a_referral_type,#a_referral_participant"))syncReferrerOptions();renderPricing()});
+form.addEventListener("input",saveAttribution);form.addEventListener("change",()=>{saveAttribution();renderPricing()});
 window.naadivedaParticipants=()=>collect();
 window.naadivedaBookingMode=()=>mode();
 window.naadivedaPricing=()=>{const x=pricing();return {mode:"bodycare",bookingType:mode(),packageName:x.lines.map(z=>z.name+" × "+z.count).join("; "),participantCount:x.people.length,gross:x.gross,discount:x.discount,net:x.net,serviceTotal:x.net,advance:x.advance,balance:x.balance,items:x.lines,bundles:x.bundles,covered:x.covered,fullIndividual:x.fullIndividual,partial:x.partial,full:x.full,familyEligible:x.familyEligible,groupReview:x.groupReview,description:"Partial Body Care ₹1,999 per person; Full Body Care ₹3,499 per person; each eligible same-family set of 3 Full Body Care participants is ₹3,499 total. Partial Body Care is always charged per person. No free additional participants or complimentary products."}};
@@ -2611,7 +2596,6 @@ window.submitAppointment=function(event){
  if((mode==="single"&&people.length!==1)||(mode==="family"&&(people.length<2||people.length>10))||(mode==="group"&&(people.length<2||people.length>20)))return fail("Participant count does not match the selected booking category.");
  if(people.some(p=>!p.name||!p.gender||!p.packageType))return fail("Enter each participant's name, gender and package.");
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided",money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
- const referralType=val("a_referral_type"),referralName=referralType==="participant"?val("a_referral_participant"):referralType==="external"?val("a_referral_external"):"Self / Direct enquiry";
  if(referralType==="participant"&&!people.some(p=>p.name===referralName))return fail("Select the referrer from the participant list, or choose external referrer.");
  if(referralType==="external"&&referralName==="Not provided")return fail("Enter the external referrer's name.");
  if(mode==="family"&&(!document.getElementById("a_family_note")?.value.trim()||!document.getElementById("a_family_confirm")?.value))return fail("Complete the family relationship and same-family confirmation.");
@@ -2631,8 +2615,7 @@ window.submitAppointment=function(event){
  const x=pricing,items=x.items.map(z=>z.name+" × "+z.count+" = "+money(z.total)).join("\n");
  const category=mode==="single"?"SINGLE":mode==="family"?"FAMILY":"GROUP";
  const groupInfo=mode==="family"?"*Family relationship:* "+val("a_family_note")+"\n*Same-family confirmation:* "+val("a_family_confirm")+"\n":"";
- const referralInfo="*Recommended / Referred By:* "+referralName+"\n*Referral category:* "+(referralType==="participant"?"Existing service participant":referralType==="external"?"External referrer (not receiving this service)":"Self / direct enquiry")+"\n";
- const message="*NAADIVEDA – "+category+" Service ENQUIRY*\n*Master Enquiry Reference:* "+(window.naadivedaCaseId||"Not generated")+"\n*Primary Contact:* "+val("a_name")+"\n*Contact Number:* "+val("a_phone")+"\n"+referralInfo+"*Service Location:* "+val("a_location")+"\n*PIN Code:* "+val("a_pin")+"\n"+groupInfo+"*Total Participants:* "+people.length+"\n*Participant Names:* "+people.map(p=>p.name).join(", ")+"\n\n*PACKAGE & PRICE CALCULATION*\n"+items+"\n*Gross estimate:* "+money(x.net)+"\n*Discount applied:* ₹0"+(x.groupReview?" (group offer pending centre review)":"")+"\n*Estimated net total:* "+money(x.net)+"\n*50% advance estimate:* "+money(x.advance)+"\n*Remaining balance estimate:* "+money(x.balance)+"\n*Family bundle rule:* "+(x.familyEligible?x.bundles+" eligible bundle(s): each set of 3 same-family Full Body Care participants is ₹3,499 total.":"Not applied / conditions not met.")+"\n*Free extras:* None. Partial Body Care is ₹1,999 per person; no free additional participants or complimentary products."+"\n*Group discount:* "+(x.groupReview?"Requested for centre review; no discount included in estimate.":"Not applicable.")+"\n*Travel charge:* To be confirmed separately.\n*Payment timing:* Advance is payable only after NAADIVEDA confirms participant details, suitability, appointment availability and final charges. This is an enquiry, not a booking or payment confirmation.\n*Visit date & time:* To be coordinated directly with NAADIVEDA by WhatsApp; no date/time is preselected.\n\n*INDIVIDUAL PARTICIPANT PROFILES*\n"+details+"\n\n_Please contact me to coordinate the visit date, time, suitability review, any group offer and final charges._";
+ const message="*NAADIVEDA – "+category+" Service ENQUIRY*\n*Master Enquiry Reference:* "+(window.naadivedaCaseId||"Not generated")+"\n*Primary Contact:* "+val("a_name")+"\n*Contact Number:* "+val("a_phone")+"\n"+"*Enquiry Referrer / First Contact:* "+val("a_name")+"\\n"+"*Service Location:* "+val("a_location")+"\n*PIN Code:* "+val("a_pin")+"\n"+groupInfo+"*Total Participants:* "+people.length+"\n*Participant Names:* "+people.map(p=>p.name).join(", ")+"\n\n*PACKAGE & PRICE CALCULATION*\n"+items+"\n*Gross estimate:* "+money(x.net)+"\n*Discount applied:* ₹0"+(x.groupReview?" (group offer pending centre review)":"")+"\n*Estimated net total:* "+money(x.net)+"\n*50% advance estimate:* "+money(x.advance)+"\n*Remaining balance estimate:* "+money(x.balance)+"\n*Family bundle rule:* "+(x.familyEligible?x.bundles+" eligible bundle(s): each set of 3 same-family Full Body Care participants is ₹3,499 total.":"Not applied / conditions not met.")+"\n*Free extras:* None. Partial Body Care is ₹1,999 per person; no free additional participants or complimentary products."+"\n*Group discount:* "+(x.groupReview?"Requested for centre review; no discount included in estimate.":"Not applicable.")+"\n*Travel charge:* To be confirmed separately.\n*Payment timing:* Advance is payable only after NAADIVEDA confirms participant details, suitability, appointment availability and final charges. This is an enquiry, not a booking or payment confirmation.\n*Visit date & time:* To be coordinated directly with NAADIVEDA by WhatsApp; no date/time is preselected.\n\n*INDIVIDUAL PARTICIPANT PROFILES*\n"+details+"\n\n_Please contact me to coordinate the visit date, time, suitability review, any group offer and final charges._";
  const status=document.getElementById("appointmentFormStatus");
  const waUrl="https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
  if(status){status.textContent="Your complete "+category.toLowerCase()+" enquiry is ready. Redirecting to WhatsApp…";status.classList.add("booking-whatsapp-ready");}
