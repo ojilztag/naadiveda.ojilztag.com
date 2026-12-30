@@ -55,6 +55,23 @@
         link.textContent='Service Policy';
         menu.appendChild(link);
       }
+      if(!menu.querySelector('a[href="product.html#thee-thylam"]')){
+        const link=document.createElement('a');
+        link.href='product.html#thee-thylam';
+        link.textContent='THEE THYLAM';
+        link.className='nav-thee-thylam';
+        menu.appendChild(link);
+      }
+    });
+    document.querySelectorAll('footer.site-footer .nd-footer-links>div .nd-footer-list').forEach(function(list){
+      if(!list.querySelector('a[href="product.html#thee-thylam"]')){
+        const item=document.createElement('li');
+        const link=document.createElement('a');
+        link.href='product.html#thee-thylam';
+        link.textContent='THEE THYLAM';
+        item.appendChild(link);
+        list.appendChild(item);
+      }
     });
   }
 
