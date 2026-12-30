@@ -1854,8 +1854,8 @@ body{padding-top:82px!important}
   <label class="nd-package-tab"><input type="radio" name="a_package" value="full"><span class="nd-tab-copy"><strong>FULL BODY CARE</strong><small>Complete care + Extra Care</small><b>₹3,499</b></span></label>
  </div>
  <div class="nd-package-panel" id="partialPackagePanel">
-  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 01 · STANDARD OIL CARE</span><h4>ഭാഗിക ശരീര പരിചരണം (Partial Body Care)</h4><p>A straightforward, focused traditional oil-care session using THEE THYLAM for external application and gentle oil massage. The service follows the Partial package's defined scope; clients do not choose individual body areas or add therapies.</p></div><strong class="nd-panel-price">₹1,999</strong></div>
-  <div class="nd-package-includes"><strong>Included in this package</strong><ul><li>Traditional THEE THYLAM external oil application</li><li>Gentle, standard oil massage within the agreed Partial Body Care scope</li><li>One standard body-care concept — no additional Extra Care or integrated therapy components</li></ul></div>
+  <div class="nd-package-panel-heading"><div><span class="service-picker-kicker">PACKAGE 01 · STANDARD OIL CARE</span><h4>ഭാഗിക ശരീര പരിചരണം (Partial Body Care)</h4><p>A straightforward, focused traditional oil-care session using THEE THYLAM for external application and gentle oil massage. The service follows the Partial package's defined scope; clients do not choose individual body areas or add care elements.</p></div><strong class="nd-panel-price">₹1,999</strong></div>
+  <div class="nd-package-includes"><strong>Included in this package</strong><ul><li>Traditional THEE THYLAM external oil application</li><li>Gentle, standard oil massage within the agreed Partial Body Care scope</li><li>One standard body-care concept — no additional Extra Care or integrated care components</li></ul></div>
   <div class="nd-package-excludes"><strong>Not included</strong><ul><li>Full-body coverage</li><li>Extra Care, Mudra or acupressure add-on practices</li><li>Condition-specific treatment for sciatica, slipped disc, nerve compression or other medical conditions</li></ul></div>
  </div>
  <div class="nd-package-panel" id="fullPackagePanel" hidden>
@@ -1882,7 +1882,7 @@ body{padding-top:82px!important}
 <p><strong>STRESS &amp; RELAXATION TOPICS</strong><br>Everyday stress, physical tension, feeling overloaded, difficulty unwinding and the wish for relaxation may be discussed as wellness interests. Gentle oil care may provide a calming, relaxing experience for some people; results vary and are not guaranteed. This is not counselling or treatment for stress-related or other health conditions.</p>
 <p><strong>SAFETY &amp; LIMITS</strong><br>Both packages are external-oil wellness services only. No oral medicines, medical diagnosis, disease treatment, cure promises or forceful manipulation. Share relevant injuries, surgery, pregnancy, allergies, skin sensitivity, medication, numbness or weakness for safety review. Care is voluntary and can be declined, paused or stopped. Avoid massage over injuries, infection, open wounds or acutely swollen areas; seek qualified medical advice for severe, persistent or worsening symptoms. Home-visit travel, if applicable, is separate. THEE THYLAM is for external use only.</p>
 </div></details>
- <p class="booking-form-note package-extra-care-note">Choose one package; no separate body-area, therapy or add-on selection. Service is explained before starting and provided only where suitable, available and within practitioner training, with your consent. Home-visit travel, if applicable, is separate. <a href="wellness-services.html#complete-care-guide">Read the complete service and safety details</a>.</p>
+ <p class="booking-form-note package-extra-care-note">Choose one package; no separate body-area, care element or add-on selection. Service is explained before starting and provided only where suitable, available and within practitioner training, with your consent. Home-visit travel, if applicable, is separate. <a href="wellness-services.html#complete-care-guide">Read the complete service and safety details</a>.</p>
 </div></div>
 
 
@@ -2395,7 +2395,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  form.addEventListener("change",e=>{if(e.target.matches('input[name="a_package"]'))update();});
  window.naadivedaPricing=function(){
   const full=selectedPackage()==="full";
-  return {mode:"bodycare",packageType:full?"full":"partial",packageName:full?"Full Body Care":"Partial Body Care",areas:[],areaCount:0,services:[],serviceTotal:full?3499:1999,description:full?"Full-body THEE THYLAM oil care with Extra Care; suitable Mudra and gentle acupressure awareness may be included where appropriate.":"Standard focused THEE THYLAM external oil application and gentle oil massage; no Extra Care or integrated therapy components."};
+  return {mode:"bodycare",packageType:full?"full":"partial",packageName:full?"Full Body Care":"Partial Body Care",areas:[],areaCount:0,services:[],serviceTotal:full?3499:1999,description:full?"Full-body THEE THYLAM oil care with Extra Care; suitable Mudra and gentle acupressure awareness may be included where appropriate.":"Standard focused THEE THYLAM external oil application and gentle oil massage; no Extra Care or integrated care components."};
  };
  window.naadivedaSelectedServices=function(){return [];};
  update();window.addEventListener("pageshow",update);
