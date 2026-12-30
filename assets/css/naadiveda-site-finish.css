@@ -1115,3 +1115,62 @@ footer.site-footer:before{display:none!important;content:none!important}
  .site footer.site-footer .nd-footer-brand{gap:5px!important;padding:12px 10px!important}
  .site footer.site-footer .nd-footer-brand-logo{width:min(62vw,190px)!important;max-height:94px!important}
 }
+
+
+/* Final responsive typography and heading alignment — shared site-wide */
+.site :where(h1,h2,h3,h4){
+  max-width:100%!important;
+  min-width:0!important;
+  text-wrap:balance!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  hyphens:auto!important;
+  letter-spacing:normal;
+}
+.site :where(h1){
+  font-size:clamp(27px,4.6vw,44px)!important;
+  line-height:1.16!important;
+  margin-block:0 14px!important;
+}
+.site :where(h2){
+  display:block!important;
+  width:100%!important;
+  font-size:clamp(21px,3vw,29px)!important;
+  line-height:1.27!important;
+  margin:0 0 15px!important;
+  text-align:left!important;
+}
+.site :where(h2>span){
+  display:inline!important;
+  min-width:0!important;
+  margin-right:7px!important;
+  vertical-align:baseline!important;
+}
+.site :where(h3){
+  font-size:clamp(17px,2.2vw,21px)!important;
+  line-height:1.32!important;
+  margin-block:16px 8px!important;
+}
+.site :where(h4){font-size:clamp(15px,1.8vw,18px)!important;line-height:1.35!important}
+.site :where(.hero h1,.page-masthead h1){text-align:center!important;margin-inline:auto!important}
+.site :where(.section,.page-content,.content-section) :where(h1,h2,h3,h4){scroll-margin-top:100px!important}
+.site :where(.section,.page-content,.content-section) :where(p,li,a,strong,small,label){overflow-wrap:anywhere!important}
+.site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid)>*{min-width:0!important}
+@media(max-width:760px){
+  .site :where(h1){font-size:clamp(25px,7.2vw,34px)!important;line-height:1.17!important;letter-spacing:-.015em!important}
+  .site :where(h2){font-size:clamp(20px,5.5vw,25px)!important;line-height:1.28!important;margin-bottom:12px!important}
+  .site :where(h3){font-size:clamp(17px,4.7vw,20px)!important;line-height:1.32!important}
+  .site :where(h4){font-size:16px!important}
+  .site :where(.section,.page-content,.content-section){padding:22px 16px!important}
+  .site :where(.hero,.page-masthead){padding:24px 16px!important}
+  .site :where(.hero h1,.page-masthead h1){max-width:100%!important}
+  .site :where(.section h2,.page-content h2,.content-section h2){display:block!important}
+  .site :where(.section h2>span,.page-content h2>span,.content-section h2>span){display:inline!important}
+  .site :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions){align-items:stretch!important}
+  .site :where(.hero-actions a,.session-actions a,.button-group a,.cta-group a,.form-actions a,.form-actions button,.order-actions a,.order-actions button,.support-actions a,.concept-actions a){width:100%!important;max-width:100%!important}
+  .site footer.site-footer .nd-footer-links{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+  .site footer.site-footer .nd-footer-links>div{min-width:0!important}
+}
+@media(min-width:761px){
+  .site footer.site-footer .nd-footer-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}
+}
