@@ -2229,7 +2229,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
  if(consent){const sm=document.createElement("small");sm.className="booking-ml";sm.lang="ml";sm.textContent="ഉപഭോക്താവിന്റെ സമ്മത ചെക്ക്‌ലിസ്റ്റ്";consent.appendChild(sm);}
  
  const category=document.getElementById("a_category");
- if(category){const translations=["സേവനം തിരഞ്ഞെടുക്കുക","പരമ്പരാഗത എണ്ണ പരിചരണം – THEE THYLAM","മൃദുവായ എണ്ണ മസാജ്","Mudra Care","അക്യുപ്രഷർ / പ്രഷർ പോയിന്റ് പരിചരണം","മുദ്ര + എണ്ണ പരിചരണം","അക്യുപ്രഷർ + എണ്ണ പരിചരണം","സ്ട്രെസ് റിലാക്സേഷൻ ഓയിൽ കെയർ","വ്യക്തിഗത വെൽനെസ് സെഷൻ","അനുയോജ്യമായ സേവനത്തെക്കുറിച്ച് അറിയുക"];[...category.options].forEach((o,i)=>{if(translations[i])o.textContent=o.textContent+" · "+translations[i];});}
+ if(category){const translations=["സേവനം തിരഞ്ഞെടുക്കുക","പരമ്പരാഗത എണ്ണ പരിചരണം – THEE THYLAM","മൃദുവായ എണ്ണ മസാജ്","","അക്യുപ്രഷർ / പ്രഷർ പോയിന്റ് പരിചരണം","മുദ്ര + എണ്ണ പരിചരണം","അക്യുപ്രഷർ + എണ്ണ പരിചരണം","സ്ട്രെസ് റിലാക്സേഷൻ ഓയിൽ കെയർ","വ്യക്തിഗത വെൽനെസ് സെഷൻ","അനുയോജ്യമായ സേവനത്തെക്കുറിച്ച് അറിയുക"];[...category.options].forEach((o,i)=>{if(translations[i])o.textContent=o.textContent+" · "+translations[i];});}
 })();
 </script>
 <style id="booking-bilingual-copy-style">
@@ -2385,7 +2385,7 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
   document.getElementById("partialPackagePanel").hidden=full;
   document.getElementById("fullPackagePanel").hidden=!full;
   const name=full?"Full Body Care":"Partial Body Care",price=full?3499:1999;
-  const description=full?"Full-body THEE THYLAM oil care with all Full Package care features available to every customer; 3 sessions per person, arranged at mutually convenient times subject to centre availability. Included care elements are optional by preference and consent; suitable Mudra and gentle acupressure awareness are subject to suitability, availability and practitioner training.":"Standard focused THEE THYLAM external oil application and gentle oil massage within the Partial package scope. Extra Care and integrated therapy elements are not included.";
+  const description=full?"Full-body THEE THYLAM oil care with all Full Package care features available to every customer; 3 sessions per person, arranged at mutually convenient times subject to centre availability. Included care elements are optional by preference and consent; suitable Mudra and gentle acupressure awareness are subject to suitability, availability and practitioner training.":"Standard focused THEE THYLAM external oil application and gentle oil massage within the Partial package scope. Extra Care and integrated care elements are not included.";
   const summary=document.getElementById("selectedServiceList");if(summary)summary.textContent=name+" selected";
   const note=document.getElementById("pricingExplanation");if(note)note.textContent=description;
   const advance=Math.ceil(price/2),balance=price-advance,money=n=>"₹"+Number(n).toLocaleString("en-IN");
