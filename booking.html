@@ -2540,7 +2540,7 @@ function modeUI(){
  const hidden=document.getElementById("a_people");if(hidden)hidden.value=n+" participant(s)";
 }
 function render(){
- cards.innerHTML=people.map(card).join("");modeDetails();modeUI();ensureSummary();renderPricing();renderConsents();
+ cards.innerHTML=people.map(card).join("");modeDetails();modeUI();ensureSummary();renderPricing();syncReferrerOptions();renderConsents();
 }
 function saveAttribution(){
  const ids=["a_family_note","a_family_confirm","a_group_name","a_group_type","a_referral_type","a_referral_participant","a_referral_external"];
@@ -2550,6 +2550,18 @@ function saveAttribution(){
 function restoreAttribution(){
  const o=read("naadiveda_booking_attribution_v3",{});
  Object.entries(o||{}).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
+}
+function syncReferrerOptions(){
+ const type=document.getElementById("a_referral_type"),participant=document.getElementById("a_referral_participant"),externalWrap=document.getElementById("referralExternalWrap"),participantWrap=document.getElementById("referralParticipantWrap");
+ if(!type||!participant)return;
+ const saved=read("naadiveda_booking_attribution_v3",{}),selected=participant.value||saved.a_referral_participant||"";
+ const names=[...new Set(collect().map(p=>(p.name||"").trim()).filter(Boolean))];
+ participant.innerHTML='<option value="">Select participant</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join("");
+ if(names.includes(selected))participant.value=selected;
+ const isParticipant=type.value==="participant",isExternal=type.value==="external";
+ participantWrap.hidden=!isParticipant;externalWrap.hidden=!isExternal;
+ participant.required=isParticipant;
+ const ext=document.getElementById("a_referral_external");if(ext)ext.required=isExternal;
 }
 function setMode(next){
  const prev=mode();
@@ -2571,14 +2583,14 @@ const caseTag=document.createElement("div");caseTag.className="nd-case-reference
 document.getElementById("participantManager")?.prepend(caseTag);
 restoreAttribution();render();restoreAttribution();renderPricing();renderConsents();save();
 form.querySelectorAll('input[name="a_booking_mode"]').forEach(el=>el.addEventListener("change",()=>setMode(el.value)));
-cards.addEventListener("input",()=>{save();renderConsents()});
-cards.addEventListener("change",()=>{save();renderPricing();renderConsents()});
+cards.addEventListener("input",()=>{save();syncReferrerOptions();renderConsents()});
+cards.addEventListener("change",()=>{save();syncReferrerOptions();renderPricing();renderConsents()});
 cards.addEventListener("click",e=>{
  const rm=e.target.closest("[data-remove]");if(rm){const i=Number(rm.dataset.remove);if(i>0){people.splice(i,1);const old=consentState(),next={};Object.keys(old).forEach(k=>{const j=Number(k);if(j<i)next[j]=old[k];if(j>i)next[j-1]=old[k]});saveConsent(next);render();save()}return}
  const link=e.target.closest("[data-consent]");if(link){e.preventDefault();const i=Number(link.dataset.consent),p=collect()[i];if(!p?.name){alert("Enter the participant name first.");return}save();saveAttribution();location.href="session-consent.html?return=booking&participant="+i+"&name="+encodeURIComponent(p.name)}
 });
 document.getElementById("addParticipantBtn")?.addEventListener("click",()=>{const max=mode()==="family"?10:mode()==="group"?20:1;if(people.length<max){save();people.push({packageType:"partial"});render();save();cards.querySelector('[data-person-card="'+(people.length-1)+'"] [data-kind="name"]')?.focus()}});
-form.addEventListener("input",saveAttribution);form.addEventListener("change",()=>{saveAttribution();renderPricing()});
+form.addEventListener("input",e=>{saveAttribution();if(e.target.matches("#a_referral_type,#a_referral_participant,#a_referral_external"))syncReferrerOptions()});form.addEventListener("change",e=>{saveAttribution();if(e.target.matches("#a_referral_type,#a_referral_participant"))syncReferrerOptions();renderPricing()});
 window.naadivedaParticipants=()=>collect();
 window.naadivedaBookingMode=()=>mode();
 window.naadivedaPricing=()=>{const x=pricing();return {mode:"bodycare",bookingType:mode(),packageName:x.lines.map(z=>z.name+" × "+z.count).join("; "),participantCount:x.people.length,serviceTotal:x.net,items:x.lines,familyEligible:x.familyEligible,groupReview:x.groupReview,description:"Partial Body Care ₹1,999 per person; Full Body Care ₹3,499 per person, with one eligible same-family bundle of 3 Full Body Care participants at ₹3,499 total; Partial Body Care is always per person and has no free add-ons."}};
