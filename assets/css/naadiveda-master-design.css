@@ -1,0 +1,81 @@
+/* NAADIVEDA MASTER DESIGN SYSTEM — one responsive design language across every public page */
+:root{
+ --nd-master-forest:#123f2b;--nd-master-green:#286443;--nd-master-ink:#203127;
+ --nd-master-muted:#627166;--nd-master-paper:#fffefa;--nd-master-soft:#f5f7f2;
+ --nd-master-line:#e1e7df;--nd-master-gold:#c8a45f;--nd-master-radius:18px;
+ --nd-master-gutter:clamp(16px,3.5vw,36px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:100px}
+body{width:100%;max-width:100%;margin:0!important;overflow-x:clip!important;background:#fffefa!important;color:var(--nd-master-ink)!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:16px!important;line-height:1.68!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.site{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:0!important;background:var(--nd-master-paper)!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.site :where(main,section,article,form,fieldset,div,header,footer){min-width:0}
+.site :where(img,svg,video,iframe){max-width:100%;height:auto}
+.site :where(h1,h2,h3,h4){max-width:100%;color:var(--nd-master-forest);line-height:1.24!important;letter-spacing:-.018em;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty}
+.site :where(h1){font-size:clamp(28px,4.5vw,46px)!important;margin:0 0 16px!important}
+.site :where(h2){font-size:clamp(22px,3.1vw,31px)!important;margin:0 0 16px!important}
+.site :where(h3){font-size:clamp(18px,2.3vw,23px)!important;margin:0 0 12px!important}
+.site :where(h4){font-size:clamp(16px,1.9vw,19px)!important}
+.site :where(p,li,label,small){max-width:100%;overflow-wrap:anywhere;line-height:1.72}
+.site :where(.section,.page-content,.content-section){width:100%!important;max-width:1120px!important;margin:0 auto!important;padding:clamp(24px,3.5vw,42px) var(--nd-master-gutter)!important}
+.site :where(.hero,.page-masthead){width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+.site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))!important;gap:clamp(14px,2vw,22px)!important;align-items:stretch!important}
+.site :where(.card,.info-card,.policy-card,.home-intro-card,.home-feature-card,.condition-card,.service-card,.wellness-card,.price-card){min-width:0!important;max-width:100%!important;height:auto!important;border-radius:var(--nd-master-radius)!important;overflow-wrap:anywhere!important}
+.site :where(.card,.info-card,.policy-card,.home-intro-card,.condition-card,.service-card,.wellness-card,.price-card){padding:clamp(18px,2.3vw,26px)!important;border:1px solid var(--nd-master-line)!important;background:#fff!important;box-shadow:0 3px 12px rgba(18,63,43,.035)!important}
+/* Nested legacy cards become content groups, not another frame inside a frame. */
+.site :where(.card,.info-card,.policy-card,.home-intro-card,.condition-card,.service-card,.wellness-card,.price-card,.booking-card,.service-selection-summary) :where(.card,.info-card,.policy-card,.condition-card,.service-card,.wellness-card,.price-card){
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important
+}
+.site :where(a.btn,button.btn,.btn,.brochure-btn,.order-button,.hero-actions a,.session-actions a,.button-group a,.cta-group a,.form-actions a,.form-actions button,.order-actions a,.order-actions button,.support-actions a,.concept-actions a){
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:48px!important;height:auto!important;max-width:100%!important;padding:12px 20px!important;border-radius:13px!important;font:750 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-align:center!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important
+}
+.site :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions){display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:11px!important}
+.site :where(input,select,textarea){width:100%;max-width:100%;min-width:0;min-height:50px;border-radius:12px!important}
+.site :where(table){width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.site :where(td,th){overflow-wrap:anywhere;word-break:normal}
+.site :where(.site-footer){width:100%!important;max-width:100%!important;margin:0!important;border-radius:0!important}
+/* Booking: a single calm canvas, with one clear summary surface and no nested pricing boxes. */
+.site .booking-card#appointmentBookingForm{width:100%!important;max-width:100%!important;margin:0!important;padding:clamp(14px,2.5vw,26px)!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.site .booking-policy-card{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:16px 18px!important;border:1px solid var(--nd-master-line)!important;border-radius:15px!important;background:#f8faf6!important;box-shadow:none!important}
+.site .service-selection-summary{width:100%!important;max-width:100%!important;margin:22px 0!important;padding:clamp(17px,2.5vw,26px)!important;border:1px solid var(--nd-master-line)!important;border-radius:18px!important;background:#fff!important;box-shadow:0 4px 16px rgba(18,63,43,.04)!important}
+.site .estimate-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;width:100%!important;min-width:0!important}
+.site #selectedServiceList{display:block!important;width:100%!important;max-width:100%!important;font-size:clamp(16px,2vw,19px)!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+.site .advance-payment-card{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;width:100%!important;max-width:100%!important;margin:18px 0!important;padding:16px!important;border:0!important;border-radius:14px!important;background:#f4f7f1!important;box-shadow:none!important}
+.site .advance-payment-card>div{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:5px!important;min-width:0!important;padding:7px 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.site .advance-payment-card small{font-size:12px!important;font-weight:700!important;color:var(--nd-master-muted)!important}
+.site .advance-payment-card strong{font-size:clamp(17px,2.1vw,22px)!important;line-height:1.3!important;color:var(--nd-master-forest)!important;overflow-wrap:anywhere!important}
+.site .advance-highlight{border-left:1px solid #dbe4d8!important;border-right:1px solid #dbe4d8!important}
+.site .advance-payment-note{padding:0!important;margin:14px 0!important;border:0!important;background:transparent!important}
+.site .nd-package-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.site .nd-package-tab{min-width:0!important;min-height:130px!important;border-radius:16px!important;box-shadow:none!important}
+.site .booking-form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+.site .participant-card,.site .person-accordion{min-width:0!important;max-width:100%!important}
+.site .person-accordion{border-radius:16px!important;overflow:hidden!important}
+.site .participant-check-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+@media(max-width:760px){
+ body{font-size:15.5px!important;line-height:1.65!important}
+ .site :where(.section,.page-content,.content-section){padding:23px 16px!important}
+ .site :where(h1){font-size:clamp(26px,7vw,35px)!important;line-height:1.18!important}
+ .site :where(h2){font-size:clamp(21px,5.7vw,27px)!important;line-height:1.25!important}
+ .site :where(h3){font-size:19px!important;line-height:1.3!important}
+ .site :where(.grid,.cards-grid,.home-feature-grid,.info-grid,.condition-grid,.service-grid,.wellness-grid,.card-grid,.price-grid){grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ .site :where(.card,.info-card,.policy-card,.home-intro-card,.condition-card,.service-card,.wellness-card,.price-card){padding:17px!important;border-radius:15px!important}
+ .site :where(.hero-actions,.session-actions,.button-group,.cta-group,.form-actions,.order-actions,.support-actions,.concept-actions){flex-direction:column!important;align-items:stretch!important}
+ .site :where(.hero-actions a,.session-actions a,.button-group a,.cta-group a,.form-actions a,.form-actions button,.order-actions a,.order-actions button,.support-actions a,.concept-actions a){width:100%!important;max-width:100%!important}
+ .site .booking-card#appointmentBookingForm{padding:8px 0!important}
+ .site .booking-form-grid{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ .site .nd-package-tabs{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ .site .nd-package-tab{min-height:0!important;padding:17px!important}
+ .site .advance-payment-card{grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:12px!important}
+ .site .advance-payment-card>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;padding:12px 4px!important;border-bottom:1px solid #dfe7dc!important}
+ .site .advance-payment-card>div:last-child{border-bottom:0!important}
+ .site .advance-payment-card strong{text-align:right!important;max-width:48vw!important}
+ .site .advance-highlight{border-left:0!important;border-right:0!important}
+ .site .participant-check-grid{grid-template-columns:minmax(0,1fr)!important}
+ .site .service-selection-summary{padding:17px!important;margin:18px 0!important}
+ .site .booking-policy-card{align-items:flex-start!important;flex-direction:column!important}
+}
+@media(min-width:761px) and (max-width:1020px){
+ .site .booking-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
