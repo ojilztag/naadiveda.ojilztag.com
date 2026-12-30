@@ -2389,7 +2389,7 @@ const caseId=sessionStorage.getItem(REF)||("ND-"+new Date().toISOString().slice(
 sessionStorage.setItem(REF,caseId);window.naadivedaCaseId=caseId;
 const caseTag=document.createElement("div");caseTag.className="nd-case-reference";caseTag.textContent="MASTER ENQUIRY REFERENCE · "+caseId;
 document.getElementById("participantManager")?.prepend(caseTag);
-restoreAttribution();render();save();
+restoreAttribution();render();restoreAttribution();renderPricing();renderConsents();save();
 form.querySelectorAll('input[name="a_booking_mode"]').forEach(el=>el.addEventListener("change",()=>setMode(el.value)));
 cards.addEventListener("input",()=>{save();renderConsents()});
 cards.addEventListener("change",()=>{save();renderPricing();renderConsents()});
