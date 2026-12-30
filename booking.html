@@ -2601,14 +2601,14 @@ window.submitAppointment=function(event){
   if(!window.naadivedaParticipantsConsentValid?.()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});return fail("Every participant must complete an individual consent checklist.");}
  if(!document.getElementById("a_data_consent")?.checked)return fail("Please confirm permission to share this enquiry through WhatsApp.");
  const details=people.map((p,i)=>[
- "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","Client reference: "+(window.naadivedaCaseId||"NAADIVEDA")+"-P"+String(i+1).padStart(2,"0"),"Relationship: "+(p.relationship||"Not specified"),"Gender: "+p.gender,"Age: "+(p.age||"Not provided"),
- "Package: "+(p.packageType==="full"?"Full Body Care":"Partial Body Care"),
- "Body areas: "+((p.areas||[]).join(", ")||"Not selected"),"Comfort concerns: "+((p.concerns||[]).join(", ")||"Not selected"),
- "Duration: "+(p.duration||"Not provided"),"Recent injury / surgery: "+(p.injury||"Not provided"),
- "Health history: "+((p.conditions||[]).join(", ")||"Not selected"),
- "Tingling / numbness / weakness: "+(p.sensation||"Not provided"),"Oil / herbal / skin sensitivity: "+(p.allergy||"Not provided"),
- "Current medication: "+(p.medication||"Not provided"),
- "Individual consent checklist: Completed; reconfirm in person."
+ "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","*Client reference:* "+(window.naadivedaCaseId||"NAADIVEDA")+"-P"+String(i+1).padStart(2,"0"),"*Relationship:* "+(p.relationship||"Not specified"),"*Gender:* "+p.gender,"*Age:* "+(p.age||"Not provided"),
+ "*Package:* "+(p.packageType==="full"?"Full Body Care":"Partial Body Care"),
+ "*Body Areas:* "+((p.areas||[]).join(", ")||"Not selected"),"*Comfort Concerns:* "+((p.concerns||[]).join(", ")||"Not selected"),
+ "*Duration:* "+(p.duration||"Not provided"),"*Recent Injury / Surgery:* "+(p.injury||"Not provided"),
+ "*Health History:* "+((p.conditions||[]).join(", ")||"Not selected"),
+ "*Tingling / Numbness / Weakness:* "+(p.sensation||"Not provided"),"*Oil / Herbal / Skin Sensitivity:* "+(p.allergy||"Not provided"),
+ "*Current Medication:* "+(p.medication||"Not provided"),
+ "*Individual Consent Checklist:* Completed; reconfirm in person."
  ].join("\n")).join("\n\n");
  const x=pricing,items=x.items.map(z=>z.name+" × "+z.count+" = "+money(z.total)).join("\n");
  const category=mode==="single"?"SINGLE":mode==="family"?"FAMILY":"GROUP";
