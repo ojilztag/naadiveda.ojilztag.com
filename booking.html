@@ -2398,7 +2398,7 @@ cards.addEventListener("click",e=>{
  const link=e.target.closest("[data-consent]");if(link){e.preventDefault();const i=Number(link.dataset.consent),p=collect()[i];if(!p?.name){alert("Enter the participant name first.");return}save();saveAttribution();location.href="session-consent.html?return=booking&participant="+i+"&name="+encodeURIComponent(p.name)}
 });
 document.getElementById("addParticipantBtn")?.addEventListener("click",()=>{const max=mode()==="family"?10:mode()==="group"?20:1;if(people.length<max){save();people.push({packageType:"partial"});render();save();cards.querySelector('[data-person-card="'+(people.length-1)+'"] [data-kind="name"]')?.focus()}});
-form.addEventListener("input",saveAttribution);form.addEventListener("change",saveAttribution);
+form.addEventListener("input",saveAttribution);form.addEventListener("change",()=>{saveAttribution();renderPricing()});
 window.naadivedaParticipants=()=>collect();
 window.naadivedaBookingMode=()=>mode();
 window.naadivedaPricing=()=>{const x=pricing();return {mode:"bodycare",bookingType:mode(),packageName:x.lines.map(z=>z.name+" × "+z.count).join("; "),participantCount:x.people.length,serviceTotal:x.net,items:x.lines,familyEligible:x.familyEligible,groupReview:x.groupReview,description:"Partial Body Care ₹1,999 per person; Full Body Care ₹3,499 per person, except qualifying family bundles of 3 Full Body Care participants at ₹3,499 total."}};
@@ -2425,7 +2425,7 @@ window.submitAppointment=function(event){
  if(!document.getElementById("a_data_consent")?.checked)return fail("Please confirm permission to share this enquiry through WhatsApp.");
  const val=id=>document.getElementById(id)?.value.trim()||"Not provided",money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
  const details=people.map((p,i)=>[
- "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","Relationship: "+(p.relationship||"Not specified"),"Gender: "+p.gender,"Age: "+(p.age||"Not provided"),
+ "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","Participant reference: "+(window.naadivedaCaseId||"NAADIVEDA")+"-P"+String(i+1).padStart(2,"0"),"Relationship: "+(p.relationship||"Not specified"),"Gender: "+p.gender,"Age: "+(p.age||"Not provided"),
  "Package: "+(p.packageType==="full"?"Full Body Care":"Partial Body Care"),
  "Body areas: "+((p.areas||[]).join(", ")||"Not selected"),"Comfort concerns: "+((p.concerns||[]).join(", ")||"Not selected"),
  "Duration: "+(p.duration||"Not provided"),"Recent injury / surgery: "+(p.injury||"Not provided"),
