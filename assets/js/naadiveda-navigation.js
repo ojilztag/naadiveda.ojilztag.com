@@ -39,20 +39,20 @@
     document.querySelectorAll('footer.site-footer').forEach(function(footer){
       footer.setAttribute('role','contentinfo');
       const explore=footer.querySelector('.nd-footer-links>div .nd-footer-list');
-      if(explore&&!explore.querySelector('a[href="home-service-travel-policy.html"]')){
+      if(explore&&!explore.querySelector('a[href="service-travel-policy.html"]')){
         const item=document.createElement('li');
         const link=document.createElement('a');
-        link.href='home-service-travel-policy.html';
-        link.textContent='Home Service & Travel Policy';
+        link.href='service-travel-policy.html';
+        link.textContent='Service & Travel Policy';
         item.appendChild(link);
         explore.appendChild(item);
       }
     });
     document.querySelectorAll('.main-nav').forEach(function(menu){
-      if(!menu.querySelector('a[href="home-service-travel-policy.html"]')){
+      if(!menu.querySelector('a[href="service-travel-policy.html"]')){
         const link=document.createElement('a');
-        link.href='home-service-travel-policy.html';
-        link.textContent='Home Service Policy';
+        link.href='service-travel-policy.html';
+        link.textContent='Service Policy';
         menu.appendChild(link);
       }
     });
