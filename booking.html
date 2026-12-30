@@ -2245,172 +2245,200 @@ html body .site>nav.main-nav.menu-open{display:grid!important}
 #appointmentBookingForm .booking-mode-total strong{color:#164b30}
 #appointmentBookingForm .booking-mode-total .line{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
 @media(max-width:600px){#appointmentBookingForm .booking-mode-options{gap:6px}#appointmentBookingForm .booking-mode-option{padding:11px 4px;font-size:12px}#appointmentBookingForm .booking-mode-option small{font-size:10px}#appointmentBookingForm .booking-mode-details{grid-template-columns:1fr}}
-</style><script id="naadiveda-multi-participant-logic">
+</style><style id="naadiveda-advanced-booking-20261230">
+#appointmentBookingForm .booking-mode-panel{margin:0 0 18px;padding:18px;border:1px solid #d7e2d3;border-radius:17px;background:#f7faf5}
+#appointmentBookingForm .booking-mode-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+#appointmentBookingForm .booking-mode-option{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 7px;border:1.5px solid #d7e2d3;border-radius:12px;background:white;color:#174b30;cursor:pointer;text-align:center;font-weight:800}
+#appointmentBookingForm .booking-mode-option:has(input:checked){border-color:#287848;background:#eaf5eb;box-shadow:0 0 0 2px #28784820}
+#appointmentBookingForm .booking-mode-option input{accent-color:#206b43}
+#appointmentBookingForm .booking-mode-option small{font-size:11px;color:#657469;font-weight:600}
+#appointmentBookingForm .booking-mode-details,#appointmentBookingForm .booking-attribution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
+#appointmentBookingForm .booking-mode-status{padding:11px 13px;border-radius:10px;background:#edf4e9;color:#38563e;font-size:12px;line-height:1.55}
+#appointmentBookingForm .booking-attribution{margin-top:15px;padding:15px;border:1px solid #e1d8b7;border-radius:13px;background:#fffdf6}
+#appointmentBookingForm .booking-attribution h4{margin:0 0 5px;color:#28583a}
+#appointmentBookingForm .booking-attribution p{font-size:12px;line-height:1.5;margin:4px 0 10px;color:#657469}
+#appointmentBookingForm .participant-package{margin:12px 0;padding:12px;border:1px solid #dce5d9;border-radius:12px;background:#f8faf6}
+#appointmentBookingForm .participant-package label{display:block;font-size:13px;font-weight:800;color:#28583a;margin-bottom:6px}
+#appointmentBookingForm .participant-package select{width:100%;min-height:44px;padding:10px;border:1px solid #d8e1d7;border-radius:10px;background:#fff}
+#appointmentBookingForm .participant-package-note{font-size:11px;color:#657469;margin-top:5px}
+#appointmentBookingForm .booking-mode-total{margin:12px 0;padding:14px;border:1px solid #d9e2d4;border-radius:13px;background:#f3f7ee;font-size:13px}
+#appointmentBookingForm .booking-mode-total .line{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+#appointmentBookingForm .booking-mode-total strong{color:#164b30}
+#appointmentBookingForm .booking-pricing-rule{margin-top:10px;padding:10px;border-radius:9px;background:#fffdf5;color:#5d563c;font-size:12px;line-height:1.55}
+@media(max-width:600px){#appointmentBookingForm .booking-mode-options{gap:6px}#appointmentBookingForm .booking-mode-option{padding:11px 4px;font-size:12px}#appointmentBookingForm .booking-mode-option small{font-size:10px}#appointmentBookingForm .booking-mode-details,#appointmentBookingForm .booking-attribution-grid{grid-template-columns:1fr}}
+</style>
+<script id="naadiveda-advanced-booking-controller-20261230">
 (function(){
- const form=document.getElementById("appointmentBookingForm");if(!form)return;
- const container=document.getElementById("participantCards"),countEl=document.getElementById("participantCount"),links=document.getElementById("participantConsentLinks");
- const KEY="naadiveda_multi_participant_draft_v2",CONSENTS="naadiveda_booking_consents_v2",MAX=20;
- const areas=["Neck","Shoulders","Upper back","Lower back","Waist / Hip","Arms / Elbows","Hands / Wrists","Thighs","Legs / Calves","Knees","Ankles / Feet","Full body","Not sure yet"];
- const concerns=["Pain / discomfort","Muscle tightness","Stiffness / reduced comfort","Tiredness / fatigue","Post-activity discomfort","Stress / relaxation interest","Tingling / pins and needles","Numbness / reduced sensation","Weakness / reduced strength","Other concern"];
- const conditions=["Sciatica / radiating leg pain","Slipped disc / disc diagnosis","Nerve compression / neuropathy","Arthritis / joint condition","Diabetes","High blood pressure","Heart / circulation condition","Spine / back diagnosis","Recent injury","Recent surgery","Skin condition / infection","Pregnancy / postnatal","Other diagnosed condition","Prefer to discuss privately"];
- const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const bookingMode=()=>form.querySelector('input[name="a_booking_mode"]:checked')?.value||"single";
- const groupKind=()=>bookingMode()==="family"?"Family":bookingMode()==="group"?"Group":"Single";
- const selectedPackage=()=>form.querySelector('input[name="a_package"]:checked')?.value||"partial";
- let people=[];
- const readConsent=()=>{try{return JSON.parse(sessionStorage.getItem(CONSENTS)||"{}")}catch(e){return {}}};
- const writeConsent=x=>{try{sessionStorage.setItem(CONSENTS,JSON.stringify(x))}catch(e){}};
- function ensureModePanel(){
-  if(document.getElementById("bookingModePanel"))return;
-  const anchor=document.querySelector("#appointmentBookingForm .service-picker-field");if(!anchor)return;
-  const panel=document.createElement("div");panel.id="bookingModePanel";panel.className="booking-mode-panel";
-  panel.innerHTML='<strong>Booking Type / ബുക്കിംഗ് വിഭാഗം</strong><p class="booking-form-note">Choose one enquiry type. You will send one combined enquiry for everyone visiting the same address.</p><div class="booking-mode-options" role="radiogroup" aria-label="Booking type"><label class="booking-mode-option"><input type="radio" name="a_booking_mode" value="single" checked><span>Single</span><small>1 participant</small></label><label class="booking-mode-option"><input type="radio" name="a_booking_mode" value="family"><span>Family</span><small>2–10 family members</small></label><label class="booking-mode-option"><input type="radio" name="a_booking_mode" value="group"><span>Group</span><small>2–20 people</small></label></div><div id="bookingModeDetails" class="booking-mode-details"></div><div id="bookingModeStatus" class="booking-mode-status" aria-live="polite"></div>';
-  anchor.insertAdjacentElement("beforebegin",panel);
- }
- function modeDetails(){
-  const el=document.getElementById("bookingModeDetails");if(!el)return;
-  const mode=bookingMode();
-  if(mode==="single"){el.innerHTML="";return}
-  if(mode==="family")el.innerHTML='<div class="field"><label for="a_family_note">Family relationship / കുടുംബബന്ധം *</label><input id="a_family_note" maxlength="160" required placeholder="e.g. Parents, spouse, children, siblings"></div><div class="field"><label for="a_family_confirm">Are all participants from the same family?</label><select id="a_family_confirm" required><option value="">Select confirmation</option><option value="Yes">Yes, same family</option><option value="No">No / mixed participants</option></select></div>';
-  else el.innerHTML='<div class="field"><label for="a_group_name">Group / organisation name (optional)</label><input id="a_group_name" maxlength="120" placeholder="Friends, neighbours, workplace etc."></div><div class="field"><label for="a_group_type">Group relationship *</label><select id="a_group_type" required><option value="">Choose group type</option><option>Friends</option><option>Neighbours</option><option>Colleagues</option><option>Community group</option><option>Mixed / other</option></select></div>';
- }
- function updateModeUi(){
-  const mode=bookingMode(),n=people.length,note=document.getElementById("bookingModeStatus");
-  if(note)note.textContent=mode==="single"?"Single enquiry: exactly one participant profile will be included.":mode==="family"?"Family enquiry: 2–10 participants. Relationship information is required. The family offer review applies only to 5–10 same-family participants who each choose Full Body Care.":"Group enquiry: 2–20 participants. Group type is recorded separately; a mixed group does not qualify for the same-family offer.";
-  const add=document.getElementById("addParticipantBtn");if(add)add.disabled=(mode==="single"||n>=(mode==="family"?10:20));
-  const text=document.getElementById("participantLimitNote");
-  if(text)text.textContent=mode==="single"?"Single booking includes one participant. Select Family or Group to add others.":mode==="family"?"Add 1–10 family participants (maximum 10). Every person has an individual profile and consent.":"Add up to 20 group participants. Every person has an individual profile and consent.";
-  if(countEl)countEl.textContent=n;const hidden=document.getElementById("a_people");if(hidden)hidden.value=n+" participant(s)";
- }
- function choices(list,kind,i,values=[]){return '<div class="participant-check-grid">'+list.map(v=>'<label class="participant-check"><input type="checkbox" data-person="'+i+'" data-kind="'+kind+'" value="'+esc(v)+'" '+(values.includes(v)?"checked":"")+'><span>'+esc(v)+'</span></label>').join("")+'</div>'}
- function card(p,i){
-  const d=p||{},opts=(arr,val)=>arr.map(v=>'<option value="'+esc(v)+'" '+(val===v?'selected':'')+'>'+esc(v)+'</option>').join('');
-  return '<article class="participant-card" data-person-card="'+i+'"><details class="person-accordion" '+(i===0?'open':'')+'><summary><span class="person-number">PERSON '+String(i+1).padStart(2,'0')+'</span><span class="person-summary-name">'+esc(d.name||"Add participant name")+'</span><span class="person-summary-meta">'+esc(d.gender||"Gender pending")+'</span><span class="accordion-plus">＋</span></summary><div class="person-accordion-body"><div class="participant-card-head"><strong>Individual Care Record</strong>'+(i?'<button type="button" class="participant-remove" data-remove="'+i+'">Remove person</button>':'<span class="booking-form-note">Primary participant</span>')+'</div><div class="participant-grid"><div class="field"><label>Full name / പൂർണ്ണനാമം *</label><input type="text" data-person="'+i+'" data-kind="name" required maxlength="100" placeholder="Enter full name" value="'+esc(d.name)+'"></div><div class="field"><label>Gender *</label><select data-person="'+i+'" data-kind="gender" required><option value="">Select gender</option>'+opts(["Male","Female","Other","Prefer not to say"],d.gender)+'</select></div><div class="field"><label>Age (years)</label><input type="number" min="1" max="120" inputmode="numeric" data-person="'+i+'" data-kind="age" placeholder="Age" value="'+esc(d.age)+'"></div></div>'+(i?'<div class="field"><label>Relationship to primary contact / ബന്ധം</label><input data-person="'+i+'" data-kind="relationship" maxlength="100" placeholder="e.g. Mother, brother, friend, colleague" value="'+esc(d.relationship||"")+'"></div>':'')+'<div class="participant-package"><label>Package for this participant</label><select data-person="'+i+'" data-kind="packageType" required><option value="">Choose a package</option><option value="partial" '+(d.packageType==="partial"?'selected':'')+'>Partial Body Care — ₹1,999</option><option value="full" '+(d.packageType==="full"?'selected':'')+'>Full Body Care — ₹3,499</option></select><div class="participant-package-note">Each participant can have their own package selection. Family offer is checked against the same-family rules.</div></div><details class="person-section"><summary><b>＋</b> A. Body areas &amp; care interests</summary><div class="person-section-content">'+choices(areas,"areas",i,d.areas||[])+'</div></details><details class="person-section"><summary><b>＋</b> B. Pain, discomfort &amp; wellness concerns</summary><div class="person-section-content">'+choices(concerns,"concerns",i,d.concerns||[])+'<div class="participant-grid"><div class="field"><label>How long?</label><select data-person="'+i+'" data-kind="duration"><option value="">Choose if relevant</option>'+opts(["Recent / a few days","1–4 weeks","1–3 months","More than 3 months","Not applicable / unsure"],d.duration)+'</select></div><div class="field"><label>Recent injury or surgery?</label><select data-person="'+i+'" data-kind="injury"><option value="">Choose an answer</option>'+opts(["No","Yes","Prefer to discuss privately"],d.injury)+'</select></div></div></div></details><details class="person-section"><summary><b>＋</b> C. Health history &amp; safety details</summary><div class="person-section-content">'+choices(conditions,"conditions",i,d.conditions||[])+'<div class="field"><label>Additional health details</label><textarea data-person="'+i+'" data-kind="healthDetails" placeholder="Relevant history, diagnosis or current concerns">'+esc(d.healthDetails)+'</textarea></div><div class="participant-grid"><div class="field"><label>Tingling, numbness or weakness?</label><select data-person="'+i+'" data-kind="sensation"><option value="">Choose an answer</option>'+opts(["No","Yes","Unsure","Prefer to discuss privately"],d.sensation)+'</select></div><div class="field"><label>Oil, herbal or skin sensitivity?</label><select data-person="'+i+'" data-kind="allergy"><option value="">Choose an answer</option>'+opts(["No known sensitivity","Yes","Unsure","Prefer to discuss privately"],d.allergy)+'</select></div><div class="field"><label>Current medication?</label><select data-person="'+i+'" data-kind="medication"><option value="">Choose if relevant</option>'+opts(["No regular medication","Yes","Prefer to discuss privately"],d.medication)+'</select></div><div class="field"><label>Other safety / comfort information</label><textarea data-person="'+i+'" data-kind="other" placeholder="Anything else NAADIVEDA should know?">'+esc(d.other)+'</textarea></div></div></div></details><div class="participant-consent" id="personConsent-'+i+'"><div><strong>Individual consent</strong><small id="personConsentStatus-'+i+'">Consent checklist not completed for this participant.</small></div><a href="#" data-consent="'+i+'">Complete Consent ↗</a></div></div></details></article>';
- }
- function collect(){
-  return people.map((p,i)=>{
-   const cardEl=container.querySelector('[data-person-card="'+i+'"]');if(!cardEl)return p;
-   const out={};cardEl.querySelectorAll("[data-kind]").forEach(el=>{if(el.type!=="checkbox")out[el.dataset.kind]=el.value.trim()});
-   ["areas","concerns","conditions"].forEach(k=>out[k]=Array.from(cardEl.querySelectorAll('[data-kind="'+k+'"]:checked')).map(x=>x.value));
-   return out;
-  });
- }
- function save(){people=collect();try{sessionStorage.setItem(KEY,JSON.stringify(people))}catch(e){}}
- function calculate(){
-  const records=collect(),counts={partial:0,full:0};
-  records.forEach(p=>{if(p.packageType in counts)counts[p.packageType]++});
-  const items=[];if(counts.partial)items.push({packageType:"partial",packageName:"Partial Body Care",count:counts.partial,rate:1999,subtotal:counts.partial*1999});
-  if(counts.full)items.push({packageType:"full",packageName:"Full Body Care",count:counts.full,rate:3499,subtotal:counts.full*3499});
-  const gross=items.reduce((sum,x)=>sum+x.subtotal,0),sameFamily=document.getElementById("a_family_confirm")?.value==="Yes";
-  const familyEligible=bookingMode()==="family"&&sameFamily&&records.length>=5&&records.length<=10&&records.every(p=>p.packageType==="full");
-  return {records,items,gross,familyEligible};
- }
- function recalc(){
-  const p=calculate(),net=p.gross,advance=Math.ceil(net/2),balance=net-advance,money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
-  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
-  set("selectedServiceList",p.items.map(x=>x.packageName+" × "+x.count).join(" · ")+" · "+people.length+" participant(s)");
-  set("bookingTotal",money(net));set("bookingAdvance",money(advance));set("bookingBalance",money(balance));set("bookingGross",money(p.gross));set("bookingDiscount","₹0 · awaiting centre approval");
-  const note=document.getElementById("pricingExplanation");if(note)note.textContent="Gross = sum of each participant's package. Estimated discount is ₹0 until a centre-approved offer is applied. Home-service travel is separate.";
-  const offer=document.getElementById("familyOfferStatus");if(offer)offer.textContent=p.familyEligible?"Potentially eligible for centre review: 5–10 confirmed same-family participants and every person has Full Body Care. No discount is automatic.":"Family offer review requires 5–10 same-family participants who each choose Full Body Care. No discount is applied now.";
-  const box=document.getElementById("bookingModeTotal");if(box)box.innerHTML=p.items.map(x=>'<div class="line"><span>'+esc(x.packageName)+' × '+x.count+'</span><strong>'+money(x.subtotal)+'</strong></div>').join("")+'<div class="line"><span>Gross total</span><strong>'+money(p.gross)+'</strong></div><div class="line"><span>Discount</span><strong>₹0 · pending approval</strong></div><div class="line"><span>Estimated net</span><strong>'+money(net)+'</strong></div><div class="line"><span>50% advance estimate</span><strong>'+money(advance)+'</strong></div><div class="line"><span>Balance estimate</span><strong>'+money(balance)+'</strong></div>';
-  updateModeUi();
- }
- function renderConsents(){
-  const c=readConsent(),valid=(p,i)=>!!(c[i]&&c[i].completed&&c[i].clientName&&p.name&&c[i].clientName.trim().toLowerCase()===p.name.trim().toLowerCase());
-  people.forEach((p,i)=>{const box=document.getElementById("personConsent-"+i),status=document.getElementById("personConsentStatus-"+i),link=box?.querySelector("a"),done=valid(p,i);if(box)box.classList.toggle("participant-consent-done",done);if(status)status.textContent=done?"✓ Consent completed for "+p.name+" · "+c[i].date:"Consent checklist not completed for this participant.";if(link)link.textContent=done?"Review Consent ↗":"Complete Consent ↗";});
-  const n=people.filter(valid).length,status=document.getElementById("bookingConsentStatus");if(status)status.textContent=n+" of "+people.length+" participant consent checklist(s) completed. Each participant must complete their own checklist.";
-  if(links)links.innerHTML=people.map((p,i)=>'<div style="font-size:12px;padding:4px 0">'+(i+1)+'. '+esc(p.name||"Name not entered")+' — '+(valid(p,i)?"Completed":"Pending")+'</div>').join("");
- }
- function updateAll(){modeDetails();updateModeUi();recalc();renderConsents()}
- function render(){container.innerHTML=people.map(card).join("");countEl.textContent=people.length;updateAll()}
- function validateMode(){
-  const mode=bookingMode(),n=people.length;
-  if(mode==="single"&&n!==1){alert("Single booking must contain exactly one participant.");return false}
-  if(mode==="family"&&(n<2||n>10)){alert("Family booking must contain 2–10 participants.");return false}
-  if(mode==="group"&&(n<2||n>20)){alert("Group booking must contain 2–20 participants.");return false}
-  if(mode==="family"&&(!document.getElementById("a_family_note")?.value.trim()||!document.getElementById("a_family_confirm")?.value)){alert("Please enter the family relationship and confirm whether all participants are from the same family.");return false}
-  if(mode==="group"&&!document.getElementById("a_group_type")?.value){alert("Please choose the group relationship.");return false}
-  return true;
- }
- function ensureCaseRef(){
-  const key="naadiveda_case_reference_v2";let id=sessionStorage.getItem(key);
-  if(!id){const old=sessionStorage.getItem("naadiveda_case_reference_v1"),d=new Date(),stamp=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");id=old||("ND-"+stamp+"-"+Math.random().toString(36).slice(2,7).toUpperCase());sessionStorage.setItem(key,id)}
-  window.naadivedaCaseId=id;const manager=document.getElementById("participantManager");
-  if(manager&&!manager.querySelector(".booking-case-id")){const tag=document.createElement("div");tag.className="booking-case-id";tag.textContent="MASTER ENQUIRY · "+id;manager.insertBefore(tag,manager.firstChild)}
- }
- function ensurePanels(){
-  const manager=document.getElementById("participantManager");if(!manager)return;
-  const old=manager.querySelector(".booking-family-panel");if(old)old.remove();
-  const panel=document.createElement("div");panel.className="booking-family-panel";
-  panel.innerHTML='<strong>Family Full Body Care Offer Review</strong><p>Centre review only for 5–10 confirmed same-family participants where every participant selects Full Body Care. No discount is assumed until authorised by NAADIVEDA.</p><div id="familyOfferStatus" class="family-formula">No discount is currently applied.</div>';
-  manager.insertBefore(panel,container);
-  const summary=document.querySelector(".service-selection-summary");
-  if(summary&&!document.getElementById("bookingModeTotal")){const total=document.createElement("div");total.id="bookingModeTotal";total.className="booking-mode-total";summary.insertBefore(total,summary.querySelector(".advance-payment-card"))}
- }
- function setMode(next){
-  const previous=bookingMode();
-  if(next==="single"&&people.length>1){const ok=confirm("Single mode allows one participant only. Keep Person 01 and remove the others from this draft?");if(!ok){form.querySelector('input[name="a_booking_mode"][value="'+previous+'"]').checked=true;return}people=[people[0]];writeConsent({})}
-  if(next==="family"&&people.length>10){alert("Family mode supports up to 10 people. Choose Group for a larger party.");form.querySelector('input[name="a_booking_mode"][value="'+previous+'"]').checked=true;return}
-  if(next!=="single"&&people.length===1)people.push({});
-  sessionStorage.setItem("naadiveda_booking_mode_v1",next);render();save();
- }
- ensureModePanel();ensureCaseRef();ensurePanels();modeDetails();
- const savedMode=sessionStorage.getItem("naadiveda_booking_mode_v1");
- if(["single","family","group"].includes(savedMode)){const r=form.querySelector('input[name="a_booking_mode"][value="'+savedMode+'"]');if(r)r.checked=true}
- try{const saved=JSON.parse(sessionStorage.getItem(KEY)||"null");if(Array.isArray(saved)&&saved.length)people=saved}catch(e){}
- if(!people.length)people=[{}];
- if(bookingMode()==="single"&&people.length>1){form.querySelector('input[name="a_booking_mode"][value="group"]').checked=true}
- people=people.map(p=>({...p,packageType:p.packageType||selectedPackage()}));
- if(bookingMode()==="single"&&people.length>1)people=people.slice(0,1);
- render();save();
- form.querySelectorAll('input[name="a_booking_mode"]').forEach(el=>el.addEventListener("change",()=>setMode(el.value)));
- container.addEventListener("input",e=>{save();if(e.target.dataset.kind==="name")renderConsents()});
- container.addEventListener("change",e=>{save();updateAll()});
- container.addEventListener("click",e=>{
-  const remove=e.target.closest("[data-remove]");if(remove){const i=Number(remove.dataset.remove);if(i>0){people.splice(i,1);const old=readConsent(),next={};Object.keys(old).forEach(k=>{const n=Number(k);if(n<i)next[n]=old[k];else if(n>i)next[n-1]=old[n]});writeConsent(next);render();save()}return}
-  const consent=e.target.closest("[data-consent]");if(consent){e.preventDefault();const i=Number(consent.dataset.consent),p=collect()[i];if(!p||!p.name){alert("Enter this participant's name before opening the individual consent checklist.");return}save();window.location.href="session-consent.html?return=booking&participant="+i+"&name="+encodeURIComponent(p.name);return}
- });
- document.getElementById("addParticipantBtn").addEventListener("click",()=>{const mode=bookingMode(),max=mode==="family"?10:mode==="group"?20:1;if(people.length<max){save();people.push({packageType:selectedPackage()});render();save();container.querySelector('[data-person-card="'+(people.length-1)+'"] input[data-kind="name"]')?.focus()}});
- const oldPackageRadio=selectedPackage();
- form.querySelectorAll('input[name="a_package"]').forEach(el=>el.addEventListener("change",()=>{if(bookingMode()==="single"){const p=collect();if(p[0])p[0].packageType=selectedPackage();people=p;render();save()}}));
- window.naadivedaParticipants=()=>collect();
- window.naadivedaBookingMode=()=>bookingMode();
- window.naadivedaRecalculate=recalc;
- window.naadivedaPricing=()=>{const p=calculate();return {mode:"bodycare",bookingType:bookingMode(),packageName:p.items.map(x=>x.packageName+" × "+x.count).join(", "),participantCount:people.length,serviceTotal:p.gross,items:p.items,familyEligible:p.familyEligible,description:"Packages are selected individually; any offer needs centre approval."}};
- window.naadivedaParticipantsConsentValid=()=>{const c=readConsent(),p=collect();return p.length>0&&p.every((x,i)=>x.name&&c[i]&&c[i].completed&&c[i].clientName&&c[i].clientName.trim().toLowerCase()===x.name.trim().toLowerCase())};
- window.addEventListener("pageshow",()=>{renderConsents();recalc()});
-})();
-function submitAppointment(event){
- event.preventDefault();const form=document.getElementById("appointmentBookingForm");if(!form.reportValidity())return;
- const people=window.naadivedaParticipants?window.naadivedaParticipants():[],mode=window.naadivedaBookingMode?window.naadivedaBookingMode():"single";
- const fail=msg=>{alert(msg);document.getElementById("participantManager")?.scrollIntoView({behavior:"smooth",block:"center"});return};
- if((mode==="single"&&people.length!==1)||(mode==="family"&&(people.length<2||people.length>10))||(mode==="group"&&(people.length<2||people.length>20)))return fail("Participant count does not match the selected booking type.");
- if(!people.length||people.some(p=>!p.name||!p.gender||!p.packageType))return fail("Please complete the name, gender and package selection for every participant.");
- if(mode==="family"&&(!document.getElementById("a_family_note")?.value.trim()||!document.getElementById("a_family_confirm")?.value))return fail("Please enter the family relationship and confirm the family status.");
- if(mode==="group"&&!document.getElementById("a_group_type")?.value)return fail("Please choose the group relationship.");
- if(!window.naadivedaParticipantsConsentValid||!window.naadivedaParticipantsConsentValid()){alert("Every participant must complete their own consent checklist before the enquiry can be sent.");document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});return}
- if(!document.getElementById("a_data_consent")?.checked){alert("Please confirm consent to share this enquiry via WhatsApp.");document.getElementById("a_data_consent")?.focus();return}
- const val=id=>document.getElementById(id)?.value.trim()||"Not provided",pricing=window.naadivedaPricing(),gross=pricing.serviceTotal,advance=Math.ceil(gross/2),balance=gross-advance,money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
- const details=people.map((p,i)=>[
-  "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","Relationship to primary contact: "+(p.relationship||"Not specified"),
-  "Gender: "+(p.gender||"Not provided"),"Age: "+(p.age||"Not provided),
-  "Selected package: "+(p.packageType==="full"?"Full Body Care — ₹3,499":"Partial Body Care — ₹1,999"),
-  "Body areas: "+((p.areas||[]).join(", ")||"Not selected"),"Pain / comfort concerns: "+((p.concerns||[]).join(", ")||"Not selected"),
-  "Duration: "+(p.duration||"Not provided"),"Recent injury / surgery: "+(p.injury||"Not provided"),
-  "Health history / diagnoses: "+((p.conditions||[]).join(", ")||"Not selected"),"Additional health details: "+(p.healthDetails||"Not provided"),
-  "Tingling / numbness / weakness: "+(p.sensation||"Not provided"),"Oil / herbal / skin sensitivity: "+(p.allergy||"Not provided"),
-  "Current medication: "+(p.medication||"Not provided"),"Other safety / comfort information: "+(p.other||"Not provided"),
-  "Individual consent: Completed; reconfirm in person."
- ].join("\n")).join("\n\n");
- const kind=mode==="single"?"Single":mode==="family"?"Family":"Group",sameFamily=document.getElementById("a_family_confirm")?.value==="Yes";
- const eligible=mode==="family"&&sameFamily&&people.length>=5&&people.length<=10&&people.every(p=>p.packageType==="full");
- const familyInfo=mode==="family"?"*Family relationship:* "+val("a_family_note")+"\n*Same-family confirmation:* "+val("a_family_confirm")+"\n":mode==="group"?"*Group name:* "+val("a_group_name")+"\n*Group type:* "+val("a_group_type")+"\n":"";
- const items=pricing.items.map(x=>x.packageName+" "+x.count+" × "+money(x.rate)+" = "+money(x.subtotal)).join("; ");
- const message="*NAADIVEDA – "+kind.toUpperCase()+" HOME SERVICE ENQUIRY*\n*Master Case Reference:* "+(window.naadivedaCaseId||"Not generated")+"\n*Booking Type:* "+kind+"\n*Primary Contact:* "+val("a_name")+"\n*Contact Number:* "+val("a_phone")+"\n*Home Visit Location:* "+val("a_location")+"\n*PIN Code:* "+val("a_pin")+"\n"+familyInfo+
- "*Total Participants:* "+people.length+"\n*Participant Names:* "+people.map(p=>p.name).join(", ")+"\n*Package breakdown:* "+items+"\n*Gross estimate:* "+money(gross)+"\n*Family offer eligibility:* "+(eligible?"Eligible for centre review only; discount not yet approved.":"Not eligible / conditions not met.")+"\n*Discount applied:* ₹0 pending centre approval\n*Estimated net total:* "+money(gross)+"\n*50% advance estimate:* "+money(advance)+"\n*Remaining balance estimate:* "+money(balance)+"\n*Payment timing:* Advance is payable only after NAADIVEDA confirms participant details, suitability review, appointment availability and final charges. Travel is separate. This is an enquiry, not a booking or payment confirmation.\n*Preferred Visit Date:* "+val("a_visit_date")+"\n*Preferred Visit Time:* "+val("a_visit_time")+"\n*Individual consent:* Completed for all "+people.length+" named participants through separate checklists; reconfirm in person.\n*Travel charge:* To be confirmed separately if applicable.\n\n"+details+"\n\n_Please contact me to coordinate the visit date, time, suitability review and final charges._";
- const status=document.getElementById("appointmentFormStatus");if(status)status.textContent="Opening WhatsApp with the complete "+kind.toLowerCase()+" enquiry…";
- window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+"use strict";
+const form=document.getElementById("appointmentBookingForm");if(!form)return;
+const cards=document.getElementById("participantCards"),countEl=document.getElementById("participantCount"),consentLinks=document.getElementById("participantConsentLinks");
+const DRAFT="naadiveda_advanced_booking_draft_v3",CONSENT="naadiveda_booking_consents_v2",MODE="naadiveda_booking_mode_v3",REF="naadiveda_master_case_v3";
+const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mode=()=>form.querySelector('input[name="a_booking_mode"]:checked')?.value||"single";
+const areas=["Neck","Shoulders","Upper back","Lower back","Waist / Hip","Arms / Elbows","Hands / Wrists","Thighs","Legs / Calves","Knees","Ankles / Feet","Full body","Not sure yet"];
+const concerns=["Pain / discomfort","Muscle tightness","Stiffness / reduced comfort","Tiredness / fatigue","Post-activity discomfort","Stress / relaxation interest","Tingling / pins and needles","Numbness / reduced sensation","Weakness / reduced strength","Other concern"];
+const conditions=["Sciatica / radiating leg pain","Slipped disc / disc diagnosis","Nerve compression / neuropathy","Arthritis / joint condition","Diabetes","High blood pressure","Heart / circulation condition","Spine / back diagnosis","Recent injury","Recent surgery","Skin condition / infection","Pregnancy / postnatal","Other diagnosed condition","Prefer to discuss privately"];
+let people=[];
+function read(key,fallback){try{return JSON.parse(sessionStorage.getItem(key)||"null")??fallback}catch(e){return fallback}}
+function saveConsent(v){sessionStorage.setItem(CONSENT,JSON.stringify(v))}
+function getMode(){return mode()}
+function ensurePanel(){
+ if(document.getElementById("bookingModePanel"))return;
+ const anchor=form.querySelector(".service-picker-field");if(!anchor)return;
+ const el=document.createElement("section");el.id="bookingModePanel";el.className="booking-mode-panel";
+ el.innerHTML='<strong>Choose booking category / ബുക്കിംഗ് വിഭാഗം</strong><p class="booking-form-note">One master enquiry for one home-visit address. Add every service recipient as an individual participant.</p><div class="booking-mode-options" role="radiogroup" aria-label="Booking category"><label class="booking-mode-option"><input type="radio" name="a_booking_mode" value="single" checked><span>Single</span><small>1 person</small></label><label class="booking-mode-option"><input type="radio" name="a_booking_mode" value="family"><span>Family</span><small>2–10 people</small></label><label class="booking-mode-option"><input type="radio" name="a_booking_mode" value="group"><span>Group</span><small>2–20 people</small></label></div><div id="bookingModeDetails" class="booking-mode-details"></div><div id="bookingModeStatus" class="booking-mode-status" aria-live="polite"></div><div class="booking-attribution"><h4>Referral, Promotion &amp; Care-of Details</h4><p>Record who introduced or promoted this enquiry, who coordinates it, and whether the person is connected with service delivery, marketing, or both. This records attribution only; it does not promise a commission.</p><div class="booking-attribution-grid"><div class="field"><label>Who referred / promoted this enquiry?</label><input id="a_referrer_name" maxlength="120" placeholder="Name of person / partner / organisation"></div><div class="field"><label>Referral contact / code (optional)</label><input id="a_referrer_contact" maxlength="120" placeholder="Phone, code or partner ID"></div><div class="field"><label>Promoter's role *</label><select id="a_promoter_role" required><option value="">Choose role</option><option value="Service / massage only">Service / massage only</option><option value="Marketing / promotion only">Marketing / promotion only</option><option value="Both service and marketing">Both service and marketing</option><option value="Customer / family referral">Customer / family referral</option><option value="Self / direct enquiry">Self / direct enquiry</option><option value="Other / not sure">Other / not sure</option></select></div><div class="field"><label>Care-of / responsible coordinator</label><input id="a_care_of" maxlength="120" placeholder="Person responsible for coordination"></div><div class="field"><label>Care-of contact (optional)</label><input id="a_care_contact" maxlength="120" placeholder="Phone / contact detail"></div><div class="field"><label>Coordinator relationship</label><select id="a_care_role"><option value="">Choose if applicable</option><option>NAADIVEDA service practitioner</option><option>Marketing partner / promoter</option><option>Family representative</option><option>Group organiser</option><option>Other</option></select></div></div></div>';
+ anchor.insertAdjacentElement("beforebegin",el);
 }
+function modeDetails(){
+ const el=document.getElementById("bookingModeDetails");if(!el)return;
+ const m=mode();
+ if(m==="single"){el.innerHTML="";return}
+ if(m==="family")el.innerHTML='<div class="field"><label>Family relationship *</label><input id="a_family_note" maxlength="160" required placeholder="Parents, spouse, children, siblings etc."></div><div class="field"><label>Are all participants from the same family? *</label><select id="a_family_confirm" required><option value="">Select</option><option value="Yes">Yes — same family</option><option value="No">No — mixed family / household</option></select></div>';
+ else el.innerHTML='<div class="field"><label>Group / organisation name (optional)</label><input id="a_group_name" maxlength="120" placeholder="Friends, neighbours, workplace etc."></div><div class="field"><label>Group type *</label><select id="a_group_type" required><option value="">Choose group type</option><option>Friends</option><option>Neighbours</option><option>Colleagues</option><option>Community group</option><option>Organisation / institution</option><option>Mixed / other</option></select></div>';
+}
+function checks(list,kind,i,chosen){return '<div class="participant-check-grid">'+list.map(v=>'<label class="participant-check"><input type="checkbox" data-person="'+i+'" data-kind="'+kind+'" value="'+esc(v)+'" '+((chosen||[]).includes(v)?"checked":"")+'><span>'+esc(v)+'</span></label>').join("")+'</div>'}
+function card(p,i){
+ const opts=(arr,val)=>arr.map(v=>'<option '+(v===val?'selected':'')+'>'+esc(v)+'</option>').join("");
+ return '<article class="participant-card" data-person-card="'+i+'"><details class="person-accordion" '+(i===0?'open':'')+'><summary><span class="person-number">PERSON '+String(i+1).padStart(2,"0")+'</span><span class="person-summary-name">'+esc(p.name||"Add participant name")+'</span><span class="person-summary-meta">'+esc(p.packageType==="full"?"Full Body Care":p.packageType==="partial"?"Partial Body Care":"Package pending")+'</span><span class="accordion-plus">＋</span></summary><div class="person-accordion-body"><div class="participant-card-head"><strong>Individual Care Profile</strong>'+(i?'<button type="button" class="participant-remove" data-remove="'+i+'">Remove person</button>':'<span class="booking-form-note">Primary participant</span>')+'</div><div class="participant-grid"><div class="field"><label>Full name *</label><input data-person="'+i+'" data-kind="name" required maxlength="100" value="'+esc(p.name)+'" placeholder="Participant full name"></div><div class="field"><label>Gender *</label><select data-person="'+i+'" data-kind="gender" required><option value="">Select gender</option>'+opts(["Male","Female","Other","Prefer not to say"],p.gender)+'</select></div><div class="field"><label>Age</label><input type="number" min="1" max="120" data-person="'+i+'" data-kind="age" value="'+esc(p.age)+'" placeholder="Age"></div></div>'+(i?'<div class="field"><label>Relationship to primary contact</label><input data-person="'+i+'" data-kind="relationship" maxlength="100" value="'+esc(p.relationship)+'" placeholder="Mother, spouse, friend, colleague etc."></div>':'')+'<div class="participant-package"><label>Package for this participant *</label><select data-person="'+i+'" data-kind="packageType" required><option value="">Choose package</option><option value="partial" '+(p.packageType==="partial"?'selected':'')+'>Partial Body Care — ₹1,999 per person</option><option value="full" '+(p.packageType==="full"?'selected':'')+'>Full Body Care — ₹3,499 per person / family bundle rules may apply</option></select><div class="participant-package-note">Each participant has their own care profile. Family bundle is calculated only when the same-family conditions are met.</div></div><details class="person-section"><summary><b>＋</b> A. Body areas &amp; care interests</summary><div class="person-section-content">'+checks(areas,"areas",i,p.areas)+'</div></details><details class="person-section"><summary><b>＋</b> B. Comfort concerns</summary><div class="person-section-content">'+checks(concerns,"concerns",i,p.concerns)+'<div class="participant-grid"><div class="field"><label>Duration</label><select data-person="'+i+'" data-kind="duration"><option value="">Choose if relevant</option>'+opts(["Recent / a few days","1–4 weeks","1–3 months","More than 3 months","Not applicable / unsure"],p.duration)+'</select></div><div class="field"><label>Recent injury or surgery?</label><select data-person="'+i+'" data-kind="injury"><option value="">Choose</option>'+opts(["No","Yes","Prefer to discuss privately"],p.injury)+'</select></div></div></div></details><details class="person-section"><summary><b>＋</b> C. Health history &amp; safety</summary><div class="person-section-content">'+checks(conditions,"conditions",i,p.conditions)+'<div class="field"><label>Additional health details</label><textarea data-person="'+i+'" data-kind="healthDetails" placeholder="Relevant health history / details">'+esc(p.healthDetails)+'</textarea></div><div class="participant-grid"><div class="field"><label>Tingling, numbness or weakness?</label><select data-person="'+i+'" data-kind="sensation"><option value="">Choose</option>'+opts(["No","Yes","Unsure","Prefer to discuss privately"],p.sensation)+'</select></div><div class="field"><label>Oil / herbal / skin sensitivity?</label><select data-person="'+i+'" data-kind="allergy"><option value="">Choose</option>'+opts(["No known sensitivity","Yes","Unsure","Prefer to discuss privately"],p.allergy)+'</select></div><div class="field"><label>Current medication?</label><select data-person="'+i+'" data-kind="medication"><option value="">Choose</option>'+opts(["No regular medication","Yes","Prefer to discuss privately"],p.medication)+'</select></div><div class="field"><label>Other safety / comfort information</label><textarea data-person="'+i+'" data-kind="other">'+esc(p.other)+'</textarea></div></div></div></details><div class="participant-consent" id="personConsent-'+i+'"><div><strong>Individual consent</strong><small id="personConsentStatus-'+i+'">Pending individual checklist.</small></div><a href="#" data-consent="'+i+'">Complete Consent ↗</a></div></div></details></article>';
+}
+function collect(){
+ return people.map((p,i)=>{
+  const root=cards.querySelector('[data-person-card="'+i+'"]');if(!root)return p;
+  const out={};root.querySelectorAll("[data-kind]").forEach(el=>{if(el.type!=="checkbox")out[el.dataset.kind]=el.value.trim()});
+  ["areas","concerns","conditions"].forEach(k=>out[k]=[...root.querySelectorAll('[data-kind="'+k+'"]:checked')].map(x=>x.value));
+  return out;
+ });
+}
+function save(){people=collect();try{sessionStorage.setItem(DRAFT,JSON.stringify(people))}catch(e){}}
+function pricing(){
+ const p=collect(),partial=p.filter(x=>x.packageType==="partial").length,full=p.filter(x=>x.packageType==="full").length;
+ const same=mode()==="family"&&document.getElementById("a_family_confirm")?.value==="Yes";
+ const bundles=same?Math.floor(full/3):0,covered=bundles*3,fullIndividual=full-covered;
+ const familyBundleTotal=bundles*3499,partialTotal=partial*1999,fullExtraTotal=fullIndividual*3499;
+ const gross=partialTotal+familyBundleTotal+fullExtraTotal;
+ const lines=[];
+ if(bundles)lines.push({name:"Family Full Body Care bundle (3 people)",count:bundles,rate:3499,total:familyBundleTotal});
+ if(fullIndividual)lines.push({name:"Full Body Care (individual / additional)",count:fullIndividual,rate:3499,total:fullExtraTotal});
+ if(partial)lines.push({name:"Partial Body Care (individual)",count:partial,rate:1999,total:partialTotal});
+ const eligible=mode()==="family"&&same&&bundles>0;
+ const groupReview=mode()==="group"&&p.length>=2;
+ return {people:p,partial,full,bundles,covered,fullIndividual,partialTotal,familyBundleTotal,fullExtraTotal,lines,gross,discount:0,net:gross,advance:Math.ceil(gross/2),balance:gross-Math.ceil(gross/2),familyEligible:eligible,groupReview};
+}
+function renderPricing(){
+ const x=pricing(),m=money;
+ const summary=document.getElementById("selectedServiceList");if(summary)summary.textContent=x.lines.map(z=>z.name+" × "+z.count).join(" · ")+" · "+x.people.length+" participant(s)";
+ const note=document.getElementById("pricingExplanation");if(note)note.textContent="Partial Body Care: ₹1,999 per person. Full Body Care: ₹3,499 per person. Same-family Full Body Care bundle: every set of 3 eligible family participants is ₹3,499 total. Group discounts are reviewed by NAADIVEDA and are not auto-applied.";
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+ set("bookingTotal",m(x.net));set("bookingAdvance",m(x.advance));set("bookingBalance",m(x.balance));
+ const box=document.getElementById("bookingModeTotal");
+ if(box)box.innerHTML=x.lines.map(z=>'<div class="line"><span>'+esc(z.name)+' × '+z.count+'</span><strong>'+m(z.total)+'</strong></div>').join("")+'<div class="line"><span>Gross estimate</span><strong>'+m(x.gross)+'</strong></div><div class="line"><span>Discount / offer adjustment</span><strong>₹0</strong></div><div class="line"><span>Estimated net total</span><strong>'+m(x.net)+'</strong></div><div class="line"><span>50% advance estimate</span><strong>'+m(x.advance)+'</strong></div><div class="line"><span>Balance estimate</span><strong>'+m(x.balance)+'</strong></div><div class="booking-pricing-rule">'+(x.familyEligible?"Family bundle applied: "+x.bundles+" bundle(s) × ₹3,499, each covering 3 Full Body Care participants.":mode()==="family"?"Family bundle applies only to confirmed same-family participants, in sets of 3 Full Body Care selections.":"")+(x.groupReview?" Group discount: pending centre review; no discount included in this estimate.":"")+' Home-visit travel is separate and quoted before confirmation.</div>';
+ const offer=document.getElementById("familyOfferStatus");if(offer)offer.textContent=x.familyEligible?x.bundles+" three-person Full Body Care bundle(s) applied at ₹3,499 each.": "Bundle rule: 3 same-family Full Body Care participants = ₹3,499 total. Each additional set of 3 qualifies for another bundle. Partial Body Care is ₹1,999 per person.";
+}
+function ensureSummary(){
+ const summary=document.querySelector(".service-selection-summary");if(!summary)return;
+ if(!document.getElementById("bookingModeTotal")){const el=document.createElement("div");el.id="bookingModeTotal";el.className="booking-mode-total";summary.insertBefore(el,summary.querySelector(".advance-payment-card"))}
+ const manager=document.getElementById("participantManager");
+ if(manager&&!document.getElementById("familyOfferStatus")){const p=document.createElement("div");p.className="booking-pricing-rule";p.innerHTML='<strong>Family Full Body Care Bundle</strong><div id="familyOfferStatus">3 eligible same-family participants = ₹3,499 total.</div>';manager.appendChild(p)}
+}
+function consentState(){return read(CONSENT,{})}
+function isConsent(p,i){const c=consentState()[i];return !!(c&&c.completed&&c.clientName&&p.name&&c.clientName.trim().toLowerCase()===p.name.trim().toLowerCase())}
+function renderConsents(){
+ const p=collect();p.forEach((v,i)=>{const done=isConsent(v,i),status=document.getElementById("personConsentStatus-"+i),link=document.querySelector('[data-consent="'+i+'"]');if(status)status.textContent=done?"✓ Completed for "+v.name+" · "+(consentState()[i].date||""):"Pending individual checklist.";if(link)link.textContent=done?"Review Consent ↗":"Complete Consent ↗"});
+ const n=p.filter(isConsent).length,el=document.getElementById("bookingConsentStatus");if(el)el.textContent=n+" of "+p.length+" participant consent checklists completed. Each participant must complete their own checklist.";
+ if(consentLinks)consentLinks.innerHTML=p.map((v,i)=>'<div style="font-size:12px;padding:4px 0">'+(i+1)+". "+esc(v.name||"Name pending")+" — "+(isConsent(v,i)?"Completed":"Pending")+"</div>").join("");
+}
+function modeUI(){
+ const m=mode(),n=people.length,st=document.getElementById("bookingModeStatus");
+ if(st)st.textContent=m==="single"?"Single enquiry: one participant profile and one selected package.":m==="family"?"Family enquiry: 2–10 participants. A set of 3 same-family Full Body Care participants is ₹3,499 total; Partial Body Care remains ₹1,999 per person.":"Group enquiry: 2–20 participants. Standard package rates are shown; any group discount is subject to NAADIVEDA review and approval.";
+ const add=document.getElementById("addParticipantBtn");if(add){add.disabled=m==="single"||n>=(m==="family"?10:20);add.textContent=m==="single"?"Choose Family or Group to add people":"＋ Add Another Person"}
+ const lim=document.getElementById("participantLimitNote");if(lim)lim.textContent=m==="single"?"Single booking includes exactly one person.":m==="family"?"Family booking supports 2–10 people; each person has a separate profile and consent.":"Group booking supports 2–20 people; each person has a separate profile and consent.";
+ if(countEl)countEl.textContent=n;
+ const hidden=document.getElementById("a_people");if(hidden)hidden.value=n+" participant(s)";
+}
+function render(){
+ cards.innerHTML=people.map(card).join("");modeDetails();modeUI();ensureSummary();renderPricing();renderConsents();
+}
+function saveAttribution(){
+ const ids=["a_referrer_name","a_referrer_contact","a_promoter_role","a_care_of","a_care_contact","a_care_role","a_family_note","a_family_confirm","a_group_name","a_group_type"];
+ const o={};ids.forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.value});
+ try{sessionStorage.setItem("naadiveda_booking_attribution_v3",JSON.stringify(o))}catch(e){}
+}
+function restoreAttribution(){
+ const o=read("naadiveda_booking_attribution_v3",{});
+ Object.entries(o||{}).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
+}
+function setMode(next){
+ const prev=mode();
+ if(next==="single"&&people.length>1){if(!confirm("Single mode supports one participant. Keep the first participant and remove the others?")){form.querySelector('input[name="a_booking_mode"][value="'+prev+'"]').checked=true;return}people=[people[0]];saveConsent({})}
+ if(next==="family"&&people.length>10){alert("Family mode supports up to 10 participants.");form.querySelector('input[name="a_booking_mode"][value="'+prev+'"]').checked=true;return}
+ if(next!=="single"&&people.length===1)people.push({});
+ sessionStorage.setItem(MODE,next);render();save();
+}
+ensurePanel();
+const savedMode=sessionStorage.getItem(MODE)||sessionStorage.getItem("naadiveda_booking_mode_v1");
+if(["single","family","group"].includes(savedMode)){const r=form.querySelector('input[name="a_booking_mode"][value="'+savedMode+'"]');if(r)r.checked=true}
+people=read(DRAFT,read("naadiveda_multi_participant_draft_v2",[]));
+if(!Array.isArray(people)||!people.length)people=[{}];
+if(mode()==="single"&&people.length>1){form.querySelector('input[name="a_booking_mode"][value="group"]').checked=true}
+people=people.map(p=>({...p,packageType:p.packageType||"partial"}));
+const caseId=sessionStorage.getItem(REF)||("ND-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,7).toUpperCase());
+sessionStorage.setItem(REF,caseId);window.naadivedaCaseId=caseId;
+const caseTag=document.createElement("div");caseTag.className="nd-case-reference";caseTag.textContent="MASTER ENQUIRY REFERENCE · "+caseId;
+document.getElementById("participantManager")?.prepend(caseTag);
+restoreAttribution();render();save();
+form.querySelectorAll('input[name="a_booking_mode"]').forEach(el=>el.addEventListener("change",()=>setMode(el.value)));
+cards.addEventListener("input",()=>{save();renderConsents()});
+cards.addEventListener("change",()=>{save();renderPricing();renderConsents()});
+cards.addEventListener("click",e=>{
+ const rm=e.target.closest("[data-remove]");if(rm){const i=Number(rm.dataset.remove);if(i>0){people.splice(i,1);const old=consentState(),next={};Object.keys(old).forEach(k=>{const j=Number(k);if(j<i)next[j]=old[k];if(j>i)next[j-1]=old[k]});saveConsent(next);render();save()}return}
+ const link=e.target.closest("[data-consent]");if(link){e.preventDefault();const i=Number(link.dataset.consent),p=collect()[i];if(!p?.name){alert("Enter the participant name first.");return}save();saveAttribution();location.href="session-consent.html?return=booking&participant="+i+"&name="+encodeURIComponent(p.name)}
+});
+document.getElementById("addParticipantBtn")?.addEventListener("click",()=>{const max=mode()==="family"?10:mode()==="group"?20:1;if(people.length<max){save();people.push({packageType:"partial"});render();save();cards.querySelector('[data-person-card="'+(people.length-1)+'"] [data-kind="name"]')?.focus()}});
+form.addEventListener("input",saveAttribution);form.addEventListener("change",saveAttribution);
+window.naadivedaParticipants=()=>collect();
+window.naadivedaBookingMode=()=>mode();
+window.naadivedaPricing=()=>{const x=pricing();return {mode:"bodycare",bookingType:mode(),packageName:x.lines.map(z=>z.name+" × "+z.count).join("; "),participantCount:x.people.length,serviceTotal:x.net,items:x.lines,familyEligible:x.familyEligible,groupReview:x.groupReview,description:"Partial Body Care ₹1,999 per person; Full Body Care ₹3,499 per person, except qualifying family bundles of 3 Full Body Care participants at ₹3,499 total."}};
+window.naadivedaParticipantsConsentValid=()=>{const p=collect();return p.length>0&&p.every(isConsent)};
+window.naadivedaRecalculate=renderPricing;
+window.naadivedaCaseId=caseId;
+window.addEventListener("pageshow",()=>{renderConsents();renderPricing()});
+})();
+</script>
+<script id="naadiveda-advanced-booking-submit-20261230">
+window.submitAppointment=function(event){
+ event.preventDefault();
+ const form=document.getElementById("appointmentBookingForm");
+ if(!form.reportValidity())return;
+ const fail=msg=>{alert(msg);document.getElementById("participantManager")?.scrollIntoView({behavior:"smooth",block:"center"});return false};
+ const people=window.naadivedaParticipants?.()||[],mode=window.naadivedaBookingMode?.()||"single",pricing=window.naadivedaPricing?.();
+ if(!pricing)return fail("Booking calculation is not ready. Please reload and try again.");
+ if((mode==="single"&&people.length!==1)||(mode==="family"&&(people.length<2||people.length>10))||(mode==="group"&&(people.length<2||people.length>20)))return fail("Participant count does not match the selected booking category.");
+ if(people.some(p=>!p.name||!p.gender||!p.packageType))return fail("Enter each participant's name, gender and package.");
+ if(mode==="family"&&(!document.getElementById("a_family_note")?.value.trim()||!document.getElementById("a_family_confirm")?.value))return fail("Complete the family relationship and same-family confirmation.");
+ if(mode==="group"&&!document.getElementById("a_group_type")?.value)return fail("Choose the group type.");
+ if(!document.getElementById("a_promoter_role")?.value)return fail("Choose the promoter's role, or select Self / direct enquiry.");
+ if(!window.naadivedaParticipantsConsentValid?.()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});return fail("Every participant must complete an individual consent checklist.");}
+ if(!document.getElementById("a_data_consent")?.checked)return fail("Please confirm permission to share this enquiry through WhatsApp.");
+ const val=id=>document.getElementById(id)?.value.trim()||"Not provided",money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+ const details=people.map((p,i)=>[
+ "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","Relationship: "+(p.relationship||"Not specified"),"Gender: "+p.gender,"Age: "+(p.age||"Not provided"),
+ "Package: "+(p.packageType==="full"?"Full Body Care":"Partial Body Care"),
+ "Body areas: "+((p.areas||[]).join(", ")||"Not selected"),"Comfort concerns: "+((p.concerns||[]).join(", ")||"Not selected"),
+ "Duration: "+(p.duration||"Not provided"),"Recent injury / surgery: "+(p.injury||"Not provided"),
+ "Health history: "+((p.conditions||[]).join(", ")||"Not selected"),"Additional health details: "+(p.healthDetails||"Not provided"),
+ "Tingling / numbness / weakness: "+(p.sensation||"Not provided"),"Oil / herbal / skin sensitivity: "+(p.allergy||"Not provided"),
+ "Current medication: "+(p.medication||"Not provided"),"Other safety / comfort information: "+(p.other||"Not provided"),
+ "Individual consent checklist: Completed; reconfirm in person."
+ ].join("\n")).join("\n\n");
+ const x=pricing,items=x.items.map(z=>z.name+" × "+z.count+" = "+money(z.total)).join("\n");
+ const attribution="*Referral / promotion source:* "+val("a_referrer_name")+"\n*Referral contact / code:* "+val("a_referrer_contact")+"\n*Promoter role:* "+val("a_promoter_role")+"\n*Care-of / coordinator:* "+val("a_care_of")+"\n*Care-of contact:* "+val("a_care_contact")+"\n*Coordinator relationship:* "+val("a_care_role");
+ const category=mode()==="single"?"SINGLE":mode()==="family"?"FAMILY":"GROUP";
+ const groupInfo=mode()==="family"?"*Family relationship:* "+val("a_family_note")+"\n*Same-family confirmation:* "+val("a_family_confirm")+"\n":"";
+ const message="*NAADIVEDA – "+category+" HOME SERVICE ENQUIRY*\n*Master Enquiry Reference:* "+(window.naadivedaCaseId||"Not generated")+"\n*Primary Contact:* "+val("a_name")+"\n*Contact Number:* "+val("a_phone")+"\n*Home Visit Location:* "+val("a_location")+"\n*PIN Code:* "+val("a_pin")+"\n"+groupInfo+"*Total Participants:* "+people.length+"\n*Participant Names:* "+people.map(p=>p.name).join(", ")+"\n\n*PACKAGE & PRICE CALCULATION*\n"+items+"\n*Gross estimate:* "+money(x.net)+"\n*Discount applied:* ₹0"+(x.groupReview?" (group offer pending centre review)":"")+"\n*Estimated net total:* "+money(x.net)+"\n*50% advance estimate:* "+money(x.advance)+"\n*Remaining balance estimate:* "+money(x.balance)+"\n*Family bundle rule:* "+(x.familyEligible?x.bundles+" bundle(s): each set of 3 same-family Full Body Care participants is ₹3,499 total.":"Not applied / conditions not met.")+"\n*Group discount:* "+(x.groupReview?"Requested for centre review; no discount included in estimate.":"Not applicable.")+"\n*Travel charge:* To be confirmed separately.\n*Payment timing:* Advance is payable only after NAADIVEDA confirms participant details, suitability, appointment availability and final charges. This is an enquiry, not a booking or payment confirmation.\n*Visit date & time:* To be coordinated directly with NAADIVEDA by WhatsApp; no date/time is preselected.\n\n*REFERRAL & RESPONSIBILITY*\n"+attribution+"\n\n*INDIVIDUAL PARTICIPANT PROFILES*\n"+details+"\n\n_Please contact me to coordinate the visit date, time, suitability review, any group offer and final charges._";
+ const status=document.getElementById("appointmentFormStatus");if(status)status.textContent="Opening WhatsApp with the complete "+category.toLowerCase()+" enquiry…";
+ window.open("https://wa.me/"+APPOINTMENT_WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+};
 </script>
 <script id="naadiveda-live-field-validation">
 (function(){
