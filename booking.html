@@ -2593,7 +2593,7 @@ document.getElementById("addParticipantBtn")?.addEventListener("click",()=>{cons
 form.addEventListener("input",e=>{saveAttribution();if(e.target.matches("#a_referral_type,#a_referral_participant,#a_referral_external"))syncReferrerOptions()});form.addEventListener("change",e=>{saveAttribution();if(e.target.matches("#a_referral_type,#a_referral_participant"))syncReferrerOptions();renderPricing()});
 window.naadivedaParticipants=()=>collect();
 window.naadivedaBookingMode=()=>mode();
-window.naadivedaPricing=()=>{const x=pricing();return {mode:"bodycare",bookingType:mode(),packageName:x.lines.map(z=>z.name+" × "+z.count).join("; "),participantCount:x.people.length,serviceTotal:x.net,items:x.lines,familyEligible:x.familyEligible,groupReview:x.groupReview,description:"Partial Body Care ₹1,999 per person; Full Body Care ₹3,499 per person, with one eligible same-family bundle of 3 Full Body Care participants at ₹3,499 total; Partial Body Care is always per person and has no free add-ons."}};
+window.naadivedaPricing=()=>{const x=pricing();return {mode:"bodycare",bookingType:mode(),packageName:x.lines.map(z=>z.name+" × "+z.count).join("; "),participantCount:x.people.length,gross:x.gross,discount:x.discount,net:x.net,serviceTotal:x.net,advance:x.advance,balance:x.balance,items:x.lines,bundles:x.bundles,covered:x.covered,fullIndividual:x.fullIndividual,partial:x.partial,full:x.full,familyEligible:x.familyEligible,groupReview:x.groupReview,description:"Partial Body Care ₹1,999 per person; Full Body Care ₹3,499 per person; each eligible same-family set of 3 Full Body Care participants is ₹3,499 total. Partial Body Care is always charged per person. No free additional participants or complimentary products."}};
 window.naadivedaParticipantsConsentValid=()=>{const p=collect();return p.length>0&&p.every(isConsent)};
 window.naadivedaRecalculate=renderPricing;
 window.naadivedaCaseId=caseId;
@@ -2610,6 +2610,7 @@ window.submitAppointment=function(event){
  if(!pricing)return fail("Booking calculation is not ready. Please reload and try again.");
  if((mode==="single"&&people.length!==1)||(mode==="family"&&(people.length<2||people.length>10))||(mode==="group"&&(people.length<2||people.length>20)))return fail("Participant count does not match the selected booking category.");
  if(people.some(p=>!p.name||!p.gender||!p.packageType))return fail("Enter each participant's name, gender and package.");
+ const val=id=>document.getElementById(id)?.value.trim()||"Not provided",money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
  const referralType=val("a_referral_type"),referralName=referralType==="participant"?val("a_referral_participant"):referralType==="external"?val("a_referral_external"):"Self / Direct enquiry";
  if(referralType==="participant"&&!people.some(p=>p.name===referralName))return fail("Select the referrer from the participant list, or choose external referrer.");
  if(referralType==="external"&&referralName==="Not provided")return fail("Enter the external referrer's name.");
@@ -2617,7 +2618,6 @@ window.submitAppointment=function(event){
  if(mode==="group"&&!document.getElementById("a_group_type")?.value)return fail("Choose the group type.");
   if(!window.naadivedaParticipantsConsentValid?.()){document.getElementById("consent-step")?.scrollIntoView({behavior:"smooth",block:"center"});return fail("Every participant must complete an individual consent checklist.");}
  if(!document.getElementById("a_data_consent")?.checked)return fail("Please confirm permission to share this enquiry through WhatsApp.");
- const val=id=>document.getElementById(id)?.value.trim()||"Not provided",money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
  const details=people.map((p,i)=>[
  "*PERSON "+String(i+1).padStart(2,"0")+": "+p.name+"*","Participant reference: "+(window.naadivedaCaseId||"NAADIVEDA")+"-P"+String(i+1).padStart(2,"0"),"Relationship: "+(p.relationship||"Not specified"),"Gender: "+p.gender,"Age: "+(p.age||"Not provided"),
  "Package: "+(p.packageType==="full"?"Full Body Care":"Partial Body Care"),
@@ -2629,8 +2629,8 @@ window.submitAppointment=function(event){
  "Individual consent checklist: Completed; reconfirm in person."
  ].join("\n")).join("\n\n");
  const x=pricing,items=x.items.map(z=>z.name+" × "+z.count+" = "+money(z.total)).join("\n");
- const category=mode()==="single"?"SINGLE":mode()==="family"?"FAMILY":"GROUP";
- const groupInfo=mode()==="family"?"*Family relationship:* "+val("a_family_note")+"\n*Same-family confirmation:* "+val("a_family_confirm")+"\n":"";
+ const category=mode==="single"?"SINGLE":mode==="family"?"FAMILY":"GROUP";
+ const groupInfo=mode==="family"?"*Family relationship:* "+val("a_family_note")+"\n*Same-family confirmation:* "+val("a_family_confirm")+"\n":"";
  const referralInfo="*Recommended / Referred By:* "+referralName+"\n*Referral category:* "+(referralType==="participant"?"Existing service participant":referralType==="external"?"External referrer (not receiving this service)":"Self / direct enquiry")+"\n";
  const message="*NAADIVEDA – "+category+" Service ENQUIRY*\n*Master Enquiry Reference:* "+(window.naadivedaCaseId||"Not generated")+"\n*Primary Contact:* "+val("a_name")+"\n*Contact Number:* "+val("a_phone")+"\n"+referralInfo+"*Service Location:* "+val("a_location")+"\n*PIN Code:* "+val("a_pin")+"\n"+groupInfo+"*Total Participants:* "+people.length+"\n*Participant Names:* "+people.map(p=>p.name).join(", ")+"\n\n*PACKAGE & PRICE CALCULATION*\n"+items+"\n*Gross estimate:* "+money(x.net)+"\n*Discount applied:* ₹0"+(x.groupReview?" (group offer pending centre review)":"")+"\n*Estimated net total:* "+money(x.net)+"\n*50% advance estimate:* "+money(x.advance)+"\n*Remaining balance estimate:* "+money(x.balance)+"\n*Family bundle rule:* "+(x.familyEligible?x.bundles+" eligible bundle(s): each set of 3 same-family Full Body Care participants is ₹3,499 total.":"Not applied / conditions not met.")+"\n*Free extras:* None. Partial Body Care is ₹1,999 per person; no free additional participants or complimentary products."+"\n*Group discount:* "+(x.groupReview?"Requested for centre review; no discount included in estimate.":"Not applicable.")+"\n*Travel charge:* To be confirmed separately.\n*Payment timing:* Advance is payable only after NAADIVEDA confirms participant details, suitability, appointment availability and final charges. This is an enquiry, not a booking or payment confirmation.\n*Visit date & time:* To be coordinated directly with NAADIVEDA by WhatsApp; no date/time is preselected.\n\n*INDIVIDUAL PARTICIPANT PROFILES*\n"+details+"\n\n_Please contact me to coordinate the visit date, time, suitability review, any group offer and final charges._";
  const status=document.getElementById("appointmentFormStatus");
