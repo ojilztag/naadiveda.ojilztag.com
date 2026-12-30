@@ -51,6 +51,18 @@ html{scroll-padding-top:96px!important}
 #appointmentBookingForm .participant-inline-compare[open]>summary{border-bottom:1px solid #e0e7df}
 #appointmentBookingForm .participant-inline-compare .nd-compare-table{margin:12px;max-width:100%;overflow-x:auto}
 #appointmentBookingForm .participant-inline-compare .nd-package-detail-copy{padding:0 14px 14px}
+
+#appointmentBookingForm .booking-referral-panel{margin:18px 0;padding:16px;border:1px solid #dce6d9;border-radius:16px;background:#f8faf5}
+#appointmentBookingForm .booking-referral-panel>strong{display:block;color:#174b34;font-size:16px;margin-bottom:5px}
+#appointmentBookingForm .booking-referral-panel [hidden]{display:none!important}
+#appointmentBookingForm .participant-consent-done{border:1px solid #75bd89!important;background:#eaf8ee!important;box-shadow:inset 4px 0 #2f9655}
+#appointmentBookingForm .participant-consent-done small{color:#176b3b!important;font-weight:800}
+#appointmentBookingForm .participant-consent-done a{background:#216c42!important}
+#appointmentBookingForm .booking-consent-all-done{border-color:#75bd89!important;background:#eaf8ee!important;color:#176b3b!important}
+#appointmentBookingForm .booking-consent-all-done #bookingConsentStatus{padding:12px;border-radius:10px;background:#e0f3e5;color:#176b3b;font-weight:850}
+#appointmentBookingForm .consent-summary-row{padding:8px 10px;margin:5px 0;border-radius:9px;font-size:13px}
+#appointmentBookingForm .consent-summary-row.is-done{background:#eaf8ee;color:#176b3b;font-weight:750}
+#appointmentBookingForm .consent-summary-row.is-pending{background:#fff7e8;color:#805b20}
 </style><style>
 :root{--forest:#123b28;--green:#286443;--gold:#c8a45f;--cream:#f4efe4;--ink:#203127;--muted:#536257;--line:#ddd8cb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9e5d9;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -1825,7 +1837,7 @@ body{padding-top:82px!important}
 <div class="field"><label for="a_location">Service Location / Address *</label><input id="a_location" required maxlength="160" placeholder="House / locality, place, district"></div>
 <div class="field"><label for="a_pin">PIN Code *</label><input id="a_pin" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required placeholder="6-digit PIN"></div>
 </div>
-<h3>02 · Individual Booking & Service Interest</h3>
+<div class="booking-referral-panel" id="bookingReferralPanel"><strong>Recommended / Referred By</strong><p class="booking-form-note">Who introduced this enquiry to NAADIVEDA? If they are receiving the service, select them from the participant list. Otherwise record them separately without adding them as a service participant.</p><div class="booking-form-grid"><div class="field"><label for="a_referral_type">Referral source *</label><select id="a_referral_type"><option value="self">Self / Direct enquiry</option><option value="participant">Existing participant (receiving service)</option><option value="external">Someone else (not receiving service)</option></select></div><div class="field" id="referralParticipantWrap" hidden><label for="a_referral_participant">Participant who recommended NAADIVEDA *</label><select id="a_referral_participant"><option value="">Select participant</option></select></div><div class="field" id="referralExternalWrap" hidden><label for="a_referral_external">External referrer name *</label><input id="a_referral_external" maxlength="100" placeholder="Name of person who recommended NAADIVEDA"></div></div><small class="booking-form-note">Referral attribution only. No commission or discount is implied.</small></div><h3>02 · Individual Booking & Service Interest</h3>
 <div class="booking-form-grid">
 <div class="booking-pricing-link"><div><strong>View Session Plans &amp; Pricing</strong></div><a href="wellness-services.html#service-pricing" class="booking-pricing-button">View Pricing <span aria-hidden="true">↗</span></a></div>
 <input type="hidden" id="a_people" value="1 person">
@@ -2507,9 +2519,17 @@ function ensureSummary(){
 function consentState(){return read(CONSENT,{})}
 function isConsent(p,i){const c=consentState()[i];return !!(c&&c.completed&&c.clientName&&p.name&&c.clientName.trim().toLowerCase()===p.name.trim().toLowerCase())}
 function renderConsents(){
- const p=collect();p.forEach((v,i)=>{const done=isConsent(v,i),status=document.getElementById("personConsentStatus-"+i),link=document.querySelector('[data-consent="'+i+'"]');if(status)status.textContent=done?"✓ Completed for "+v.name+" · "+(consentState()[i].date||""):"Pending individual checklist.";if(link)link.textContent=done?"Review Consent ↗":"Complete Consent ↗"});
- const n=p.filter(isConsent).length,el=document.getElementById("bookingConsentStatus");if(el)el.textContent=n+" of "+p.length+" participant consent checklists completed. Each participant must complete their own checklist.";
- if(consentLinks)consentLinks.innerHTML=p.map((v,i)=>'<div style="font-size:12px;padding:4px 0">'+(i+1)+". "+esc(v.name||"Name pending")+" — "+(isConsent(v,i)?"Completed":"Pending")+"</div>").join("");
+ const p=collect(),n=p.filter(isConsent).length,allDone=p.length>0&&n===p.length;
+ p.forEach((v,i)=>{
+  const done=isConsent(v,i),status=document.getElementById("personConsentStatus-"+i),link=document.querySelector('[data-consent="'+i+'"]'),box=document.getElementById("personConsent-"+i);
+  if(status){status.textContent=done?"✓ CONSENT SUCCESSFULLY COMPLETED · "+v.name+" · "+(consentState()[i].date||""):"Consent pending for "+(v.name||"this participant")+". Please complete this person's checklist.";status.setAttribute("role","status");}
+  if(box){box.classList.toggle("participant-consent-done",done);box.setAttribute("aria-label",done?"Consent completed for "+v.name:"Consent pending for "+(v.name||"participant"));}
+  if(link)link.textContent=done?"✓ Consent Completed · Review":"Complete Consent ↗";
+ });
+ const el=document.getElementById("bookingConsentStatus"),wrap=document.getElementById("consent-step");
+ if(el){el.textContent=allDone?"✓ ALL PARTICIPANT CONSENTS COMPLETED · "+n+" of "+p.length+" participants. Each person's consent is recorded successfully.":n+" of "+p.length+" participant consent checklists completed. Every participant must complete their own checklist.";el.classList.toggle("booking-consent-all-done",allDone);}
+ if(wrap)wrap.classList.toggle("booking-consent-all-done",allDone);
+ if(consentLinks)consentLinks.innerHTML=p.map((v,i)=>'<div class="consent-summary-row '+(isConsent(v,i)?"is-done":"is-pending")+'">'+(isConsent(v,i)?"✓ ":"○ ")+esc(v.name||"Name pending")+" — "+(isConsent(v,i)?"Consent completed":"Consent pending")+"</div>").join("");
 }
 function modeUI(){
  const m=mode(),n=people.length,st=document.getElementById("bookingModeStatus");
@@ -2523,7 +2543,7 @@ function render(){
  cards.innerHTML=people.map(card).join("");modeDetails();modeUI();ensureSummary();renderPricing();renderConsents();
 }
 function saveAttribution(){
- const ids=["a_family_note","a_family_confirm","a_group_name","a_group_type"];
+ const ids=["a_family_note","a_family_confirm","a_group_name","a_group_type","a_referral_type","a_referral_participant","a_referral_external"];
  const o={};ids.forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.value});
  try{sessionStorage.setItem("naadiveda_booking_attribution_v3",JSON.stringify(o))}catch(e){}
 }
